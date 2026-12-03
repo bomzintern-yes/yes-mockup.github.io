@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yes Web Management — ทดลองงาน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'Leelawadee UI', system-ui, -apple-system, sans-serif;
+      background: #F4F6FA;
+      color: #1B2333;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    a { color: #2457C5; text-decoration: none; }
+    a:hover { color: #173A85; text-decoration: underline; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .nav:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #F5B301;
+      outline-offset: 2px;
+    }
+    .skip { position: absolute; left: -9999px; top: 8px; }
+    .skip:focus { left: 8px; background: #fff; color: #173A85; padding: 10px 14px; border-radius: 8px; z-index: 99; }
+
+    .shell { display: flex; min-height: 100vh; width: 100%; }
+
+    /* Sidebar (Exact #17203A theme) */
+    aside.sidebar {
+      width: 240px;
+      flex: 0 0 240px;
+      background: #17203A;
+      color: #CBD3E3;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #2B3754;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #3E7BFA;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 600; line-height: 1.2; color: #fff; }
+    .brand-sub { font-size: 12px; color: #9FB0D0; }
+    .nav-group { font-size: 12px; font-weight: 600; color: #9FB0D0; padding: 12px 12px 4px 12px; letter-spacing: 0.2px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #CBD3E3;
+      font-size: 14px;
+      text-decoration: none;
+      min-height: 40px;
+      transition: background .15s, color .15s;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+    .nav svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.9; }
+    .nav:hover { background: #2F4170; color: #fff; text-decoration: none; }
+    .nav.on {
+      background: #3E7BFA;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: inset 4px 0 0 #F5B301;
+    }
+    .nav.on:hover { background: #3E7BFA; }
+    .nav-pill {
+      margin-left: auto;
+      background: #F5B301;
+      color: #1B2333;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+    .nav-tag {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #2B3754;
+      color: #CBD3E3;
+    }
+    .sidebar-foot {
+      margin-top: auto;
+      border-top: 1px solid #2B3754;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Main */
+    main#main {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 22px 28px 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Preview Bar (Controls only) */
+    .preview-bar {
+      background: #E4ECFF;
+      border: 1px solid #C7D6F5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: #173A85;
+    }
+    .preview-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .preview-bar select {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #A8BDEA;
+      background: #fff;
+      color: #1B2333;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .page-title { margin: 0; font-size: 24px; font-weight: 700; color: #1B2333; line-height: 1.25; }
+    .page-sub { margin: 2px 0 0 0; font-size: 13px; color: #4A5570; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .company-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 1px solid #D5DBE8;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #173A85;
+    }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .role-pill {
+      background: #E4ECFF;
+      color: #173A85;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .user-chip { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #C7D6F5;
+      color: #173A85;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Due Alert Banner */
+    .alert-banner {
+      background: #FFF6DD;
+      border: 1px solid #F0D58A;
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #5C3700;
+      font-size: 13px;
+    }
+    .alert-banner.clear {
+      background: #EDF9F1;
+      border-color: #B4E2C8;
+      color: #17643D;
+    }
+
+    /* Buttons */
+    .pri {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid #2457C5;
+      background: #2457C5;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .pri:hover { background: #173A85; border-color: #173A85; }
+    .ok-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid #1E7F4F;
+      background: #1E7F4F;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ok-btn:hover { background: #15623C; }
+    .sec {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      color: #1B2333;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .sec:hover { background: #F4F6FA; }
+    .sec.sm, .pri.sm { min-height: 34px; padding: 0 12px; font-size: 13px; }
+    .danger-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid #F2B8B5;
+      background: #FFF5F5;
+      color: #8F1D17;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .danger-btn:hover { background: #FBE0DD; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      background: #FFFFFF;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label { font-size: 13px; color: #4A5570; font-weight: 500; }
+    .kpi-val { font-size: 26px; font-weight: 700; line-height: 1.2; color: #1B2333; }
+    .kpi-sub { font-size: 12px; color: #4A5570; }
+
+    /* Cards & Controls */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .h2 { margin: 0; font-size: 16px; font-weight: 600; color: #1B2333; }
+    .mut { font-size: 12px; color: #4A5570; }
+    .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ctrl-row input, .ctrl-row select {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      font-size: 13px;
+      color: #1B2333;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid #E1E6F0;
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #4A5570;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { background: #E9EEF8; color: #1B2333; }
+    .tab-btn.on { background: #2457C5; color: #FFFFFF; }
+    .tab-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #FFEBC8;
+      color: #7A4700;
+    }
+    .tab-count.zero { background: #E6E9F0; color: #4A5570; }
+    .tab-btn.on .tab-count { background: rgba(255,255,255,0.24); color: #FFFFFF; }
+
+    /* Progress Bar */
+    .prog-wrap { min-width: 145px; }
+    .prog-track {
+      height: 7px;
+      background: #E6E9F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .prog-fill { height: 100%; border-radius: 999px; }
+
+    /* Badges */
+    .b-ok, .b-wait, .b-bad, .b-n, .b-blue {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .b-ok { background: #DFF3E7; color: #17643D; }
+    .b-wait { background: #FFEBC8; color: #7A4700; }
+    .b-bad { background: #FBE0DD; color: #8F1D17; }
+    .b-n { background: #E6E9F0; color: #2B3550; }
+    .b-blue { background: #E4ECFF; color: #173A85; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: #173A85; }
+
+    /* Tables */
+    .table-scroll { overflow-x: auto; width: 100%; }
+    table { width: 100%; border-collapse: collapse; }
+    .th {
+      text-align: left;
+      font-size: 12px;
+      color: #4A5570;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E1E6F0;
+      white-space: nowrap;
+    }
+    .td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #EEF1F7;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    tr:last-child .td { border-bottom: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 32, 58, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #E1E6F0;
+      max-width: 620px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 18px 40px rgba(23, 32, 58, 0.24);
+    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; border-top: 1px solid #E1E6F0; padding-top: 12px; }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stage-card {
+      border: 1px solid #E1E6F0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #F8FAFD;
+      font-size: 12px;
+    }
+    .stage-card.active { border-color: #3E7BFA; background: #F0F6FF; }
+    .stage-card.done { border-color: #B4E2C8; background: #EDF9F1; }
+
+    .info-note {
+      background: #EEF4FF;
+      border: 1px solid #C7D6F5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #173A85;
+    }
+    .warn-note {
+      background: #FFF6DD;
+      border: 1px solid #F0D58A;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #5C3700;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 600; color: #1B2333; }
+    .field textarea {
+      min-height: 82px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      font-size: 13px;
+      color: #1B2333;
+      width: 100%;
+      resize: vertical;
+    }
+    .chk-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #1B2333;
+      cursor: pointer;
+    }
+
+    .denied-card {
+      background: #FFFFFF;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hidden { display: none !important; }
+    .mob-menu-btn { display: none; }
+
+    @media (max-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      aside.sidebar { position: fixed; left: -260px; z-index: 100; transition: left .2s; }
+      aside.sidebar.open { left: 0; }
+      .mob-menu-btn { display: inline-flex; }
+      main#main { padding: 16px; }
+      .kpi-grid, .stage-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <div class="shell">
+    <!-- SIDEBAR (Exact #17203A Theme — Linked across all 8 mockup pages) -->
+    <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
+      <div class="brand">
+        <div class="brand-mark">Y</div>
+        <div>
+          <div class="brand-title">Yes Web</div>
+          <div class="brand-sub">Management</div>
+        </div>
+      </div>
+
+      <div class="nav-group">ภาพรวม</div>
+      <a class="nav" id="linkDashboard" href="dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+
+      <div class="nav-group">งานของฉัน</div>
+      <a class="nav" id="linkAttendance" href="attendance.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>ลงเวลาและประวัติ</span>
+      </a>
+      <a class="nav" id="linkLeave" href="leave.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>ใบลา</span>
+      </a>
+      <a class="nav" id="linkMyAssets" href="my-assets.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+        <span>ทรัพย์สินของฉัน</span>
+      </a>
+      <a class="nav" id="linkProfile" href="profile.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>ข้อมูลของฉัน</span>
+      </a>
+
+      <!-- Management Section -->
+      <div class="nav-group" id="nav-mgmt-group">จัดการ</div>
+      <a class="nav" id="nav-apr" href="approvals.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>รออนุมัติ</span>
+        <span class="nav-pill" id="nav-apr-badge">2</span>
+      </a>
+      <a class="nav" id="nav-emp" href="employees.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>รายชื่อพนักงาน</span>
+      </a>
+      <a class="nav on" id="nav-prb" href="probation.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+        <span>ทดลองงาน</span>
+      </a>
+      <button class="nav" id="nav-ast" type="button" onclick="toast('เมนู: ทรัพย์สินบริษัท')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>ทรัพย์สิน</span>
+      </button>
+      <button class="nav" id="nav-cal" type="button" onclick="toast('เมนู: ปฏิทินวันหยุด')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>ปฏิทินวันหยุด</span>
+      </button>
+      <button class="nav" id="nav-rpt" type="button" onclick="toast('เมนู: รายงานรายเดือน')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>รายงานรายเดือน</span>
+      </button>
+      <button class="nav" id="nav-acc" type="button" onclick="toast('เมนู: บัญชีผู้ใช้และ Role')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>บัญชีผู้ใช้และ Role</span>
+      </button>
+      <button class="nav" id="nav-org" type="button" onclick="toast('เมนู: องค์กร')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>
+        <span>องค์กร</span>
+      </button>
+
+      <!-- System Section -->
+      <div class="nav-group">ระบบ</div>
+      <button class="nav" type="button" onclick="toast('เมนู: ประวัติการแจ้งเตือน')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>ประวัติการแจ้งเตือน</span>
+      </button>
+      <button class="nav" id="nav-set" type="button" onclick="toast('เมนู: ตั้งค่าระบบ (เฉพาะ CEO)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>ตั้งค่าระบบ</span>
+        <span class="nav-tag">CEO</span>
+      </button>
+      <button class="nav" id="nav-aud" type="button" onclick="toast('เมนู: ประวัติระบบ Audit Log (เฉพาะ CEO)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>ประวัติระบบ (Audit)</span>
+        <span class="nav-tag">CEO</span>
+      </button>
+
+      <div class="sidebar-foot">
+        <button class="nav" type="button" onclick="toast('สลับไปมุมมองมือถือพนักงาน')">มุมมองพนักงาน (มือถือ)</button>
+        <button class="nav" type="button" onclick="toast('ออกจากระบบ')">ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="main">
+      <!-- Preview Bar (Controls only) -->
+      <div class="preview-bar">
+        <div class="preview-controls">
+          <label for="roleSwitch">ทดลองมุมมอง Role:</label>
+          <select id="roleSwitch" onchange="onRoleChange()">
+            <option value="HR" selected>HR · ผู้จัดการ (บริษัท1)</option>
+            <option value="SA">Super admin · CEO (ทั้ง 2 บริษัท)</option>
+            <option value="ADMIN">Admin · ผู้อำนวยการ (บริษัท1)</option>
+            <option value="LEAD">Lead · หัวหน้าทีม (ไม่มีสิทธิ์เข้าถึง)</option>
+            <option value="EMP">Employee · พนักงานทั่วไป (ไม่มีสิทธิ์เข้าถึง)</option>
+          </select>
+          <span id="companySwitchWrap" class="hidden">
+            <label for="companySwitch">บริษัท:</label>
+            <select id="companySwitch" onchange="renderAll()">
+              <option value="ALL">รวมทั้ง 2 บริษัท</option>
+              <option value="C1">บริษัท1</option>
+              <option value="C2">บริษัท2</option>
+            </select>
+          </span>
+        </div>
+      </div>
+
+      <!-- Page Header -->
+      <header class="topbar">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="sec sm mob-menu-btn" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ เมนู</button>
+            <h1 class="page-title">ทดลองงาน</h1>
+          </div>
+          <div class="page-sub">
+            <span>ติดตามและประเมินผลทดลองงาน (ต่างชาติ 2 ขั้นตอน: Pre-15 วัน → 119 วัน · คนไทย 119 วัน · นับรวมวันหยุด)</span>
+            <span class="company-badge" id="companyBadge">บริษัท1</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="role-pill" id="rolePill">HR · ผู้จัดการ</span>
+          <div class="user-chip">
+            <div class="avatar" id="userAvatar">ส</div>
+            <span id="userName">สมหญิง ใจดี</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- NO-PERMISSION STATE -->
+      <section class="denied-card hidden" id="deniedSection">
+        <span class="b-bad">ไม่มีสิทธิ์เข้าถึงหน้านี้</span>
+        <h2 class="h2">หน้าติดตามทดลองงานจำกัดเฉพาะ HR, Admin และ Super admin (CEO)</h2>
+        <div class="mut" style="max-width:460px;">
+          คุณสามารถตรวจสอบสถานะทดลองงานของตนเองได้ที่หน้า <strong>ข้อมูลของฉัน</strong>
+        </div>
+        <a class="pri sm" id="backDashBtn" href="dashboard.html" style="margin-top:6px;">กลับไปหน้า Dashboard</a>
+      </section>
+
+      <!-- PROBATION WORKSPACE -->
+      <div id="probWorkspace" style="display:flex;flex-direction:column;gap:18px;">
+        <!-- Due Alert Banner (PRB-03) -->
+        <div class="alert-banner" id="dueAlertBanner">
+          <div>
+            <strong id="dueAlertTitle">พนักงานทดลองงานใกล้ครบกำหนด (ถึงเกณฑ์แจ้งเตือน HR แล้ว)</strong>
+            <div id="dueAlertSub">—</div>
+          </div>
+          <span class="b-bad" id="dueAlertBadge">0 คน</span>
+        </div>
+
+        <!-- KPI Strip -->
+        <section class="kpi-grid" id="kpiGrid"></section>
+
+        <!-- Main Tabbed Table -->
+        <section class="card">
+          <div class="tabs-bar" role="tablist">
+            <button class="tab-btn on" id="tab-active" type="button" onclick="switchTab('active')">
+              <span>กำลังทดลองงาน</span>
+              <span class="tab-count" id="cnt-active">0</span>
+            </button>
+            <button class="tab-btn" id="tab-history" type="button" onclick="switchTab('history')">
+              <span>ประวัติผลประเมิน (ผ่าน / ไม่ผ่าน)</span>
+              <span class="tab-count zero" id="cnt-history">0</span>
+            </button>
+          </div>
+
+          <div class="card-head">
+            <div>
+              <h2 class="h2" id="tableTitle">รายการพนักงานที่กำลังทดลองงาน</h2>
+              <div class="mut" id="tableSub">เรียงตามจำนวนวันที่เหลือน้อยที่สุดก่อน · ไม่มีการขยายเวลาทดลองงาน · โควตาวันลาตั้งต้น = 0 จนกว่าจะผ่านขั้น 119 วัน</div>
+            </div>
+            <div class="ctrl-row">
+              <input id="searchInput" type="text" placeholder="ค้นหาชื่อหรือรหัส YESxxx..." oninput="renderTable()" />
+              <select id="natFilter" onchange="renderTable()">
+                <option value="ALL">ทุกสัญชาติ</option>
+                <option value="foreign">ต่างชาติ (15→119 วัน)</option>
+                <option value="thai">ไทย (119 วัน)</option>
+              </select>
+              <select id="stageFilter" onchange="renderTable()">
+                <option value="ALL">ทุกขั้นทดลองงาน</option>
+                <option value="pre15">ขั้นที่ 1: Pre-15 วัน (ต่างชาติ)</option>
+                <option value="full119">ขั้น 119 วัน (ไทย / ต่างชาติขั้น 2)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead id="tableHead"></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- EVALUATION MODAL (PRB-02 & PRB-04) -->
+  <div class="modal-backdrop" id="evalModal" role="dialog" aria-modal="true" aria-labelledby="evalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 class="h2" id="evalTitle">บันทึกผลประเมินทดลองงาน</h2>
+          <div class="mut" id="evalSub">—</div>
+        </div>
+        <button class="sec sm" type="button" onclick="closeModal('evalModal')">ปิด</button>
+      </div>
+
+      <!-- Stage Indicator (2-Stage for Foreigner / 1-Stage for Thai) -->
+      <div id="evalStageBox"></div>
+
+      <!-- Automatic Post-Action Explanation -->
+      <div class="info-note" id="evalPostActionNote"></div>
+
+      <!-- Held Assets Warning (for Failed case) -->
+      <div class="warn-note hidden" id="evalAssetWarn"></div>
+
+      <div class="field">
+        <label for="evalNote">หมายเหตุผลการประเมิน (result) *</label>
+        <textarea id="evalNote" placeholder="ระบุสรุปผลการประเมิน พฤติกรรมการทำงาน หรือเหตุผลประกอบ..."></textarea>
+      </div>
+
+      <label class="chk-wrap" id="evalFailResignWrap">
+        <input id="evalAutoResign" type="checkbox" checked />
+        <span>กรณีบันทึก "ไม่ผ่าน" ให้ปรับสถานะพนักงานเป็นลาออก (resigned) และปิดบัญชีผู้ใช้อัตโนมัติ</span>
+      </label>
+
+      <div class="modal-foot">
+        <button class="sec sm" type="button" onclick="closeModal('evalModal')">ยกเลิก</button>
+        <button class="danger-btn" type="button" onclick="submitEvaluation('failed')">ไม่ผ่านทดลองงาน</button>
+        <button class="ok-btn" id="btnPassEval" type="button" onclick="submitEvaluation('passed')">ผ่านทดลองงาน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastEl" style="position:fixed;bottom:20px;right:20px;background:#17203A;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:500;display:none;z-index:200;box-shadow:0 4px 12px rgba(0,0,0,0.18);"></div>
+
+  <script>
+    const COMPANIES = { C1: 'บริษัท1', C2: 'บริษัท2' };
+
+    const PROBATION_LIST = [
+      {
+        id: 'PRB-01', company: 'C1', empCode: 'YES520', name: 'Mr.เคนจิ ทานากะ (Kenji Tanaka)',
+        nationality: 'foreign', team: 'ทีม Dev', position: 'Frontend Developer',
+        stage: 'pre15', stageLabel: 'ขั้นที่ 1: Pre-15 วัน (ต่างชาติ)', totalDays: 15, daysElapsed: 10, daysLeft: 5,
+        startDate: '24 พ.ย. 2569', endDate: '8 ธ.ค. 2569', alertDays: 5, alertSent: true,
+        status: 'in_probation', heldAssets: [], resultNote: '', decidedAt: '', decidedBy: ''
+      },
+      {
+        id: 'PRB-02', company: 'C1', empCode: 'YES521', name: 'นางสาวมณี ทดสอบ',
+        nationality: 'thai', team: 'ทีม Design', position: 'UX/UI Designer',
+        stage: 'full119', stageLabel: 'ทดลองงาน 119 วัน (คนไทย)', totalDays: 119, daysElapsed: 101, daysLeft: 18,
+        startDate: '24 ส.ค. 2569', endDate: '21 ธ.ค. 2569', alertDays: 20, alertSent: true,
+        status: 'in_probation', heldAssets: ['AST-1088 MacBook Air M2'], resultNote: '', decidedAt: '', decidedBy: ''
+      },
+      {
+        id: 'PRB-03', company: 'C2', empCode: 'YES788', name: 'Mr.อเล็กซ์ เหงียน (Alex Nguyen)',
+        nationality: 'foreign', team: 'ทีม Dev', position: 'QA Engineer',
+        stage: 'full119', stageLabel: 'ขั้นที่ 2: Full 119 วัน (ต่างชาติ)', totalDays: 119, daysElapsed: 104, daysLeft: 15,
+        startDate: '21 ส.ค. 2569', endDate: '18 ธ.ค. 2569', alertDays: 20, alertSent: true,
+        status: 'in_probation', heldAssets: ['AST-7009 iPad Pro 11"'], resultNote: '', decidedAt: '', decidedBy: ''
+      },
+      {
+        id: 'PRB-04', company: 'C1', empCode: 'YES535', name: 'นายปฐมพงศ์ ฝึกใหม่',
+        nationality: 'thai', team: 'ทีม Marketing', position: 'Content Specialist',
+        stage: 'full119', stageLabel: 'ทดลองงาน 119 วัน (คนไทย)', totalDays: 119, daysElapsed: 42, daysLeft: 77,
+        startDate: '22 ต.ค. 2569', endDate: '18 ก.พ. 2570', alertDays: 20, alertSent: false,
+        status: 'in_probation', heldAssets: [], resultNote: '', decidedAt: '', decidedBy: ''
+      },
+      {
+        id: 'PRB-05', company: 'C2', empCode: 'YES792', name: 'Ms.ลินดา คิม (Linda Kim)',
+        nationality: 'foreign', team: 'ทีม Marketing', position: 'Brand Designer',
+        stage: 'pre15', stageLabel: 'ขั้นที่ 1: Pre-15 วัน (ต่างชาติ)', totalDays: 15, daysElapsed: 4, daysLeft: 11,
+        startDate: '30 พ.ย. 2569', endDate: '14 ธ.ค. 2569', alertDays: 5, alertSent: false,
+        status: 'in_probation', heldAssets: [], resultNote: '', decidedAt: '', decidedBy: ''
+      },
+      // History sample
+      {
+        id: 'PRB-00', company: 'C1', empCode: 'YES415', name: 'นางสาวพิมพ์ชนก ดีงาม',
+        nationality: 'thai', team: 'ทีม Marketing', position: 'Senior Marketer',
+        stage: 'full119', stageLabel: 'ทดลองงาน 119 วัน (คนไทย)', totalDays: 119, daysElapsed: 119, daysLeft: 0,
+        startDate: '1 ก.ค. 2569', endDate: '27 ต.ค. 2569', alertDays: 20, alertSent: true,
+        status: 'passed', heldAssets: [], resultNote: 'ผลงานดีเยี่ยม ส่งงานตรงเวลา · สร้างโควตาลากิจ 3 วันอัตโนมัติแล้ว',
+        decidedAt: '20 ต.ค. 2569', decidedBy: 'สมหญิง ใจดี (HR)'
+      }
+    ];
+
+    let currentRole = 'HR';
+    let activeTab = 'active';
+    let evalTargetId = null;
+
+    function initFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      const r = p.get('role');
+      const c = p.get('company');
+      if (r && ['HR', 'SA', 'ADMIN', 'LEAD', 'EMP'].includes(r)) {
+        currentRole = r;
+        document.getElementById('roleSwitch').value = r;
+      }
+      if (c && ['ALL', 'C1', 'C2'].includes(c)) {
+        document.getElementById('companySwitch').value = c;
+      }
+      document.getElementById('companySwitchWrap').classList.toggle('hidden', currentRole !== 'SA');
+    }
+
+    function getCompanyScope() {
+      return currentRole === 'SA' ? document.getElementById('companySwitch').value : 'C1';
+    }
+
+    function updateNavLinks() {
+      const q = `?role=${encodeURIComponent(currentRole)}&company=${encodeURIComponent(getCompanyScope())}`;
+      document.getElementById('linkDashboard').href = `dashboard.html${q}`;
+      document.getElementById('linkAttendance').href = `attendance.html${q}`;
+      document.getElementById('linkLeave').href = `leave.html${q}`;
+      document.getElementById('linkMyAssets').href = `my-assets.html${q}`;
+      document.getElementById('linkProfile').href = `profile.html${q}`;
+      document.getElementById('nav-apr').href = `approvals.html${q}`;
+      document.getElementById('nav-emp').href = `employees.html${q}`;
+      document.getElementById('nav-prb').href = `probation.html${q}`;
+      document.getElementById('backDashBtn').href = `dashboard.html${q}`;
+    }
+
+    function onRoleChange() {
+      currentRole = document.getElementById('roleSwitch').value;
+      document.getElementById('companySwitchWrap').classList.toggle('hidden', currentRole !== 'SA');
+      renderAll();
+    }
+
+    function getScopedList() {
+      const scope = getCompanyScope();
+      return PROBATION_LIST.filter(p => {
+        if (currentRole === 'SA') return scope === 'ALL' ? true : p.company === scope;
+        if (currentRole === 'ADMIN' || currentRole === 'HR') return p.company === 'C1';
+        return false;
+      });
+    }
+
+    function renderAll() {
+      updateNavLinks();
+      renderChrome();
+      const canAccess = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+      document.getElementById('deniedSection').classList.toggle('hidden', canAccess);
+      document.getElementById('probWorkspace').classList.toggle('hidden', !canAccess);
+      if (!canAccess) return;
+
+      renderDueBannerAndKpis();
+      renderTabCounts();
+      renderTable();
+    }
+
+    function renderChrome() {
+      const scope = getCompanyScope();
+      const roleMeta = {
+        SA:    { pill: 'Super admin · CEO', name: 'ธนพล วงศ์ใหญ่', av: 'ธ', aprBadge: '5' },
+        ADMIN: { pill: 'Admin · ผู้อำนวยการ', name: 'วิภาดา สุขสันต์', av: 'ว', aprBadge: '2' },
+        HR:    { pill: 'HR · ผู้จัดการ', name: 'สมหญิง ใจดี', av: 'ส', aprBadge: '2' },
+        LEAD:  { pill: 'Lead · หัวหน้าทีม', name: 'กิตติพงษ์ รุ่งเรือง', av: 'ก', aprBadge: '' },
+        EMP:   { pill: 'Employee · พนักงาน', name: 'สมชาย ตัวอย่าง', av: 'ช', aprBadge: '' }
+      }[currentRole];
+
+      document.getElementById('rolePill').textContent = roleMeta.pill;
+      document.getElementById('userName').textContent = roleMeta.name;
+      document.getElementById('userAvatar').textContent = roleMeta.av;
+
+      const compLabel = currentRole === 'SA'
+        ? (scope === 'ALL' ? 'ขอบเขต: ทั้ง 2 บริษัท' : COMPANIES[scope])
+        : (currentRole === 'LEAD' ? `${COMPANIES.C1} · ทีม Dev` : COMPANIES.C1);
+      document.getElementById('companyBadge').textContent = compLabel;
+
+      const isMgmt = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+      const isLead = currentRole === 'LEAD';
+      const isSA = currentRole === 'SA';
+
+      document.getElementById('nav-mgmt-group').classList.toggle('hidden', !isMgmt && !isLead);
+      document.getElementById('nav-apr').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-apr-badge').textContent = roleMeta.aprBadge;
+      document.getElementById('nav-emp').classList.toggle('hidden', !isMgmt && !isLead);
+      document.getElementById('nav-prb').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-ast').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-cal').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-rpt').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-acc').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-org').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-set').classList.toggle('hidden', !isSA);
+      document.getElementById('nav-aud').classList.toggle('hidden', !isSA);
+    }
+
+    function renderDueBannerAndKpis() {
+      const list = getScopedList();
+      const active = list.filter(p => p.status === 'in_probation');
+      const pre15 = active.filter(p => p.stage === 'pre15');
+      const full119 = active.filter(p => p.stage === 'full119');
+      const dueSoon = active.filter(p => p.alertSent);
+
+      const b = document.getElementById('dueAlertBanner');
+      b.classList.toggle('clear', dueSoon.length === 0);
+      document.getElementById('dueAlertTitle').textContent = dueSoon.length > 0
+        ? 'แจ้งเตือน HR: พนักงานทดลองงานใกล้ครบกำหนดประเมิน (PRB-03)'
+        : 'ไม่มีพนักงานทดลองงานที่ถึงเกณฑ์แจ้งเตือนด่วนในขณะนี้';
+      document.getElementById('dueAlertSub').textContent = dueSoon.length > 0
+        ? `มีผู้ถึงเกณฑ์แจ้งเตือนแล้ว ${dueSoon.length} คน (ต่างชาติ Pre-15 วัน เตือนก่อน 5 วัน: ${dueSoon.filter(x => x.stage === 'pre15').length} คน · รอบ 119 วัน เตือนก่อน 20 วัน: ${dueSoon.filter(x => x.stage === 'full119').length} คน)`
+        : 'พนักงานทดลองงานทุกรายยังไม่ถึงรอบวันแจ้งเตือน หรือได้รับการบันทึกผลประเมินเรียบร้อยแล้ว';
+      const badge = document.getElementById('dueAlertBadge');
+      badge.textContent = dueSoon.length > 0 ? `ต้องประเมิน ${dueSoon.length} คน` : 'ครบเรียบร้อย';
+      badge.className = dueSoon.length > 0 ? 'b-bad' : 'b-ok';
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi">
+          <div class="kpi-label">กำลังทดลองงานทั้งหมด</div>
+          <div class="kpi-val" style="color:#2457C5;">${active.length} คน</div>
+          <div class="kpi-sub">โควตาวันลาตั้งต้น = 0 วัน</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">ต่างชาติ ขั้นที่ 1 (Pre-15 วัน)</div>
+          <div class="kpi-val" style="color:#8A5200;">${pre15.length} คน</div>
+          <div class="kpi-sub">แจ้งเตือน HR ล่วงหน้า 5 วัน</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">รอบ 119 วัน (ไทย + ต่างชาติขั้น 2)</div>
+          <div class="kpi-val" style="color:#173A85;">${full119.length} คน</div>
+          <div class="kpi-sub">แจ้งเตือน HR ล่วงหน้า 20 วัน</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">ใกล้ครบกำหนด (แจ้งเตือนแล้ว)</div>
+          <div class="kpi-val" style="color:${dueSoon.length > 0 ? '#B42318' : '#17643D'};">${dueSoon.length} คน</div>
+          <div class="kpi-sub">พร้อมบันทึกผล ผ่าน / ไม่ผ่าน</div>
+        </div>
+      `;
+    }
+
+    function renderTabCounts() {
+      const list = getScopedList();
+      const actN = list.filter(p => p.status === 'in_probation').length;
+      const histN = list.filter(p => p.status !== 'in_probation').length;
+      const ca = document.getElementById('cnt-active');
+      ca.textContent = actN;
+      ca.className = `tab-count ${actN === 0 ? 'zero' : ''}`;
+      document.getElementById('cnt-history').textContent = histN;
+
+      document.getElementById('tab-active').classList.toggle('on', activeTab === 'active');
+      document.getElementById('tab-history').classList.toggle('on', activeTab === 'history');
+    }
+
+    function switchTab(t) {
+      activeTab = t;
+      renderTabCounts();
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const natF = document.getElementById('natFilter').value;
+      const stgF = document.getElementById('stageFilter').value;
+
+      let rows = getScopedList().filter(p => activeTab === 'active' ? p.status === 'in_probation' : p.status !== 'in_probation');
+      if (natF !== 'ALL') rows = rows.filter(p => p.nationality === natF);
+      if (stgF !== 'ALL') rows = rows.filter(p => p.stage === stgF);
+      if (q) rows = rows.filter(p => p.name.toLowerCase().includes(q) || p.empCode.toLowerCase().includes(q));
+
+      if (activeTab === 'active') rows.sort((a, b) => a.daysLeft - b.daysLeft);
+
+      const thead = document.getElementById('tableHead');
+      const tbody = document.getElementById('tableBody');
+
+      if (activeTab === 'active') {
+        document.getElementById('tableTitle').textContent = 'รายการพนักงานที่กำลังทดลองงาน';
+        document.getElementById('tableSub').textContent = 'เรียงจากจำนวนวันที่เหลือน้อยที่สุดก่อน · ไม่มีการขยายเวลาทดลองงาน · โควตาวันลาตั้งต้น = 0 จนกว่าจะผ่านขั้น 119 วัน';
+        thead.innerHTML = `<tr>
+          <th class="th">รหัส / พนักงาน</th>
+          <th class="th">บริษัท / ทีม</th>
+          <th class="th">ขั้นทดลองงาน</th>
+          <th class="th">ช่วงวันทดลองงาน</th>
+          <th class="th">ความคืบหน้า / คงเหลือ</th>
+          <th class="th">การแจ้งเตือน HR</th>
+          <th class="th">จัดการ</th>
+        </tr>`;
+
+        tbody.innerHTML = rows.map(p => {
+          const pct = Math.min(100, Math.round((p.daysElapsed / p.totalDays) * 100));
+          const barColor = p.alertSent ? (p.stage === 'pre15' ? '#D92D20' : '#E08B00') : '#2457C5';
+          const stageBadge = p.stage === 'pre15'
+            ? '<span class="b-wait">Pre-15 วัน (ขั้น 1)</span>'
+            : (p.nationality === 'foreign' ? '<span class="b-blue">Full 119 วัน (ขั้น 2)</span>' : '<span class="b-n">119 วัน (ไทย)</span>');
+
+          return `
+            <tr>
+              <td class="td">
+                <strong class="mono">${p.empCode}</strong> · <strong>${p.name}</strong>
+                <div class="mut">${p.position} · ${p.nationality === 'foreign' ? 'ต่างชาติ (Passport)' : 'สัญชาติไทย'}</div>
+              </td>
+              <td class="td">
+                <strong>${COMPANIES[p.company]}</strong>
+                <div class="mut">${p.team}</div>
+              </td>
+              <td class="td">${stageBadge}</td>
+              <td class="td" style="white-space:nowrap;">
+                <div>${p.startDate} – <strong>${p.endDate}</strong></div>
+                <div class="mut">รวม ${p.totalDays} วัน (นับรวมวันหยุด)</div>
+              </td>
+              <td class="td">
+                <div class="prog-wrap">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;">
+                    <span>${p.daysElapsed}/${p.totalDays} วัน</span>
+                    <strong style="color:${barColor};">เหลือ ${p.daysLeft} วัน</strong>
+                  </div>
+                  <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${barColor};"></div></div>
+                </div>
+              </td>
+              <td class="td">
+                ${p.alertSent
+                  ? `<span class="b-bad">แจ้งเตือนแล้ว (ก่อน ${p.alertDays} วัน)</span>`
+                  : `<span class="b-n">รอเตือนก่อนครบ ${p.alertDays} วัน</span>`}
+              </td>
+              <td class="td">
+                <button class="pri sm" type="button" onclick="openEvalModal('${p.id}')">บันทึกผลประเมิน</button>
+              </td>
+            </tr>
+          `;
+        }).join('') || '<tr><td class="td" colspan="7" style="text-align:center;color:#4A5570;">ไม่มีพนักงานที่กำลังทดลองงานตามเงื่อนไขที่เลือก</td></tr>';
+      } else {
+        document.getElementById('tableTitle').textContent = 'ประวัติผลประเมินทดลองงาน';
+        document.getElementById('tableSub').textContent = 'แสดงผลประเมินที่ผ่านมาทั้งหมดพร้อมหมายเหตุและผู้บันทึกผล (Audit Log)';
+        thead.innerHTML = `<tr>
+          <th class="th">รหัส / พนักงาน</th>
+          <th class="th">บริษัท / ทีม</th>
+          <th class="th">รอบประเมิน</th>
+          <th class="th">ผลการประเมิน</th>
+          <th class="th">หมายเหตุผลประเมิน</th>
+          <th class="th">ผู้บันทึก / วันที่</th>
+        </tr>`;
+        tbody.innerHTML = rows.map(p => `
+          <tr>
+            <td class="td">
+              <strong class="mono">${p.empCode}</strong> · <strong>${p.name}</strong>
+              <div class="mut">${p.position}</div>
+            </td>
+            <td class="td"><strong>${COMPANIES[p.company]}</strong><div class="mut">${p.team}</div></td>
+            <td class="td">${p.stageLabel}</td>
+            <td class="td">${p.status === 'passed' ? '<span class="b-ok">ผ่านทดลองงาน</span>' : '<span class="b-bad">ไม่ผ่านทดลองงาน</span>'}</td>
+            <td class="td">${p.resultNote}</td>
+            <td class="td" style="white-space:nowrap;"><strong>${p.decidedBy}</strong><div class="mut">${p.decidedAt}</div></td>
+          </tr>
+        `).join('') || '<tr><td class="td" colspan="6" style="text-align:center;color:#4A5570;">ยังไม่มีประวัติผลประเมิน</td></tr>';
+      }
+    }
+
+    function openEvalModal(id) {
+      const p = PROBATION_LIST.find(x => x.id === id);
+      if (!p) return;
+      evalTargetId = id;
+
+      document.getElementById('evalTitle').textContent = `บันทึกผลประเมิน: ${p.name}`;
+      document.getElementById('evalSub').textContent = `${p.empCode} · ${COMPANIES[p.company]} · ${p.team} · ครบกำหนด ${p.endDate} (เหลือ ${p.daysLeft} วัน)`;
+      document.getElementById('evalNote').value = '';
+
+      const stageBox = document.getElementById('evalStageBox');
+      const postNote = document.getElementById('evalPostActionNote');
+      const passBtn = document.getElementById('btnPassEval');
+
+      if (p.nationality === 'foreign') {
+        stageBox.innerHTML = `
+          <div class="stage-grid">
+            <div class="stage-card ${p.stage === 'pre15' ? 'active' : 'done'}">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>ขั้นที่ 1: Pre-Probation 15 วัน</strong>
+                <span class="${p.stage === 'pre15' ? 'b-wait' : 'b-ok'}">${p.stage === 'pre15' ? 'กำลังประเมิน' : 'ผ่านแล้ว'}</span>
+              </div>
+              <div class="mut" style="margin-top:4px;">แจ้งเตือน HR ล่วงหน้า 5 วัน · โควตาวันลา = 0</div>
+            </div>
+            <div class="stage-card ${p.stage === 'full119' ? 'active' : ''}">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>ขั้นที่ 2: Full Probation 119 วัน</strong>
+                <span class="${p.stage === 'full119' ? 'b-wait' : 'b-n'}">${p.stage === 'full119' ? 'กำลังประเมิน' : 'รอผลขั้นที่ 1'}</span>
+              </div>
+              <div class="mut" style="margin-top:4px;">แจ้งเตือน HR ล่วงหน้า 20 วัน · ผ่านแล้วสร้างโควตาวันลา</div>
+            </div>
+          </div>
+        `;
+      } else {
+        stageBox.innerHTML = `
+          <div class="stage-card active">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>รอบทดลองงานคนไทย: 119 วัน (นับรวมวันหยุด)</strong>
+              <span class="b-wait">เหลือ ${p.daysLeft} วัน</span>
+            </div>
+            <div class="mut" style="margin-top:4px;">วันเริ่มงาน ${p.startDate} → ครบกำหนด ${p.endDate} · แจ้งเตือน HR ล่วงหน้า 20 วัน</div>
+          </div>
+        `;
+      }
+
+      if (p.stage === 'pre15') {
+        postNote.innerHTML = '<strong>ผลอัตโนมัติเมื่อกด "ผ่าน (ส่งต่อขั้น 119 วัน)":</strong> ระบบจะเปลี่ยนรอบทดลองงานของพนักงานต่างชาติรายนี้เข้าสู่ <strong>ขั้นที่ 2: Full Probation 119 วัน</strong> พร้อมตั้งวันแจ้งเตือน HR ล่วงหน้า 20 วันโดยอัตโนมัติ (โควตาวันลายังเป็น 0 จนกว่าจะผ่านขั้น 119 วัน)';
+        passBtn.textContent = 'ผ่าน → ส่งต่อขั้น 119 วัน';
+      } else {
+        postNote.innerHTML = '<strong>ผลอัตโนมัติเมื่อกด "ผ่านทดลองงาน (119 วัน)":</strong> ปรับประเภทพนักงานเป็น <strong>พนักงานประจำ</strong> และสร้างโควตาลากิจ <strong>3 วัน/ปี</strong> อัตโนมัติ (QUO-03) พร้อมบันทึก Audit Log';
+        passBtn.textContent = 'ผ่านทดลองงาน (119 วัน)';
+      }
+
+      const warn = document.getElementById('evalAssetWarn');
+      if (p.heldAssets.length > 0) {
+        warn.classList.remove('hidden');
+        warn.innerHTML = `<strong>หมายเหตุทรัพย์สินถือครอง:</strong> พนักงานรายนี้ถือครอง <strong>${p.heldAssets.join(', ')}</strong> หากบันทึก "ไม่ผ่าน" กรุณาติดตามรับคืนทรัพย์สินก่อนพ้นสภาพ`;
+      } else {
+        warn.classList.add('hidden');
+      }
+
+      document.getElementById('evalModal').classList.add('open');
+    }
+
+    function submitEvaluation(outcome) {
+      const p = PROBATION_LIST.find(x => x.id === evalTargetId);
+      if (!p) return;
+      const note = document.getElementById('evalNote').value.trim();
+      if (!note) {
+        toast('กรุณากรอกหมายเหตุผลการประเมินก่อนบันทึก');
+        document.getElementById('evalNote').focus();
+        return;
+      }
+
+      const actor = `${document.getElementById('userName').textContent} (${currentRole === 'SA' ? 'CEO' : currentRole})`;
+
+      if (outcome === 'passed' && p.stage === 'pre15') {
+        // Transition Foreigner Stage 1 (15d) -> Stage 2 (119d)
+        p.stage = 'full119';
+        p.stageLabel = 'ขั้นที่ 2: Full 119 วัน (ต่างชาติ)';
+        p.totalDays = 119;
+        p.daysElapsed = 15;
+        p.daysLeft = 104;
+        p.endDate = '22 มี.ค. 2570';
+        p.alertDays = 20;
+        p.alertSent = false;
+        closeModal('evalModal');
+        renderAll();
+        toast(`บันทึกผลผ่านขั้น Pre-15 วันแล้ว · เปลี่ยน ${p.empCode} เข้าสู่ขั้นที่ 2 (Full 119 วัน) อัตโนมัติ`);
+        return;
+      }
+
+      p.status = outcome;
+      p.resultNote = outcome === 'passed'
+        ? `${note} · ปรับเป็นพนักงานประจำและสร้างโควตาลากิจ 3 วันอัตโนมัติ`
+        : `${note}${document.getElementById('evalAutoResign').checked ? ' · ปรับสถานะลาออกและปิดบัญชีแล้ว' : ''}`;
+      p.decidedBy = actor;
+      p.decidedAt = '3 ธ.ค. 2569';
+
+      closeModal('evalModal');
+      renderAll();
+      toast(outcome === 'passed'
+        ? `บันทึกผล "ผ่านทดลองงาน" ให้ ${p.empCode} แล้ว (สร้างโควตาลากิจอัตโนมัติ · Audit Log)`
+        : `บันทึกผล "ไม่ผ่านทดลองงาน" ให้ ${p.empCode} แล้ว (Audit Log)`);
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    let toastTimer;
+    function toast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(b => {
+      b.addEventListener('click', (e) => { if (e.target === b) b.classList.remove('open'); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(b => b.classList.remove('open'));
+    });
+
+    initFromUrl();
+    renderAll();
+  </script>
+</body>
+</html>

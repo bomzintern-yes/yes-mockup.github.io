@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yes Web Management — ทรัพย์สิน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'Leelawadee UI', system-ui, -apple-system, sans-serif;
+      background: #F4F6FA;
+      color: #1B2333;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    a { color: #2457C5; text-decoration: none; }
+    a:hover { color: #173A85; text-decoration: underline; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .nav:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #F5B301;
+      outline-offset: 2px;
+    }
+    .skip { position: absolute; left: -9999px; top: 8px; }
+    .skip:focus { left: 8px; background: #fff; color: #173A85; padding: 10px 14px; border-radius: 8px; z-index: 99; }
+
+    .shell { display: flex; min-height: 100vh; width: 100%; }
+
+    /* Sidebar (Exact #17203A theme) */
+    aside.sidebar {
+      width: 240px;
+      flex: 0 0 240px;
+      background: #17203A;
+      color: #CBD3E3;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #2B3754;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #3E7BFA;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 600; line-height: 1.2; color: #fff; }
+    .brand-sub { font-size: 12px; color: #9FB0D0; }
+    .nav-group { font-size: 12px; font-weight: 600; color: #9FB0D0; padding: 12px 12px 4px 12px; letter-spacing: 0.2px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #CBD3E3;
+      font-size: 14px;
+      text-decoration: none;
+      min-height: 40px;
+      transition: background .15s, color .15s;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+    .nav svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.9; }
+    .nav:hover { background: #2F4170; color: #fff; text-decoration: none; }
+    .nav.on {
+      background: #3E7BFA;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: inset 4px 0 0 #F5B301;
+    }
+    .nav.on:hover { background: #3E7BFA; }
+    .nav-pill {
+      margin-left: auto;
+      background: #F5B301;
+      color: #1B2333;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+    .nav-tag {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #2B3754;
+      color: #CBD3E3;
+    }
+    .sidebar-foot {
+      margin-top: auto;
+      border-top: 1px solid #2B3754;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Main */
+    main#main {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 22px 28px 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Preview Bar (Controls only) */
+    .preview-bar {
+      background: #E4ECFF;
+      border: 1px solid #C7D6F5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: #173A85;
+    }
+    .preview-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .preview-bar select {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #A8BDEA;
+      background: #fff;
+      color: #1B2333;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .page-title { margin: 0; font-size: 24px; font-weight: 700; color: #1B2333; line-height: 1.25; }
+    .page-sub { margin: 2px 0 0 0; font-size: 13px; color: #4A5570; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .company-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 1px solid #D5DBE8;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #173A85;
+    }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .role-pill {
+      background: #E4ECFF;
+      color: #173A85;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .user-chip { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #C7D6F5;
+      color: #173A85;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Alert Banner */
+    .alert-banner {
+      background: #FFF6DD;
+      border: 1px solid #F0D58A;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #5C3700;
+      font-size: 13px;
+    }
+
+    /* Buttons */
+    .pri {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid #2457C5;
+      background: #2457C5;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .pri:hover { background: #173A85; border-color: #173A85; color: #fff; text-decoration: none; }
+    .sec {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      color: #1B2333;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .sec:hover { background: #F4F6FA; text-decoration: none; }
+    .sec.sm, .pri.sm { min-height: 34px; padding: 0 12px; font-size: 13px; }
+
+    /* 5-Column Interactive KPI Strip */
+    .kpi-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: #FFFFFF;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .kpi:hover { border-color: #9EB8EE; }
+    .kpi.active { border-color: #2457C5; box-shadow: 0 0 0 2px rgba(36, 87, 197, 0.14); }
+    .kpi-label { font-size: 12px; color: #4A5570; font-weight: 500; }
+    .kpi-val { font-size: 24px; font-weight: 700; line-height: 1.2; color: #1B2333; }
+    .kpi-sub { font-size: 11px; color: #4A5570; }
+
+    /* Category Breakdown Bar Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cat-box {
+      background: #F8FAFD;
+      border: 1px solid #E1E6F0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cat-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .cat-name { font-size: 13px; font-weight: 600; color: #1B2333; }
+    .cat-tot { font-size: 15px; font-weight: 700; color: #173A85; }
+    .stack-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: #E6E9F0;
+      overflow: hidden;
+      display: flex;
+    }
+    .cat-leg { font-size: 11px; color: #4A5570; display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Cards & Controls */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .h2 { margin: 0; font-size: 16px; font-weight: 600; color: #1B2333; }
+    .mut { font-size: 12px; color: #4A5570; }
+    .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ctrl-row input[type="text"], .ctrl-row select {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      font-size: 13px;
+      color: #1B2333;
+    }
+    .chk-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #1B2333;
+      background: #F8FAFD;
+      border: 1px solid #D5DBE8;
+      padding: 0 10px;
+      min-height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Badges */
+    .b-ok, .b-wait, .b-bad, .b-n, .b-blue {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .b-ok { background: #DFF3E7; color: #17643D; }
+    .b-wait { background: #FFEBC8; color: #7A4700; }
+    .b-bad { background: #FBE0DD; color: #8F1D17; }
+    .b-n { background: #E6E9F0; color: #2B3550; }
+    .b-blue { background: #E4ECFF; color: #173A85; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: #173A85; }
+
+    /* Tables */
+    .table-scroll { overflow-x: auto; width: 100%; }
+    table { width: 100%; border-collapse: collapse; }
+    .th {
+      text-align: left;
+      font-size: 12px;
+      color: #4A5570;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E1E6F0;
+      white-space: nowrap;
+    }
+    .td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #EEF1F7;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    tr:last-child .td { border-bottom: none; }
+    .act-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Form Grid (Inline Add & Edit Modal) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .form-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 600; color: #1B2333; }
+    .field input, .field select {
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      font-size: 13px;
+      color: #1B2333;
+      width: 100%;
+    }
+    .field select:disabled { background: #F4F6FA; color: #4A5570; }
+    .form-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      border-top: 1px solid #E1E6F0;
+      padding-top: 12px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 32, 58, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #E1E6F0;
+      max-width: 540px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 18px 40px rgba(23, 32, 58, 0.24);
+    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 16px;
+      background: #F8FAFD;
+      border: 1px solid #E1E6F0;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .denied-card {
+      background: #FFFFFF;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hidden { display: none !important; }
+    .mob-menu-btn { display: none; }
+
+    @media (max-width: 1120px) {
+      .kpi-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      aside.sidebar { position: fixed; left: -260px; z-index: 100; transition: left .2s; }
+      aside.sidebar.open { left: 0; }
+      .mob-menu-btn { display: inline-flex; }
+      main#main { padding: 16px; }
+      .kpi-grid-5, .cat-grid, .form-grid, .form-grid.cols-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <div class="shell">
+    <!-- SIDEBAR (Exact #17203A Theme — Linked across all 9 mockup pages) -->
+    <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
+      <div class="brand">
+        <div class="brand-mark">Y</div>
+        <div>
+          <div class="brand-title">Yes Web</div>
+          <div class="brand-sub">Management</div>
+        </div>
+      </div>
+
+      <div class="nav-group">ภาพรวม</div>
+      <a class="nav" id="linkDashboard" href="dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+
+      <div class="nav-group">งานของฉัน</div>
+      <a class="nav" id="linkAttendance" href="attendance.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>ลงเวลาและประวัติ</span>
+      </a>
+      <a class="nav" id="linkLeave" href="leave.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>ใบลา</span>
+      </a>
+      <a class="nav" id="linkMyAssets" href="my-assets.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+        <span>ทรัพย์สินของฉัน</span>
+      </a>
+      <a class="nav" id="linkProfile" href="profile.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>ข้อมูลของฉัน</span>
+      </a>
+
+      <!-- Management Section -->
+      <div class="nav-group" id="nav-mgmt-group">จัดการ</div>
+      <a class="nav" id="nav-apr" href="approvals.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>รออนุมัติ</span>
+        <span class="nav-pill" id="nav-apr-badge">2</span>
+      </a>
+      <a class="nav" id="nav-emp" href="employees.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>รายชื่อพนักงาน</span>
+      </a>
+      <a class="nav" id="nav-prb" href="probation.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+        <span>ทดลองงาน</span>
+      </a>
+      <a class="nav on" id="nav-ast" href="assets.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>ทรัพย์สิน</span>
+      </a>
+      <button class="nav" id="nav-cal" type="button" onclick="toast('เมนู: ปฏิทินวันหยุด')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>ปฏิทินวันหยุด</span>
+      </button>
+      <button class="nav" id="nav-rpt" type="button" onclick="toast('เมนู: รายงานรายเดือน')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>รายงานรายเดือน</span>
+      </button>
+      <button class="nav" id="nav-acc" type="button" onclick="toast('เมนู: บัญชีผู้ใช้และ Role')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>บัญชีผู้ใช้และ Role</span>
+      </button>
+      <button class="nav" id="nav-org" type="button" onclick="toast('เมนู: องค์กร')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>
+        <span>องค์กร</span>
+      </button>
+
+      <!-- System Section -->
+      <div class="nav-group">ระบบ</div>
+      <button class="nav" type="button" onclick="toast('เมนู: ประวัติการแจ้งเตือน')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>ประวัติการแจ้งเตือน</span>
+      </button>
+      <button class="nav" id="nav-set" type="button" onclick="toast('เมนู: ตั้งค่าระบบ (เฉพาะ CEO)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>ตั้งค่าระบบ</span>
+        <span class="nav-tag">CEO</span>
+      </button>
+      <button class="nav" id="nav-aud" type="button" onclick="toast('เมนู: ประวัติระบบ Audit Log (เฉพาะ CEO)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>ประวัติระบบ (Audit)</span>
+        <span class="nav-tag">CEO</span>
+      </button>
+
+      <div class="sidebar-foot">
+        <button class="nav" type="button" onclick="toast('สลับไปมุมมองมือถือพนักงาน')">มุมมองพนักงาน (มือถือ)</button>
+        <button class="nav" type="button" onclick="toast('ออกจากระบบ')">ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="main">
+      <!-- Preview Bar (Controls only) -->
+      <div class="preview-bar">
+        <div class="preview-controls">
+          <label for="roleSwitch">ทดลองมุมมอง Role:</label>
+          <select id="roleSwitch" onchange="onRoleChange()">
+            <option value="HR" selected>HR · ผู้จัดการ (บริษัท1)</option>
+            <option value="SA">Super admin · CEO (ทั้ง 2 บริษัท)</option>
+            <option value="ADMIN">Admin · ผู้อำนวยการ (บริษัท1)</option>
+            <option value="LEAD">Lead · หัวหน้าทีม (ไม่มีสิทธิ์เข้าถึง)</option>
+            <option value="EMP">Employee · พนักงานทั่วไป (ไม่มีสิทธิ์เข้าถึง)</option>
+          </select>
+          <span id="companySwitchWrap" class="hidden">
+            <label for="companySwitch">บริษัท:</label>
+            <select id="companySwitch" onchange="renderAll()">
+              <option value="ALL">รวมทั้ง 2 บริษัท</option>
+              <option value="C1">บริษัท1</option>
+              <option value="C2">บริษัท2</option>
+            </select>
+          </span>
+        </div>
+      </div>
+
+      <!-- Page Header -->
+      <header class="topbar">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="sec sm mob-menu-btn" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ เมนู</button>
+            <h1 class="page-title">ทรัพย์สิน</h1>
+          </div>
+          <div class="page-sub">
+            <span>ภาพรวมทรัพย์สินทั้งหมดที่มีของบริษัท ทะเบียนอุปกรณ์ ผู้ถือครอง และสร้าง QR Code</span>
+            <span class="company-badge" id="companyBadge">บริษัท1</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="pri sm" id="btnAddAsset" type="button" onclick="openAddAssetInline()">+ เพิ่มทรัพย์สิน</button>
+          <span class="role-pill" id="rolePill">HR · ผู้จัดการ</span>
+          <div class="user-chip">
+            <div class="avatar" id="userAvatar">ส</div>
+            <span id="userName">สมหญิง ใจดี</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- NO-PERMISSION STATE (For Lead / Employee) -->
+      <section class="denied-card hidden" id="deniedSection">
+        <span class="b-bad">ไม่มีสิทธิ์เข้าถึงหน้าทะเบียนทรัพย์สินบริษัท</span>
+        <h2 class="h2">หน้าทะเบียนทรัพย์สินรวมจำกัดเฉพาะ HR, Admin และ Super admin (CEO)</h2>
+        <div class="mut" style="max-width:460px;">
+          คุณสามารถดูรายการอุปกรณ์ที่ถือครองอยู่และยื่นคำขอยืม-คืน-เปลี่ยนได้ที่หน้า <strong>ทรัพย์สินของฉัน</strong>
+        </div>
+        <a class="pri sm" id="goMyAssetsBtn" href="my-assets.html" style="margin-top:6px;">ไปที่หน้าทรัพย์สินของฉัน</a>
+      </section>
+
+      <!-- ASSETS WORKSPACE -->
+      <div id="assetsWorkspace" style="display:flex;flex-direction:column;gap:18px;">
+        <!-- Alert Banner: Warranty Expiring & Pending Asset Requests -->
+        <div class="alert-banner" id="assetAlertBanner">
+          <div>
+            <strong>สรุปสิ่งที่ต้องติดตาม:</strong>
+            <span id="assetAlertText">—</span>
+          </div>
+          <a class="sec sm" id="goApprovalsBtn" href="approvals.html">ไปหน้าอนุมัติคำขอทรัพย์สิน →</a>
+        </div>
+
+        <!-- 5 Interactive KPI Status Cards -->
+        <section class="kpi-grid-5" id="kpiGrid"></section>
+
+        <!-- Category Overview Breakdown -->
+        <section class="card" id="categorySection">
+          <div class="card-head">
+            <div>
+              <h2 class="h2">ภาพรวมทรัพย์สินแยกตามประเภทอุปกรณ์</h2>
+              <div class="mut">เปรียบเทียบจำนวนอุปกรณ์ที่ใช้งานอยู่ vs พร้อมใช้ในคลัง vs ส่งซ่อม ในแต่ละหมวดหมู่</div>
+            </div>
+            <div style="display:flex;gap:10px;font-size:12px;color:#4A5570;flex-wrap:wrap;">
+              <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#2457C5;margin-right:4px;"></span>ถูกยืมอยู่</span>
+              <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#1E7F4F;margin-right:4px;"></span>พร้อมใช้ในคลัง</span>
+              <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#E08B00;margin-right:4px;"></span>ส่งซ่อม</span>
+            </div>
+          </div>
+          <div class="cat-grid" id="catGrid"></div>
+        </section>
+
+        <!-- INLINE ADD ASSET FORM (Rendered directly on main page, NOT popup) -->
+        <section class="card hidden" id="addAssetSection">
+          <div class="card-head">
+            <div>
+              <h2 class="h2">เพิ่มทรัพย์สินใหม่เข้าทะเบียนบริษัท</h2>
+              <div class="mut">รหัสทรัพย์สิน (asset_code) ต้องไม่ซ้ำกัน · ระบบสร้าง QR Code และบันทึกลง Audit Log อัตโนมัติ</div>
+            </div>
+            <button class="sec sm" type="button" onclick="closeAddAssetInline()">← กลับไปตารางทะเบียนทรัพย์สิน</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="naCode">รหัสทรัพย์สิน (asset_code · UNIQUE) *</label>
+              <input id="naCode" type="text" placeholder="เช่น AST-1120" />
+            </div>
+            <div class="field">
+              <label for="naCompany">บริษัทเจ้าของทรัพย์สิน *</label>
+              <select id="naCompany">
+                <option value="C1">บริษัท1</option>
+                <option value="C2">บริษัท2</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="naType">ประเภทอุปกรณ์ *</label>
+              <select id="naType">
+                <option value="คอมพิวเตอร์พกพา">คอมพิวเตอร์พกพา</option>
+                <option value="จอมอนิเตอร์">จอมอนิเตอร์</option>
+                <option value="แท็บเล็ต">แท็บเล็ต</option>
+                <option value="อุปกรณ์เสริม">อุปกรณ์เสริม</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="naName">ชื่อ / รุ่นทรัพย์สิน *</label>
+              <input id="naName" type="text" placeholder="เช่น MacBook Pro 14&quot; M4 (16GB / 512GB)" />
+            </div>
+            <div class="field">
+              <label for="naStatus">สถานะเริ่มต้น *</label>
+              <select id="naStatus" onchange="onAddStatusChange()">
+                <option value="available">พร้อมใช้งาน (available · อยู่คลัง)</option>
+                <option value="in_use">ถูกยืมอยู่ (in_use · มีผู้ถือครอง)</option>
+                <option value="repair">ส่งซ่อม (repair)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="naHolder">ผู้ถือครอง (เว้นว่าง = อยู่คลัง)</label>
+              <input id="naHolder" type="text" placeholder="เช่น YES218 สมชาย ตัวอย่าง (หรือเว้นว่าง)" />
+            </div>
+            <div class="field">
+              <label for="naWarranty">วันหมดประกัน (warranty_end) *</label>
+              <input id="naWarranty" type="date" value="2027-12-31" />
+            </div>
+            <div class="field full">
+              <label for="naCond">สภาพอุปกรณ์ (condition) *</label>
+              <input id="naCond" type="text" value="ของใหม่ (100%)" placeholder="เช่น ของใหม่ (100%) / สภาพดี (95%)" />
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button class="sec sm" type="button" onclick="closeAddAssetInline()">ยกเลิก</button>
+            <button class="pri sm" type="button" onclick="submitNewAsset()">บันทึกทรัพย์สิน &amp; สร้าง QR Code</button>
+          </div>
+        </section>
+
+        <!-- ASSET REGISTRY TABLE -->
+        <section class="card" id="registrySection">
+          <div class="card-head">
+            <div>
+              <h2 class="h2">ทะเบียนทรัพย์สินทั้งหมด (ASSET)</h2>
+              <div class="mut">คลิกที่การ์ดสถานะด้านบนหรือใช้ตัวกรองเพื่อค้นหา · ผู้ถือครองว่าง = อยู่คลังบริษัท</div>
+            </div>
+            <div class="ctrl-row">
+              <input id="searchInput" type="text" placeholder="ค้นหารหัส AST-xxxx ชื่อ หรือผู้ถือครอง..." oninput="renderTable()" />
+              <select id="typeFilter" onchange="renderTable()">
+                <option value="ALL">ทุกประเภทอุปกรณ์</option>
+                <option value="คอมพิวเตอร์พกพา">คอมพิวเตอร์พกพา</option>
+                <option value="จอมอนิเตอร์">จอมอนิเตอร์</option>
+                <option value="แท็บเล็ต">แท็บเล็ต</option>
+                <option value="อุปกรณ์เสริม">อุปกรณ์เสริม</option>
+              </select>
+              <select id="statusFilter" onchange="onStatusFilterSelect()">
+                <option value="ALL">ทุกสถานะ</option>
+                <option value="available">พร้อมใช้งาน (คลัง)</option>
+                <option value="in_use">ถูกยืมอยู่</option>
+                <option value="repair">ส่งซ่อม</option>
+                <option value="retired">ปลดระวาง</option>
+              </select>
+              <label class="chk-wrap">
+                <input id="warrantyOnly" type="checkbox" onchange="renderTable()" />
+                <span>เฉพาะใกล้หมดประกัน</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="th">รหัสทรัพย์สิน</th>
+                  <th class="th">ชื่อทรัพย์สิน / ประเภท</th>
+                  <th class="th">บริษัท</th>
+                  <th class="th">สถานะ</th>
+                  <th class="th">ผู้ถือครองปัจจุบัน</th>
+                  <th class="th">สภาพ</th>
+                  <th class="th">วันหมดประกัน</th>
+                  <th class="th">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="assetTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: EDIT ASSET (AST-01) -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 class="h2" id="editTitle">แก้ไขข้อมูลทรัพย์สิน</h2>
+          <div class="mut" id="editSub">—</div>
+        </div>
+        <button class="sec sm" type="button" onclick="closeModal('editModal')">ปิด</button>
+      </div>
+
+      <div class="form-grid cols-2">
+        <div class="field full">
+          <label for="edName">ชื่อ / รุ่นทรัพย์สิน *</label>
+          <input id="edName" type="text" />
+        </div>
+        <div class="field">
+          <label for="edStatus">สถานะทรัพย์สิน *</label>
+          <select id="edStatus">
+            <option value="available">พร้อมใช้งาน (available)</option>
+            <option value="in_use">ถูกยืมอยู่ (in_use)</option>
+            <option value="repair">ส่งซ่อม (repair)</option>
+            <option value="retired">ปลดระวาง (retired)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edHolder">ผู้ถือครอง (เว้นว่าง = อยู่คลัง)</label>
+          <input id="edHolder" type="text" placeholder="เช่น YES218 สมชาย ตัวอย่าง" />
+        </div>
+        <div class="field">
+          <label for="edCond">สภาพอุปกรณ์ *</label>
+          <input id="edCond" type="text" />
+        </div>
+        <div class="field">
+          <label for="edWarranty">วันหมดประกัน</label>
+          <input id="edWarranty" type="text" />
+        </div>
+      </div>
+
+      <div class="form-foot">
+        <button class="sec sm" type="button" onclick="closeModal('editModal')">ยกเลิก</button>
+        <button class="pri sm" type="button" onclick="saveAssetEdit()">บันทึกการแก้ไข (Audit Log)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: QR CODE PREVIEW & PRINT (AST-02) -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-head">
+        <div>
+          <h2 class="h2" id="qrTitle">QR Code ทรัพย์สิน</h2>
+          <div class="mut" id="qrSub">—</div>
+        </div>
+        <button class="sec sm" type="button" onclick="closeModal('qrModal')">ปิด</button>
+      </div>
+      <div class="qr-box">
+        <svg width="154" height="154" viewBox="0 0 148 148" aria-label="QR Code ทรัพย์สิน">
+          <rect width="148" height="148" rx="8" fill="#ffffff" stroke="#E1E6F0"/>
+          <g fill="#17203A">
+            <rect x="14" y="14" width="36" height="36" rx="4"/><rect x="20" y="20" width="24" height="24" fill="#fff"/><rect x="26" y="26" width="12" height="12"/>
+            <rect x="98" y="14" width="36" height="36" rx="4"/><rect x="104" y="20" width="24" height="24" fill="#fff"/><rect x="110" y="26" width="12" height="12"/>
+            <rect x="14" y="98" width="36" height="36" rx="4"/><rect x="20" y="104" width="24" height="24" fill="#fff"/><rect x="26" y="110" width="12" height="12"/>
+            <rect x="60" y="16" width="8" height="8"/><rect x="76" y="16" width="12" height="8"/><rect x="60" y="32" width="16" height="8"/><rect x="82" y="32" width="8" height="16"/>
+            <rect x="16" y="60" width="16" height="8"/><rect x="40" y="60" width="12" height="12"/><rect x="60" y="56" width="16" height="16" rx="2" fill="#2457C5"/>
+            <rect x="84" y="60" width="12" height="8"/><rect x="104" y="60" width="28" height="8"/><rect x="16" y="76" width="8" height="14"/><rect x="32" y="80" width="20" height="8"/>
+            <rect x="60" y="80" width="8" height="16"/><rect x="76" y="76" width="18" height="8"/><rect x="104" y="76" width="12" height="16"/><rect x="124" y="76" width="10" height="24"/>
+            <rect x="60" y="104" width="24" height="8"/><rect x="92" y="100" width="12" height="12"/><rect x="60" y="120" width="12" height="12"/><rect x="80" y="120" width="24" height="12"/><rect x="112" y="116" width="20" height="16"/>
+          </g>
+        </svg>
+        <div class="mono" id="qrCodeLabel">AST-1042</div>
+        <div class="mut" id="qrMeta">—</div>
+      </div>
+      <div class="form-foot">
+        <button class="sec sm" type="button" onclick="toast('สั่งพิมพ์สติกเกอร์ QR Code แล้ว')">พิมพ์สติกเกอร์</button>
+        <button class="pri sm" type="button" onclick="toast('ดาวน์โหลดภาพ QR Code (.PNG) แล้ว')">ดาวน์โหลด PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastEl" style="position:fixed;bottom:20px;right:20px;background:#17203A;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:500;display:none;z-index:200;box-shadow:0 4px 12px rgba(0,0,0,0.18);"></div>
+
+  <script>
+    const COMPANIES = { C1: 'บริษัท1', C2: 'บริษัท2' };
+
+    const ASSETS = [
+      // C1 Assets
+      { code: 'AST-1001', company: 'C1', name: 'MacBook Pro 16" M3 Max', type: 'คอมพิวเตอร์พกพา', status: 'in_use', holder: 'YES001 ธนพล วงศ์ใหญ่', condition: 'สภาพดีมาก (98%)', warranty: '10 ม.ค. 2571', warrantySoon: false },
+      { code: 'AST-1042', company: 'C1', name: 'MacBook Pro 14" M3 (16GB / 512GB)', type: 'คอมพิวเตอร์พกพา', status: 'in_use', holder: 'YES012 สมหญิง ใจดี', condition: 'สภาพดี (95%)', warranty: '15 ส.ค. 2570', warrantySoon: false },
+      { code: 'AST-1071', company: 'C1', name: 'ThinkPad X1 Carbon Gen 12', type: 'คอมพิวเตอร์พกพา', status: 'in_use', holder: 'YES218 สมชาย ตัวอย่าง', condition: 'สภาพดี (92%)', warranty: '30 มิ.ย. 2570', warrantySoon: false },
+      { code: 'AST-1089', company: 'C1', name: 'MacBook Air 13" M3 (สำรองคลัง)', type: 'คอมพิวเตอร์พกพา', status: 'available', holder: '', condition: 'พร้อมใช้งาน (99%)', warranty: '15 ต.ค. 2570', warrantySoon: false },
+      { code: 'AST-2019', company: 'C1', name: 'Dell UltraSharp 27" 4K Monitor', type: 'จอมอนิเตอร์', status: 'in_use', holder: 'YES012 สมหญิง ใจดี', condition: 'มีจุดสีเพี้ยนมุมซ้าย (รอเปลี่ยน)', warranty: '20 ธ.ค. 2569', warrantySoon: true },
+      { code: 'AST-2045', company: 'C1', name: 'Dell UltraSharp 27" 4K Monitor (#สำรอง)', type: 'จอมอนิเตอร์', status: 'available', holder: '', condition: 'พร้อมใช้งาน (100%)', warranty: '15 พ.ย. 2570', warrantySoon: false },
+      { code: 'AST-2003', company: 'C1', name: 'LG 27" IPS Monitor', type: 'จอมอนิเตอร์', status: 'repair', holder: '', condition: 'ส่งศูนย์ซ่อมแผงไฟ (คาดเสร็จ 10 ธ.ค.)', warranty: '18 ธ.ค. 2569', warrantySoon: true },
+      { code: 'AST-1095', company: 'C1', name: 'iPad Air M2 (11" · ทดสอบงาน)', type: 'แท็บเล็ต', status: 'available', holder: '', condition: 'สภาพดี (96%)', warranty: '20 ก.ย. 2570', warrantySoon: false },
+      { code: 'AST-3048', company: 'C1', name: 'Keychron K2 Pro Mechanical Keyboard', type: 'อุปกรณ์เสริม', status: 'available', holder: '', condition: 'ของใหม่ (100%)', warranty: '1 ธ.ค. 2570', warrantySoon: false },
+      { code: 'AST-0912', company: 'C1', name: 'MacBook Pro 13" Intel (2019)', type: 'คอมพิวเตอร์พกพา', status: 'retired', holder: '', condition: 'แบตเสื่อม · ปลดระวางแล้ว', warranty: 'หมดประกันแล้ว', warrantySoon: false },
+      // C2 Assets
+      { code: 'AST-7001', company: 'C2', name: 'MacBook Pro 14" M3 (บริษัท2)', type: 'คอมพิวเตอร์พกพา', status: 'in_use', holder: 'YES701 ปิยะวัฒน์ เจริญศรี', condition: 'สภาพดี (96%)', warranty: '1 มี.ค. 2571', warrantySoon: false },
+      { code: 'AST-7009', company: 'C2', name: 'iPad Pro 11" (เครื่องทดสอบ)', type: 'แท็บเล็ต', status: 'in_use', holder: 'YES788 Alex Nguyen', condition: 'สภาพปกติ (รออนุมัติคืน)', warranty: '28 ธ.ค. 2569', warrantySoon: true },
+      { code: 'AST-7012', company: 'C2', name: 'MacBook Pro 14" M3 (สำรอง บริษัท2)', type: 'คอมพิวเตอร์พกพา', status: 'available', holder: '', condition: 'พร้อมใช้งาน (100%)', warranty: '15 ส.ค. 2571', warrantySoon: false },
+      { code: 'AST-7033', company: 'C2', name: 'Dell 27" Monitor (สำรอง บริษัท2)', type: 'จอมอนิเตอร์', status: 'available', holder: '', condition: 'พร้อมใช้งาน (98%)', warranty: '20 ก.ค. 2570', warrantySoon: false }
+    ];
+
+    let currentRole = 'HR';
+    let activeKpiStatus = 'ALL';
+    let isAddOpen = false;
+    let editingCode = null;
+
+    function initFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      const r = p.get('role');
+      const c = p.get('company');
+      if (r && ['HR', 'SA', 'ADMIN', 'LEAD', 'EMP'].includes(r)) {
+        currentRole = r;
+        document.getElementById('roleSwitch').value = r;
+      }
+      if (c && ['ALL', 'C1', 'C2'].includes(c)) {
+        document.getElementById('companySwitch').value = c;
+      }
+      document.getElementById('companySwitchWrap').classList.toggle('hidden', currentRole !== 'SA');
+    }
+
+    function getCompanyScope() {
+      return currentRole === 'SA' ? document.getElementById('companySwitch').value : 'C1';
+    }
+
+    function updateNavLinks() {
+      const q = `?role=${encodeURIComponent(currentRole)}&company=${encodeURIComponent(getCompanyScope())}`;
+      document.getElementById('linkDashboard').href = `dashboard.html${q}`;
+      document.getElementById('linkAttendance').href = `attendance.html${q}`;
+      document.getElementById('linkLeave').href = `leave.html${q}`;
+      document.getElementById('linkMyAssets').href = `my-assets.html${q}`;
+      document.getElementById('linkProfile').href = `profile.html${q}`;
+      document.getElementById('nav-apr').href = `approvals.html${q}`;
+      document.getElementById('nav-emp').href = `employees.html${q}`;
+      document.getElementById('nav-prb').href = `probation.html${q}`;
+      document.getElementById('nav-ast').href = `assets.html${q}`;
+      document.getElementById('goMyAssetsBtn').href = `my-assets.html${q}`;
+      document.getElementById('goApprovalsBtn').href = `approvals.html${q}`;
+    }
+
+    function onRoleChange() {
+      currentRole = document.getElementById('roleSwitch').value;
+      document.getElementById('companySwitchWrap').classList.toggle('hidden', currentRole !== 'SA');
+      activeKpiStatus = 'ALL';
+      document.getElementById('statusFilter').value = 'ALL';
+      closeAddAssetInline();
+      renderAll();
+    }
+
+    function getScopedAssets() {
+      const scope = getCompanyScope();
+      return ASSETS.filter(a => {
+        if (currentRole === 'SA') return scope === 'ALL' ? true : a.company === scope;
+        if (currentRole === 'ADMIN' || currentRole === 'HR') return a.company === 'C1';
+        return false;
+      });
+    }
+
+    function renderAll() {
+      updateNavLinks();
+      renderChrome();
+      const canAccess = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+      document.getElementById('deniedSection').classList.toggle('hidden', canAccess);
+      document.getElementById('assetsWorkspace').classList.toggle('hidden', !canAccess);
+      document.getElementById('btnAddAsset').classList.toggle('hidden', !canAccess || isAddOpen);
+      if (!canAccess) return;
+
+      renderOverview();
+      renderTable();
+    }
+
+    function renderChrome() {
+      const scope = getCompanyScope();
+      const roleMeta = {
+        SA:    { pill: 'Super admin · CEO', name: 'ธนพล วงศ์ใหญ่', av: 'ธ', aprBadge: '5' },
+        ADMIN: { pill: 'Admin · ผู้อำนวยการ', name: 'วิภาดา สุขสันต์', av: 'ว', aprBadge: '2' },
+        HR:    { pill: 'HR · ผู้จัดการ', name: 'สมหญิง ใจดี', av: 'ส', aprBadge: '2' },
+        LEAD:  { pill: 'Lead · หัวหน้าทีม', name: 'กิตติพงษ์ รุ่งเรือง', av: 'ก', aprBadge: '' },
+        EMP:   { pill: 'Employee · พนักงาน', name: 'สมชาย ตัวอย่าง', av: 'ช', aprBadge: '' }
+      }[currentRole];
+
+      document.getElementById('rolePill').textContent = roleMeta.pill;
+      document.getElementById('userName').textContent = roleMeta.name;
+      document.getElementById('userAvatar').textContent = roleMeta.av;
+
+      const compLabel = currentRole === 'SA'
+        ? (scope === 'ALL' ? 'ขอบเขต: ทั้ง 2 บริษัท' : COMPANIES[scope])
+        : (currentRole === 'LEAD' ? `${COMPANIES.C1} · ทีม Dev` : COMPANIES.C1);
+      document.getElementById('companyBadge').textContent = compLabel;
+
+      const isMgmt = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+      const isLead = currentRole === 'LEAD';
+      const isSA = currentRole === 'SA';
+
+      document.getElementById('nav-mgmt-group').classList.toggle('hidden', !isMgmt && !isLead);
+      document.getElementById('nav-apr').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-apr-badge').textContent = roleMeta.aprBadge;
+      document.getElementById('nav-emp').classList.toggle('hidden', !isMgmt && !isLead);
+      document.getElementById('nav-prb').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-ast').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-cal').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-rpt').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-acc').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-org').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-set').classList.toggle('hidden', !isSA);
+      document.getElementById('nav-aud').classList.toggle('hidden', !isSA);
+    }
+
+    function renderOverview() {
+      const list = getScopedAssets();
+      const total = list.length;
+      const avail = list.filter(a => a.status === 'available').length;
+      const inUse = list.filter(a => a.status === 'in_use').length;
+      const repair = list.filter(a => a.status === 'repair').length;
+      const retired = list.filter(a => a.status === 'retired').length;
+      const wSoon = list.filter(a => a.warrantySoon).length;
+      const pendingReq = currentRole === 'SA' && getCompanyScope() === 'ALL' ? 3 : 2;
+
+      document.getElementById('assetAlertText').textContent =
+        `มีทรัพย์สินใกล้หมดประกัน ${wSoon} ชิ้น · อยู่ระหว่างส่งซ่อม ${repair} ชิ้น · มีคำขอยืม/คืน/เปลี่ยนทรัพย์สินรออนุมัติ ${pendingReq} รายการ`;
+
+      const kpis = [
+        { k: 'ALL', l: 'ทรัพย์สินทั้งหมด', v: `${total} ชิ้น`, s: 'คลิกเพื่อดูทั้งหมด', c: '#1B2333' },
+        { k: 'available', l: 'พร้อมใช้งาน (คลัง)', v: `${avail} ชิ้น`, s: 'holder_id = ว่าง', c: '#17643D' },
+        { k: 'in_use', l: 'ถูกยืมใช้งานอยู่', v: `${inUse} ชิ้น`, s: 'มีพนักงานถือครอง', c: '#2457C5' },
+        { k: 'repair', l: 'กำลังส่งซ่อม', v: `${repair} ชิ้น`, s: 'งดให้ยืมชั่วคราว', c: '#8A5200' },
+        { k: 'retired', l: 'ปลดระวาง', v: `${retired} ชิ้น`, s: 'เก็บประวัติย้อนหลัง', c: '#4A5570' }
+      ];
+
+      document.getElementById('kpiGrid').innerHTML = kpis.map(x => `
+        <button type="button" class="kpi ${activeKpiStatus === x.k ? 'active' : ''}" onclick="setKpiFilter('${x.k}')">
+          <div class="kpi-label">${x.l}</div>
+          <div class="kpi-val" style="color:${x.c};">${x.v}</div>
+          <div class="kpi-sub">${x.s}</div>
+        </button>
+      `).join('');
+
+      const cats = ['คอมพิวเตอร์พกพา', 'จอมอนิเตอร์', 'แท็บเล็ต', 'อุปกรณ์เสริม'];
+      document.getElementById('catGrid').innerHTML = cats.map(cat => {
+        const items = list.filter(a => a.type === cat && a.status !== 'retired');
+        const tot = items.length;
+        const u = items.filter(a => a.status === 'in_use').length;
+        const av = items.filter(a => a.status === 'available').length;
+        const rp = items.filter(a => a.status === 'repair').length;
+        const pU = tot ? Math.round((u / tot) * 100) : 0;
+        const pAv = tot ? Math.round((av / tot) * 100) : 0;
+        const pRp = tot ? Math.max(0, 100 - pU - pAv) : 0;
+        return `
+          <div class="cat-box">
+            <div class="cat-head">
+              <span class="cat-name">${cat}</span>
+              <span class="cat-tot">${tot} ชิ้น</span>
+            </div>
+            <div class="stack-bar">
+              <div style="width:${pU}%;background:#2457C5;"></div>
+              <div style="width:${pAv}%;background:#1E7F4F;"></div>
+              <div style="width:${pRp}%;background:#E08B00;"></div>
+            </div>
+            <div class="cat-leg">
+              <span>ใช้งาน ${u}</span>
+              <span>· คลัง ${av}</span>
+              ${rp > 0 ? `<span>· ซ่อม ${rp}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setKpiFilter(st) {
+      activeKpiStatus = st;
+      document.getElementById('statusFilter').value = st;
+      renderOverview();
+      renderTable();
+    }
+
+    function onStatusFilterSelect() {
+      activeKpiStatus = document.getElementById('statusFilter').value;
+      renderOverview();
+      renderTable();
+    }
+
+    function statusBadge(s) {
+      const m = {
+        available: '<span class="b-ok">พร้อมใช้งาน</span>',
+        in_use: '<span class="b-blue">ถูกยืมอยู่</span>',
+        repair: '<span class="b-wait">ส่งซ่อม</span>',
+        retired: '<span class="b-n">ปลดระวาง</span>'
+      };
+      return m[s] || s;
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const tF = document.getElementById('typeFilter').value;
+      const sF = document.getElementById('statusFilter').value;
+      const wOnly = document.getElementById('warrantyOnly').checked;
+
+      let rows = getScopedAssets();
+      if (tF !== 'ALL') rows = rows.filter(a => a.type === tF);
+      if (sF !== 'ALL') rows = rows.filter(a => a.status === sF);
+      if (wOnly) rows = rows.filter(a => a.warrantySoon);
+      if (q) {
+        rows = rows.filter(a =>
+          a.code.toLowerCase().includes(q) ||
+          a.name.toLowerCase().includes(q) ||
+          (a.holder && a.holder.toLowerCase().includes(q))
+        );
+      }
+
+      document.getElementById('assetTableBody').innerHTML = rows.map(a => `
+        <tr>
+          <td class="td"><strong class="mono">${a.code}</strong></td>
+          <td class="td"><strong>${a.name}</strong><div class="mut">${a.type}</div></td>
+          <td class="td">${COMPANIES[a.company]}</td>
+          <td class="td">${statusBadge(a.status)}</td>
+          <td class="td">${a.holder ? `<strong>${a.holder}</strong>` : '<span class="mut">อยู่คลังบริษัท (ว่าง)</span>'}</td>
+          <td class="td">${a.condition}</td>
+          <td class="td" style="white-space:nowrap;">
+            ${a.warranty}
+            ${a.warrantySoon ? '<div><span class="b-bad" style="margin-top:3px;">ใกล้หมดประกัน</span></div>' : ''}
+          </td>
+          <td class="td">
+            <div class="act-group">
+              <button class="sec sm" type="button" onclick="openQrModal('${a.code}')">QR Code</button>
+              <button class="sec sm" type="button" onclick="openEditModal('${a.code}')">แก้ไข</button>
+            </div>
+          </td>
+        </tr>
+      `).join('') || '<tr><td class="td" colspan="8" style="text-align:center;color:#4A5570;">ไม่พบรายการทรัพย์สินที่ตรงตามเงื่อนไข</td></tr>';
+    }
+
+    // ===== INLINE ADD ASSET =====
+    function openAddAssetInline() {
+      isAddOpen = true;
+      document.getElementById('naCode').value = 'AST-' + String(Math.floor(4000 + Math.random() * 900));
+      document.getElementById('naName').value = '';
+      document.getElementById('naStatus').value = 'available';
+      document.getElementById('naHolder').value = '';
+      document.getElementById('naCond').value = 'ของใหม่ (100%)';
+      const compSel = document.getElementById('naCompany');
+      compSel.value = currentRole === 'SA' && getCompanyScope() === 'C2' ? 'C2' : 'C1';
+      compSel.disabled = currentRole !== 'SA';
+
+      document.getElementById('addAssetSection').classList.remove('hidden');
+      document.getElementById('registrySection').classList.add('hidden');
+      document.getElementById('categorySection').classList.add('hidden');
+      document.getElementById('btnAddAsset').classList.add('hidden');
+    }
+
+    function closeAddAssetInline() {
+      isAddOpen = false;
+      document.getElementById('addAssetSection').classList.add('hidden');
+      document.getElementById('registrySection').classList.remove('hidden');
+      document.getElementById('categorySection').classList.remove('hidden');
+      const canAccess = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+      document.getElementById('btnAddAsset').classList.toggle('hidden', !canAccess);
+    }
+
+    function onAddStatusChange() {
+      if (document.getElementById('naStatus').value !== 'in_use') {
+        document.getElementById('naHolder').value = '';
+      }
+    }
+
+    function submitNewAsset() {
+      const code = document.getElementById('naCode').value.trim().toUpperCase();
+      const name = document.getElementById('naName').value.trim();
+      const cond = document.getElementById('naCond').value.trim();
+      if (!code || !name || !cond) {
+        toast('กรุณากรอกรหัส ชื่อทรัพย์สิน และสภาพอุปกรณ์ให้ครบ');
+        return;
+      }
+      if (ASSETS.some(a => a.code.toUpperCase() === code)) {
+        toast(`รหัสทรัพย์สิน ${code} ซ้ำในระบบ กรุณาระบุรหัสใหม่`);
+        return;
+      }
+      const st = document.getElementById('naStatus').value;
+      const holder = st === 'in_use' ? document.getElementById('naHolder').value.trim() : '';
+      const rawDate = document.getElementById('naWarranty').value;
+      const d = rawDate ? new Date(rawDate + 'T00:00:00') : null;
+      const mNames = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const wLabel = d ? `${d.getDate()} ${mNames[d.getMonth()]} ${d.getFullYear() + 543}` : 'ไม่ระบุ';
+
+      ASSETS.unshift({
+        code,
+        company: document.getElementById('naCompany').value,
+        name,
+        type: document.getElementById('naType').value,
+        status: st,
+        holder,
+        condition: cond,
+        warranty: wLabel,
+        warrantySoon: false
+      });
+
+      closeAddAssetInline();
+      renderAll();
+      toast(`เพิ่มทรัพย์สิน ${code} และสร้าง QR Code สำเร็จแล้ว (Audit Log)`);
+    }
+
+    // ===== EDIT & QR MODALS =====
+    function openEditModal(code) {
+      const a = ASSETS.find(x => x.code === code);
+      if (!a) return;
+      editingCode = code;
+      document.getElementById('editTitle').textContent = `แก้ไขทรัพย์สิน (${a.code})`;
+      document.getElementById('editSub').textContent = `${COMPANIES[a.company]} · ${a.type}`;
+      document.getElementById('edName').value = a.name;
+      document.getElementById('edStatus').value = a.status;
+      document.getElementById('edHolder').value = a.holder;
+      document.getElementById('edCond').value = a.condition;
+      document.getElementById('edWarranty').value = a.warranty;
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function saveAssetEdit() {
+      const a = ASSETS.find(x => x.code === editingCode);
+      if (!a) return;
+      a.name = document.getElementById('edName').value.trim() || a.name;
+      a.status = document.getElementById('edStatus').value;
+      a.holder = a.status === 'in_use' ? document.getElementById('edHolder').value.trim() : '';
+      a.condition = document.getElementById('edCond').value.trim() || a.condition;
+      a.warranty = document.getElementById('edWarranty').value.trim() || a.warranty;
+      closeModal('editModal');
+      renderAll();
+      toast(`อัปเดตข้อมูลทรัพย์สิน ${a.code} แล้ว (บันทึกลง Audit Log)`);
+    }
+
+    function openQrModal(code) {
+      const a = ASSETS.find(x => x.code === code);
+      if (!a) return;
+      document.getElementById('qrSub').textContent = a.name;
+      document.getElementById('qrCodeLabel').textContent = a.code;
+      document.getElementById('qrMeta').textContent = `${COMPANIES[a.company]} · ${a.holder ? 'ผู้ถือครอง: ' + a.holder : 'อยู่คลังบริษัท'} · ประกัน: ${a.warranty}`;
+      document.getElementById('qrModal').classList.add('open');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    let toastTimer;
+    function toast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(b => {
+      b.addEventListener('click', (e) => { if (e.target === b) b.classList.remove('open'); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(b => b.classList.remove('open'));
+    });
+
+    initFromUrl();
+    renderAll();
+  </script>
+</body>
+</html>

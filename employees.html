@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yes Web Management — รายชื่อพนักงาน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'Leelawadee UI', system-ui, -apple-system, sans-serif;
+      background: #F4F6FA;
+      color: #1B2333;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    a { color: #2457C5; text-decoration: none; }
+    a:hover { color: #173A85; text-decoration: underline; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .nav:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #F5B301;
+      outline-offset: 2px;
+    }
+    .skip { position: absolute; left: -9999px; top: 8px; }
+    .skip:focus { left: 8px; background: #fff; color: #173A85; padding: 10px 14px; border-radius: 8px; z-index: 99; }
+
+    .shell { display: flex; min-height: 100vh; width: 100%; }
+
+    /* Sidebar (Exact #17203A theme) */
+    aside.sidebar {
+      width: 240px;
+      flex: 0 0 240px;
+      background: #17203A;
+      color: #CBD3E3;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #2B3754;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #3E7BFA;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 600; line-height: 1.2; color: #fff; }
+    .brand-sub { font-size: 12px; color: #9FB0D0; }
+    .nav-group { font-size: 12px; font-weight: 600; color: #9FB0D0; padding: 12px 12px 4px 12px; letter-spacing: 0.2px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #CBD3E3;
+      font-size: 14px;
+      text-decoration: none;
+      min-height: 40px;
+      transition: background .15s, color .15s;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+    .nav svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.9; }
+    .nav:hover { background: #2F4170; color: #fff; text-decoration: none; }
+    .nav.on {
+      background: #3E7BFA;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: inset 4px 0 0 #F5B301;
+    }
+    .nav.on:hover { background: #3E7BFA; }
+    .nav-pill {
+      margin-left: auto;
+      background: #F5B301;
+      color: #1B2333;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+    .nav-tag {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #2B3754;
+      color: #CBD3E3;
+    }
+    .sidebar-foot {
+      margin-top: auto;
+      border-top: 1px solid #2B3754;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Main */
+    main#main {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 22px 28px 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Preview Bar (No description div — controls only) */
+    .preview-bar {
+      background: #E4ECFF;
+      border: 1px solid #C7D6F5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: #173A85;
+    }
+    .preview-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .preview-bar select {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #A8BDEA;
+      background: #fff;
+      color: #1B2333;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .page-title { margin: 0; font-size: 24px; font-weight: 700; color: #1B2333; line-height: 1.25; }
+    .page-sub { margin: 2px 0 0 0; font-size: 13px; color: #4A5570; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .company-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 1px solid #D5DBE8;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #173A85;
+    }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .role-pill {
+      background: #E4ECFF;
+      color: #173A85;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .user-chip { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #C7D6F5;
+      color: #173A85;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .pri {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid #2457C5;
+      background: #2457C5;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .pri:hover { background: #173A85; border-color: #173A85; }
+    .sec {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      color: #1B2333;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .sec:hover { background: #F4F6FA; }
+    .sec.sm, .pri.sm { min-height: 34px; padding: 0 12px; font-size: 13px; }
+    .danger-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid #F2B8B5;
+      background: #FFF5F5;
+      color: #8F1D17;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .danger-btn:hover { background: #FBE0DD; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      background: #FFFFFF;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label { font-size: 13px; color: #4A5570; font-weight: 500; }
+    .kpi-val { font-size: 26px; font-weight: 700; line-height: 1.2; color: #1B2333; }
+    .kpi-sub { font-size: 12px; color: #4A5570; }
+
+    /* Cards & Controls */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .h2 { margin: 0; font-size: 16px; font-weight: 600; color: #1B2333; }
+    .mut { font-size: 12px; color: #4A5570; }
+    .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ctrl-row input[type="text"], .ctrl-row select {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      font-size: 13px;
+      color: #1B2333;
+    }
+    .chk-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #1B2333;
+      background: #F8FAFD;
+      border: 1px solid #D5DBE8;
+      padding: 0 10px;
+      min-height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Badges */
+    .b-ok, .b-wait, .b-bad, .b-n, .b-blue {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .b-ok { background: #DFF3E7; color: #17643D; }
+    .b-wait { background: #FFEBC8; color: #7A4700; }
+    .b-bad { background: #FBE0DD; color: #8F1D17; }
+    .b-n { background: #E6E9F0; color: #2B3550; }
+    .b-blue { background: #E4ECFF; color: #173A85; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: #173A85; }
+
+    /* Tables */
+    .table-scroll { overflow-x: auto; width: 100%; }
+    table { width: 100%; border-collapse: collapse; }
+    .th {
+      text-align: left;
+      font-size: 12px;
+      color: #4A5570;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E1E6F0;
+      white-space: nowrap;
+    }
+    .td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #EEF1F7;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    tr:last-child .td { border-bottom: none; }
+    .act-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 32, 58, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #E1E6F0;
+      max-width: 720px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 18px 40px rgba(23, 32, 58, 0.24);
+    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .modal-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid #E1E6F0; padding-top: 12px; }
+
+    /* 3-Step Wizard Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .step-pill {
+      border: 1px solid #E1E6F0;
+      background: #F8FAFD;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4A5570;
+    }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #D5DBE8;
+      color: #2B3550;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-pill.active { border-color: #2457C5; background: #EEF4FF; color: #173A85; }
+    .step-pill.active .step-num { background: #2457C5; color: #fff; }
+    .step-pill.done { border-color: #B4E2C8; background: #EDF9F1; color: #17643D; }
+    .step-pill.done .step-num { background: #1E7F4F; color: #fff; }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 600; color: #1B2333; }
+    .field input, .field select, .field textarea {
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      font-size: 13px;
+      color: #1B2333;
+      width: 100%;
+    }
+    .field input:read-only, .field select:disabled { background: #F4F6FA; color: #4A5570; }
+    .field textarea { min-height: 64px; resize: vertical; }
+
+    .sec-box {
+      background: #F8FAFD;
+      border: 1px solid #DCE4F2;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .warn-note {
+      background: #FFF6DD;
+      border: 1px solid #F0D58A;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #5C3700;
+    }
+    .info-note {
+      background: #EEF4FF;
+      border: 1px solid #C7D6F5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #173A85;
+    }
+
+    /* Edit Detail Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid #E1E6F0;
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #4A5570;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn:hover { background: #E9EEF8; color: #1B2333; }
+    .tab-btn.on { background: #2457C5; color: #fff; }
+
+    .denied-card {
+      background: #FFFFFF;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hidden { display: none !important; }
+    .mob-menu-btn { display: none; }
+
+    @media (max-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      aside.sidebar { position: fixed; left: -260px; z-index: 100; transition: left .2s; }
+      aside.sidebar.open { left: 0; }
+      .mob-menu-btn { display: inline-flex; }
+      main#main { padding: 16px; }
+      .kpi-grid, .form-grid, .stepper { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  <div class="shell">
+    <!-- SIDEBAR (Exact #17203A Theme — Linked across all 7 mockup pages) -->
+    <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
+      <div class="brand">
+        <div class="brand-mark">Y</div>
+        <div>
+          <div class="brand-title">Yes Web</div>
+          <div class="brand-sub">Management</div>
+        </div>
+      </div>
+
+      <div class="nav-group">ภาพรวม</div>
+      <a class="nav" id="linkDashboard" href="dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+
+      <div class="nav-group">งานของฉัน</div>
+      <a class="nav" id="linkAttendance" href="attendance.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>ลงเวลาและประวัติ</span>
+      </a>
+      <a class="nav" id="linkLeave" href="leave.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>ใบลา</span>
+      </a>
+      <a class="nav" id="linkMyAssets" href="my-assets.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+        <span>ทรัพย์สินของฉัน</span>
+      </a>
+      <a class="nav" id="linkProfile" href="profile.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>ข้อมูลของฉัน</span>
+      </a>
+
+      <!-- Management Section (Unified Employee List + Add Employee in 1 menu) -->
+      <div class="nav-group" id="nav-mgmt-group">จัดการ</div>
+      <a class="nav" id="nav-apr" href="approvals.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>รออนุมัติ</span>
+        <span class="nav-pill" id="nav-apr-badge">2</span>
+      </a>
+      <a class="nav on" id="nav-emp" href="employees.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>รายชื่อพนักงาน</span>
+      </a>
+      <a class="nav" id="nav-prb" href="probation.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+        <span>ทดลองงาน</span>
+      </a>
+      <button class="nav" id="nav-ast" type="button" onclick="toast('เมนู: ทรัพย์สินบริษัท')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>ทรัพย์สิน</span>
+      </button>
+      <button class="nav" id="nav-cal" type="button" onclick="toast('เมนู: ปฏิทินวันหยุด')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>ปฏิทินวันหยุด</span>
+      </button>
+      <button class="nav" id="nav-rpt" type="button" onclick="toast('เมนู: รายงานรายเดือน')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>รายงานรายเดือน</span>
+      </button>
+      <button class="nav" id="nav-acc" type="button" onclick="toast('เมนู: บัญชีผู้ใช้และ Role')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>บัญชีผู้ใช้และ Role</span>
+      </button>
+      <button class="nav" id="nav-org" type="button" onclick="toast('เมนู: องค์กร')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>
+        <span>องค์กร</span>
+      </button>
+
+      <!-- System Section -->
+      <div class="nav-group">ระบบ</div>
+      <button class="nav" type="button" onclick="toast('เมนู: ประวัติการแจ้งเตือน')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>ประวัติการแจ้งเตือน</span>
+      </button>
+      <button class="nav" id="nav-set" type="button" onclick="toast('เมนู: ตั้งค่าระบบ (เฉพาะ CEO)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>ตั้งค่าระบบ</span>
+        <span class="nav-tag">CEO</span>
+      </button>
+      <button class="nav" id="nav-aud" type="button" onclick="toast('เมนู: ประวัติระบบ Audit Log (เฉพาะ CEO)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>ประวัติระบบ (Audit)</span>
+        <span class="nav-tag">CEO</span>
+      </button>
+
+      <div class="sidebar-foot">
+        <button class="nav" type="button" onclick="toast('สลับไปมุมมองมือถือพนักงาน')">มุมมองพนักงาน (มือถือ)</button>
+        <button class="nav" type="button" onclick="toast('ออกจากระบบ')">ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="main">
+      <!-- Preview Bar (Controls only) -->
+      <div class="preview-bar">
+        <div class="preview-controls">
+          <label for="roleSwitch">ทดลองมุมมอง Role:</label>
+          <select id="roleSwitch" onchange="onRoleChange()">
+            <option value="HR" selected>HR · ผู้จัดการ (บริษัท1)</option>
+            <option value="SA">Super admin · CEO (ทั้ง 2 บริษัท)</option>
+            <option value="ADMIN">Admin · ผู้อำนวยการ (บริษัท1)</option>
+            <option value="LEAD">Lead · หัวหน้าทีม (ดูเฉพาะทีม Dev)</option>
+            <option value="EMP">Employee · พนักงานทั่วไป (ไม่มีสิทธิ์เข้าถึง)</option>
+          </select>
+          <span id="companySwitchWrap" class="hidden">
+            <label for="companySwitch">บริษัท:</label>
+            <select id="companySwitch" onchange="renderAll()">
+              <option value="ALL">รวมทั้ง 2 บริษัท</option>
+              <option value="C1">บริษัท1</option>
+              <option value="C2">บริษัท2</option>
+            </select>
+          </span>
+        </div>
+      </div>
+
+      <!-- Page Header -->
+      <header class="topbar">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="sec sm mob-menu-btn" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ เมนู</button>
+            <h1 class="page-title">รายชื่อพนักงาน</h1>
+          </div>
+          <div class="page-sub">
+            <span id="pageSubText">ทะเบียนพนักงานศูนย์กลาง รวมปุ่มเพิ่มพนักงาน 3 ขั้นตอน (รองรับ Passport ต่างชาติ และสร้างบัญชีผู้ใช้)</span>
+            <span class="company-badge" id="companyBadge">บริษัท1</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="pri sm" id="btnAddEmployee" type="button" onclick="toggleAddWizard()">+ เพิ่มพนักงาน</button>
+          <span class="role-pill" id="rolePill">HR · ผู้จัดการ</span>
+          <div class="user-chip">
+            <div class="avatar" id="userAvatar">ส</div>
+            <span id="userName">สมหญิง ใจดี</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- NO-PERMISSION STATE (For Employee) -->
+      <section class="denied-card hidden" id="deniedSection">
+        <span class="b-bad">ไม่มีสิทธิ์เข้าถึงหน้านี้</span>
+        <h2 class="h2">พนักงานทั่วไปไม่สามารถดูทะเบียนรายชื่อพนักงานได้</h2>
+        <div class="mut" style="max-width:460px;">
+          สิทธิ์ดูและจัดการรายชื่อพนักงานจำกัดเฉพาะ <strong>Super admin (CEO)</strong>, <strong>Admin</strong>, <strong>HR</strong> และ <strong>Lead</strong> (ดูเฉพาะสมาชิกในทีมตน) คุณสามารถตรวจสอบข้อมูลส่วนตัวได้ที่หน้า <strong>ข้อมูลของฉัน</strong>
+        </div>
+        <a class="pri sm" id="backProfileBtn" href="profile.html" style="margin-top:6px;">ไปที่หน้าข้อมูลของฉัน</a>
+      </section>
+
+      <!-- EMPLOYEE WORKSPACE -->
+      <div id="empWorkspace" style="display:flex;flex-direction:column;gap:18px;">
+        <!-- Lead Read-only Notice -->
+        <div class="info-note hidden" id="leadNotice">
+          <strong>มุมมองหัวหน้าทีม (Lead · ทีม Dev):</strong> แสดงเฉพาะสมาชิกภายในทีม Dev ของคุณแบบอ่านอย่างเดียว (ไม่สามารถเพิ่ม แก้ไข หรือดูข้อมูลอ่อนไหวของพนักงานได้)
+        </div>
+
+        <!-- KPI Strip -->
+        <section class="kpi-grid" id="kpiGrid"></section>
+
+        <!-- INLINE ADD EMPLOYEE 3-STEP WIZARD (Rendered directly on main page, NOT popup) -->
+        <section class="card hidden" id="addEmployeeSection" aria-labelledby="addInlineTitle">
+          <div class="card-head">
+            <div>
+              <h2 class="h2" id="addInlineTitle">เพิ่มพนักงานใหม่ (3 ขั้นตอน)</h2>
+              <div class="mut">ระบบจะสุ่มรหัส <code>YESxxx</code> อัตโนมัติ, เข้ารหัสข้อมูลอ่อนไหว และส่งอีเมลยืนยันตัวตนให้พนักงานทันที</div>
+            </div>
+            <button class="sec sm" type="button" onclick="closeAddWizard()">← กลับไปรายชื่อพนักงาน</button>
+          </div>
+
+          <!-- 3-Step Stepper -->
+          <div class="stepper">
+            <div class="step-pill active" id="stPill1"><span class="step-num">1</span><span>ข้อมูลส่วนตัว &amp; เอกสาร</span></div>
+            <div class="step-pill" id="stPill2"><span class="step-num">2</span><span>ติดต่อ ที่อยู่ &amp; บัญชีผู้ใช้</span></div>
+            <div class="step-pill" id="stPill3"><span class="step-num">3</span><span>องค์กรและการจ้างงาน</span></div>
+          </div>
+
+          <!-- STEP 1: PERSONAL & NATIONALITY (THAI ID vs FOREIGN PASSPORT) -->
+          <div id="wizStep1" class="form-grid">
+            <div class="field">
+              <label for="wNat">สัญชาติ (nationality_type) *</label>
+              <select id="wNat" onchange="onWizardNatChange()">
+                <option value="thai">ไทย (Thai — ใช้เลขบัตรประชาชน 13 หลัก)</option>
+                <option value="foreign">ต่างชาติ (Foreign — ใช้เลขหนังสือเดินทาง Passport)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wIdDoc" id="wIdDocLabel">เลขประจำตัวประชาชน (13 หลัก) *</label>
+              <input id="wIdDoc" type="text" placeholder="เช่น 1100702345678 (13 หลัก)" />
+            </div>
+            <div class="field">
+              <label for="wTitle">คำนำหน้า *</label>
+              <select id="wTitle">
+                <option value="นาย">นาย</option>
+                <option value="นางสาว">นางสาว</option>
+                <option value="นาง">นาง</option>
+                <option value="Mr.">Mr.</option>
+                <option value="Ms.">Ms.</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wGender">เพศ *</label>
+              <select id="wGender">
+                <option value="ชาย">ชาย</option>
+                <option value="หญิง">หญิง</option>
+                <option value="อื่นๆ">อื่นๆ</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wNameTh">ชื่อ–นามสกุล (ภาษาไทย) *</label>
+              <input id="wNameTh" type="text" placeholder="เช่น ธนกฤต พัฒนา" />
+            </div>
+            <div class="field">
+              <label for="wNameEn">ชื่อ–นามสกุล (ภาษาอังกฤษ) *</label>
+              <input id="wNameEn" type="text" placeholder="เช่น Thanakrit Pattana" />
+            </div>
+            <div class="field">
+              <label for="wNick">ชื่อเล่น (ไทย / อังกฤษ — ไม่บังคับ)</label>
+              <input id="wNick" type="text" placeholder="เช่น กฤต / Krit" />
+            </div>
+            <div class="field">
+              <label for="wDob">วันเดือนปีเกิด *</label>
+              <input id="wDob" type="date" value="1998-06-15" />
+            </div>
+            <div class="field full hidden" id="wForeignHint">
+              <div class="warn-note">
+                <strong>โหมดพนักงานต่างชาติ:</strong> บังคับกรอก <strong>เลขหนังสือเดินทาง (`passport_no`)</strong> เข้ารหัสจัดเก็บแทนบัตรประชาชน และหากเลือกประเภทพนักงานเป็น "ทดลองงาน" ในขั้นที่ 3 ระบบจะสร้างรอบ <strong>Pre-Probation 15 วัน (เตือน HR 5 วัน) → Full Probation 119 วัน</strong> ให้อัตโนมัติ
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: CONTACT, ADDRESS, EMERGENCY & ACCOUNT CREATION -->
+          <div id="wizStep2" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="sec-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:13px;color:#173A85;">สร้างบัญชีผู้ใช้งานและส่งอีเมลยืนยันอัตโนมัติ (USER_ACCOUNT)</strong>
+                <span class="b-blue">รวมไว้ในขั้นตอนเพิ่มพนักงาน</span>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="wEmailWork">อีเมลบริษัท (@yesweb.com — ใช้เข้าสู่ระบบ) *</label>
+                  <input id="wEmailWork" type="email" placeholder="name@yesweb.com" />
+                </div>
+                <div class="field">
+                  <label for="wRole">Role เริ่มต้น (HR เลือกได้เฉพาะ Employee / Lead) *</label>
+                  <select id="wRole">
+                    <option value="EMP">Employee · พนักงานทั่วไป</option>
+                    <option value="LEAD">Lead · หัวหน้าทีม</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mut">
+                * ระบบจะส่งลิงก์ยืนยันอีเมลเพื่อให้พนักงานตั้งรหัสผ่านเองได้ทันที (ห้ามกำหนด Role Admin / Super Admin จากฟอร์มนี้ ต้องทำผ่านหน้าต่างแยกพิเศษเท่านั้น)
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="wMobile">เบอร์มือถือ *</label>
+                <input id="wMobile" type="text" placeholder="08x-xxx-xxxx" />
+              </div>
+              <div class="field">
+                <label for="wEmailPersonal">อีเมลส่วนตัว *</label>
+                <input id="wEmailPersonal" type="email" placeholder="personal@gmail.com" />
+              </div>
+              <div class="field full">
+                <label for="wAddrReg">ที่อยู่ตามทะเบียนบ้าน (Registered Address) *</label>
+                <input id="wAddrReg" type="text" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด ประเทศ" />
+              </div>
+              <div class="field full">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <label for="wAddrCur">ที่อยู่ปัจจุบัน (Current Address) *</label>
+                  <label style="display:inline-flex;align-items:center;gap:5px;font-weight:500;color:#2457C5;cursor:pointer;">
+                    <input id="wSameAddr" type="checkbox" onchange="copyRegAddress()" /> เหมือนที่อยู่ตามทะเบียนบ้าน
+                  </label>
+                </div>
+                <input id="wAddrCur" type="text" placeholder="กรอกที่อยู่ปัจจุบัน..." />
+              </div>
+              <div class="field">
+                <label for="wEmName">ผู้ติดต่อกรณีฉุกเฉิน (ชื่อ–ความสัมพันธ์) *</label>
+                <input id="wEmName" type="text" placeholder="เช่น นางสมใจ พัฒนา (มารดา)" />
+              </div>
+              <div class="field">
+                <label for="wEmPhone">เบอร์ติดต่อฉุกเฉิน *</label>
+                <input id="wEmPhone" type="text" placeholder="08x-xxx-xxxx" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: ORG, EMPLOYMENT, AUTO-FILL COMPANY & PROBATION PREVIEW -->
+          <div id="wizStep3" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="wCompany">บริษัทที่สังกัด (Auto-fill ที่อยู่และเบอร์ที่ทำงาน) *</label>
+                <select id="wCompany" onchange="onWizardCompanyChange()">
+                  <option value="C1">บริษัท1</option>
+                  <option value="C2">บริษัท2</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wWorkPhone">เบอร์ติดต่อที่ทำงาน (Auto-fill จากข้อมูลบริษัท)</label>
+                <input id="wWorkPhone" type="text" readonly />
+              </div>
+              <div class="field full">
+                <label for="wWorkAddr">ที่อยู่ที่ทำงาน / จุด Check-in (Auto-fill จากข้อมูลบริษัท)</label>
+                <input id="wWorkAddr" type="text" readonly />
+              </div>
+              <div class="field">
+                <label for="wTeam">ทีม / สังกัด *</label>
+                <select id="wTeam">
+                  <option value="ทีม Dev">ทีม Dev</option>
+                  <option value="ทีม Design">ทีม Design</option>
+                  <option value="ทีม Marketing">ทีม Marketing</option>
+                  <option value="ทีม HR & Admin">ทีม HR &amp; Admin</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wPos">ตำแหน่งงาน *</label>
+                <input id="wPos" type="text" placeholder="เช่น Frontend Developer" />
+              </div>
+              <div class="field">
+                <label for="wEmpType">ประเภทพนักงาน *</label>
+                <select id="wEmpType" onchange="updateWizardProbationPreview()">
+                  <option value="พนักงานทดลองงาน">พนักงานทดลองงาน</option>
+                  <option value="พนักงานประจำ">พนักงานประจำ</option>
+                  <option value="สัญญาจ้าง">สัญญาจ้าง</option>
+                  <option value="พาร์ตไทม์">พาร์ตไทม์</option>
+                  <option value="ฝึกงาน">ฝึกงาน</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wStartDate">วันเริ่มงาน (start_date) *</label>
+                <input id="wStartDate" type="date" value="2026-12-07" onchange="updateWizardProbationPreview()" />
+              </div>
+              <div class="field">
+                <label for="wLevel">ระดับตำแหน่ง (Job Level)</label>
+                <select id="wLevel">
+                  <option value="ระดับ 1 (เริ่มต้น)">ระดับ 1 (เริ่มต้น)</option>
+                  <option value="ระดับ 2 (ปฏิบัติการ)" selected>ระดับ 2 (ปฏิบัติการ)</option>
+                  <option value="ระดับ 3 (หัวหน้าทีม)">ระดับ 3 (หัวหน้าทีม)</option>
+                  <option value="ระดับ 4 (ผู้จัดการ)">ระดับ 4 (ผู้จัดการ)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wShift">กะทำงานบริษัท (กะเดียว)</label>
+                <input id="wShift" type="text" value="09:30 – 18:30 น." readonly />
+              </div>
+            </div>
+
+            <div class="info-note" id="wizProbPreview"></div>
+          </div>
+
+          <div class="modal-foot">
+            <button class="sec sm" id="btnWizPrev" type="button" onclick="wizardStep(-1)">← ย้อนกลับ</button>
+            <div style="display:flex;gap:8px;margin-left:auto;">
+              <button class="sec sm" type="button" onclick="closeAddWizard()">ยกเลิก</button>
+              <button class="pri sm" id="btnWizNext" type="button" onclick="wizardStep(1)">ถัดไป →</button>
+              <button class="pri sm hidden" id="btnWizSave" type="button" onclick="submitNewEmployee()">บันทึกพนักงาน &amp; ส่งอีเมลเชิญ</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Employee Directory Table -->
+        <section class="card" id="directorySection">
+          <div class="card-head">
+            <div>
+              <h2 class="h2" id="dirTitle">ทะเบียนพนักงาน</h2>
+              <div class="mut" id="dirSub">ค่าเริ่มต้นซ่อนพนักงานที่ลาออกแล้ว · กด "ดู / แก้ไข" เพื่อจัดการข้อมูลแยกตามหมวด</div>
+            </div>
+            <div class="ctrl-row">
+              <input id="searchInput" type="text" placeholder="ค้นหาชื่อ รหัส YESxxx หรืออีเมล..." oninput="renderTable()" />
+              <select id="teamFilter" onchange="renderTable()">
+                <option value="ALL">ทุกทีม</option>
+                <option value="ผู้บริหาร">ผู้บริหาร</option>
+                <option value="ทีม HR & Admin">ทีม HR &amp; Admin</option>
+                <option value="ทีม Dev">ทีม Dev</option>
+                <option value="ทีม Design">ทีม Design</option>
+                <option value="ทีม Marketing">ทีม Marketing</option>
+              </select>
+              <select id="typeFilter" onchange="renderTable()">
+                <option value="ALL">ทุกประเภทพนักงาน</option>
+                <option value="พนักงานประจำ">พนักงานประจำ</option>
+                <option value="พนักงานทดลองงาน">พนักงานทดลองงาน</option>
+                <option value="สัญญาจ้าง">สัญญาจ้าง</option>
+                <option value="พาร์ตไทม์">พาร์ตไทม์</option>
+                <option value="ฝึกงาน">ฝึกงาน</option>
+              </select>
+              <label class="chk-wrap">
+                <input id="showResigned" type="checkbox" onchange="renderTable()" />
+                <span>แสดงผู้ลาออกแล้ว</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="th">รหัส / ชื่อพนักงาน</th>
+                  <th class="th">สัญชาติ / เอกสาร</th>
+                  <th class="th">บริษัท / ทีม</th>
+                  <th class="th">ตำแหน่ง</th>
+                  <th class="th">ประเภทพนักงาน</th>
+                  <th class="th">บัญชีผู้ใช้ / Role</th>
+                  <th class="th">สถานะ</th>
+                  <th class="th">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="empTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 2: EMPLOYEE DETAIL & TABBED EDIT (EMP-03) -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 class="h2" id="editModalTitle">ข้อมูลพนักงาน</h2>
+          <div class="mut" id="editModalSub">—</div>
+        </div>
+        <button class="sec sm" type="button" onclick="closeModal('editModal')">ปิด</button>
+      </div>
+
+      <div class="tabs-bar">
+        <button class="tab-btn on" id="etab-p" type="button" onclick="switchEditTab('p')">ข้อมูลส่วนตัว</button>
+        <button class="tab-btn" id="etab-c" type="button" onclick="switchEditTab('c')">การติดต่อและที่อยู่</button>
+        <button class="tab-btn" id="etab-o" type="button" onclick="switchEditTab('o')">องค์กรและการจ้างงาน</button>
+      </div>
+
+      <div id="epanel-p" class="form-grid"></div>
+      <div id="epanel-c" class="form-grid hidden"></div>
+      <div id="epanel-o" class="form-grid hidden"></div>
+
+      <div class="modal-foot">
+        <div class="mut" id="editFooterNote">ทุกการบันทึกแก้ไขจะถูกบันทึกลง Audit Log อัตโนมัติ</div>
+        <div style="display:flex;gap:8px;">
+          <button class="sec sm" type="button" onclick="closeModal('editModal')">ปิด</button>
+          <button class="pri sm" id="btnSaveEdit" type="button" onclick="saveEmployeeEdit()">บันทึกการแก้ไขแท็บนี้</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RESIGN CONFIRMATION (EMP-05 WITH HELD-ASSET WARNING) -->
+  <div class="modal-backdrop" id="resignModal" role="dialog" aria-modal="true" aria-labelledby="resignTitle">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-head">
+        <div>
+          <h2 class="h2" id="resignTitle">ปรับสถานะพนักงานเป็น "ลาออก"</h2>
+          <div class="mut" id="resignSub">—</div>
+        </div>
+        <button class="sec sm" type="button" onclick="closeModal('resignModal')">ปิด</button>
+      </div>
+
+      <div class="warn-note hidden" id="resignAssetWarn"></div>
+
+      <div class="field">
+        <label for="resignDate">วันที่มีผลลาออก *</label>
+        <input id="resignDate" type="date" value="2026-12-31" />
+      </div>
+      <label class="chk-wrap" style="justify-content:flex-start;">
+        <input id="resignDeactivate" type="checkbox" checked />
+        <span>ปิดการใช้งานบัญชีผู้ใช้ (is_active = false) อัตโนมัติ</span>
+      </label>
+      <div class="mut">ระบบจะไม่ลบข้อมูลประวัติเก่าออกจากฐานข้อมูล แต่จะซ่อนจากรายชื่อหลักและ Dashboard ตามค่าเริ่มต้น</div>
+
+      <div class="modal-foot" style="justify-content:flex-end;">
+        <button class="sec sm" type="button" onclick="closeModal('resignModal')">ยกเลิก</button>
+        <button class="danger-btn" type="button" onclick="confirmResign()">ยืนยันปรับสถานะลาออก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastEl" style="position:fixed;bottom:20px;right:20px;background:#17203A;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:500;display:none;z-index:200;box-shadow:0 4px 12px rgba(0,0,0,0.18);"></div>
+
+  <script>
+    const COMPANIES = {
+      C1: { name: 'บริษัท1', addr: 'อาคารสุขุมวิท ทาวเวอร์ ชั้น 12 กรุงเทพฯ (IP 203.0.113.10 · GPS 100 ม.)', phone: '02-111-2200' },
+      C2: { name: 'บริษัท2', addr: 'อาคารอโศก ดิจิทัล พาร์ค ชั้น 8 กรุงเทพฯ (IP 203.0.113.20 · GPS 100 ม.)', phone: '02-222-3300' }
+    };
+
+    const EMPLOYEES = [
+      {
+        code: 'YES001', company: 'C1', nationality: 'thai', title: 'นาย', nameTh: 'ธนพล วงศ์ใหญ่', nameEn: 'Thanaphon Wongyai',
+        idMasked: '1-10xx-xxxxx-01-9', idFull: '1-1002-00198-01-9', dob: '1985-09-22', gender: 'ชาย',
+        emailWork: 'thanaphon@yesweb.com', emailPersonal: 'ton.wongyai@gmail.com', mobile: '081-222-9900',
+        addrReg: '99/9 วัฒนา กรุงเทพฯ', addrCur: '99/9 วัฒนา กรุงเทพฯ', emergency: 'นางปวีณา วงศ์ใหญ่ (081-222-9901)',
+        team: 'ผู้บริหาร', position: 'CEO', empType: 'พนักงานประจำ', role: 'SA', verified: true, status: 'active',
+        startDate: '2020-01-01', heldAssets: ['AST-1001 MacBook Pro 16"']
+      },
+      {
+        code: 'YES005', company: 'C1', nationality: 'thai', title: 'นาง', nameTh: 'วิภาดา สุขสันต์', nameEn: 'Wipada Suksan',
+        idMasked: '3-10xx-xxxxx-18-7', idFull: '3-1014-00872-18-7', dob: '1988-03-08', gender: 'หญิง',
+        emailWork: 'wipada@yesweb.com', emailPersonal: 'wipada.s@gmail.com', mobile: '085-555-3120',
+        addrReg: '45/10 ดินแดง กรุงเทพฯ', addrCur: '45/10 ดินแดง กรุงเทพฯ', emergency: 'นายเอกชัย สุขสันต์ (085-555-3121)',
+        team: 'ผู้บริหาร', position: 'Managing Director', empType: 'พนักงานประจำ', role: 'ADMIN', verified: true, status: 'active',
+        startDate: '2021-06-01', heldAssets: []
+      },
+      {
+        code: 'YES012', company: 'C1', nationality: 'thai', title: 'นางสาว', nameTh: 'สมหญิง ใจดี', nameEn: 'Somying Jaidee',
+        idMasked: '1-10xx-xxxxx-45-2', idFull: '1-1007-02341-45-2', dob: '1993-05-14', gender: 'หญิง',
+        emailWork: 'somying@yesweb.com', emailPersonal: 'somying.jd@gmail.com', mobile: '089-412-8890',
+        addrReg: '128/45 วังทองหลาง กรุงเทพฯ', addrCur: '88/12 วัฒนา กรุงเทพฯ', emergency: 'นายสมศักดิ์ ใจดี (081-902-3311)',
+        team: 'ทีม HR & Admin', position: 'HR Manager', empType: 'พนักงานประจำ', role: 'HR', verified: true, status: 'active',
+        startDate: '2023-02-01', heldAssets: ['AST-1042 MacBook Pro 14"', 'AST-2019 Dell 27" Monitor']
+      },
+      {
+        code: 'YES104', company: 'C1', nationality: 'thai', title: 'นาย', nameTh: 'กิตติพงษ์ รุ่งเรือง', nameEn: 'Kittipong Rungruang',
+        idMasked: '1-10xx-xxxxx-63-1', idFull: '1-1020-01189-63-1', dob: '1992-08-19', gender: 'ชาย',
+        emailWork: 'kittipong@yesweb.com', emailPersonal: 'kit.dev@gmail.com', mobile: '092-310-4455',
+        addrReg: '210/8 เมือง นนทบุรี', addrCur: '210/8 เมือง นนทบุรี', emergency: 'นางสุดา รุ่งเรือง (089-123-7788)',
+        team: 'ทีม Dev', position: 'Tech Lead', empType: 'พนักงานประจำ', role: 'LEAD', verified: true, status: 'active',
+        startDate: '2023-04-15', heldAssets: ['AST-1055 MacBook Pro 14"']
+      },
+      {
+        code: 'YES218', company: 'C1', nationality: 'thai', title: 'นาย', nameTh: 'สมชาย ตัวอย่าง', nameEn: 'Somchai Tuayang',
+        idMasked: '1-10xx-xxxxx-77-5', idFull: '1-1037-00541-77-5', dob: '1996-11-11', gender: 'ชาย',
+        emailWork: 'somchai@yesweb.com', emailPersonal: 'somchai.t@gmail.com', mobile: '095-881-2345',
+        addrReg: '77/2 ห้วยขวาง กรุงเทพฯ', addrCur: '77/2 ห้วยขวาง กรุงเทพฯ', emergency: 'นางสมใจ ตัวอย่าง (084-662-1190)',
+        team: 'ทีม Dev', position: 'Full-Stack Developer', empType: 'พนักงานประจำ', role: 'EMP', verified: true, status: 'active',
+        startDate: '2024-07-01', heldAssets: ['AST-1071 ThinkPad X1']
+      },
+      {
+        code: 'YES520', company: 'C1', nationality: 'foreign', title: 'Mr.', nameTh: 'เคนจิ ทานากะ', nameEn: 'Kenji Tanaka',
+        idMasked: 'TZ****892', idFull: 'TZ8841892', dob: '1997-04-03', gender: 'ชาย',
+        emailWork: 'kenji@yesweb.com', emailPersonal: 'kenji.t@mail.jp', mobile: '098-771-4021',
+        addrReg: 'Shibuya, Tokyo (Japan)', addrCur: 'Asoke, Watthana, Bangkok', emergency: 'Mrs. Yuko Tanaka (+81-90-4421-8890)',
+        team: 'ทีม Dev', position: 'Frontend Developer', empType: 'พนักงานทดลองงาน', probStage: 'Pre-15 วัน',
+        role: 'EMP', verified: true, status: 'active', startDate: '2026-11-24', heldAssets: []
+      },
+      {
+        code: 'YES521', company: 'C1', nationality: 'thai', title: 'นางสาว', nameTh: 'มณี ทดสอบ', nameEn: 'Manee Todsob',
+        idMasked: '1-10xx-xxxxx-91-3', idFull: '1-1041-00290-91-3', dob: '1999-01-25', gender: 'หญิง',
+        emailWork: 'manee@yesweb.com', emailPersonal: 'manee.ds@gmail.com', mobile: '086-774-1122',
+        addrReg: '12/5 บางเขน กรุงเทพฯ', addrCur: '12/5 บางเขน กรุงเทพฯ', emergency: 'นายสมหมาย ทดสอบ (086-774-1120)',
+        team: 'ทีม Design', position: 'UX/UI Designer', empType: 'พนักงานทดลองงาน', probStage: '119 วัน',
+        role: 'EMP', verified: false, status: 'active', startDate: '2026-09-01', heldAssets: []
+      },
+      {
+        code: 'YES390', company: 'C1', nationality: 'thai', title: 'นาย', nameTh: 'ประวิทย์ ลาออกแล้ว', nameEn: 'Prawit Former',
+        idMasked: '1-10xx-xxxxx-12-0', idFull: '1-1009-00112-12-0', dob: '1994-02-10', gender: 'ชาย',
+        emailWork: 'prawit@yesweb.com', emailPersonal: 'prawit@gmail.com', mobile: '089-000-1111',
+        addrReg: 'กรุงเทพฯ', addrCur: 'กรุงเทพฯ', emergency: '—',
+        team: 'ทีม Marketing', position: 'Digital Marketer', empType: 'พนักงานประจำ',
+        role: 'EMP', verified: true, status: 'resigned', startDate: '2023-05-01', heldAssets: []
+      },
+      // C2 Employees
+      {
+        code: 'YES701', company: 'C2', nationality: 'thai', title: 'นาย', nameTh: 'ปิยะวัฒน์ เจริญศรี', nameEn: 'Piyawat Charoensri',
+        idMasked: '1-10xx-xxxxx-54-8', idFull: '1-1018-00321-54-8', dob: '1991-07-04', gender: 'ชาย',
+        emailWork: 'piyawat@yesweb.com', emailPersonal: 'piyawat.c@gmail.com', mobile: '091-234-5678',
+        addrReg: 'จตุจักร กรุงเทพฯ', addrCur: 'จตุจักร กรุงเทพฯ', emergency: 'นางรัตนา เจริญศรี (081-889-0022)',
+        team: 'ทีม Dev', position: 'Backend Lead', empType: 'พนักงานประจำ', role: 'LEAD', verified: true, status: 'active',
+        startDate: '2022-03-01', heldAssets: ['AST-7001 MacBook Pro 14"']
+      },
+      {
+        code: 'YES788', company: 'C2', nationality: 'foreign', title: 'Mr.', nameTh: 'อเล็กซ์ เหงียน', nameEn: 'Alex Nguyen',
+        idMasked: 'VN****412', idFull: 'VN9920412', dob: '1996-10-12', gender: 'ชาย',
+        emailWork: 'alex@yesweb.com', emailPersonal: 'alex.ng@mail.vn', mobile: '094-551-9902',
+        addrReg: 'Ho Chi Minh City (Vietnam)', addrCur: 'Rama 9, Bangkok', emergency: 'Ms. Linh Nguyen (+84-90-112-3344)',
+        team: 'ทีม Dev', position: 'QA Engineer', empType: 'พนักงานทดลองงาน', probStage: '119 วัน (ขั้น 2)',
+        role: 'EMP', verified: true, status: 'active', startDate: '2026-09-10', heldAssets: ['AST-7009 iPad Pro 11"']
+      }
+    ];
+
+    let currentRole = 'HR';
+    let wizStep = 1;
+    let editingCode = null;
+    let editShowSensitive = false;
+    let resigningCode = null;
+
+    function initFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      const r = p.get('role');
+      const c = p.get('company');
+      if (r && ['HR', 'SA', 'ADMIN', 'LEAD', 'EMP'].includes(r)) {
+        currentRole = r;
+        document.getElementById('roleSwitch').value = r;
+      }
+      if (c && ['ALL', 'C1', 'C2'].includes(c)) {
+        document.getElementById('companySwitch').value = c;
+      }
+      document.getElementById('companySwitchWrap').classList.toggle('hidden', currentRole !== 'SA');
+    }
+
+    function getCompanyScope() {
+      return currentRole === 'SA' ? document.getElementById('companySwitch').value : 'C1';
+    }
+
+    function updateNavLinks() {
+      const q = `?role=${encodeURIComponent(currentRole)}&company=${encodeURIComponent(getCompanyScope())}`;
+      document.getElementById('linkDashboard').href = `dashboard.html${q}`;
+      document.getElementById('linkAttendance').href = `attendance.html${q}`;
+      document.getElementById('linkLeave').href = `leave.html${q}`;
+      document.getElementById('linkMyAssets').href = `my-assets.html${q}`;
+      document.getElementById('linkProfile').href = `profile.html${q}`;
+      document.getElementById('nav-apr').href = `approvals.html${q}`;
+      document.getElementById('nav-emp').href = `employees.html${q}`;
+      document.getElementById('nav-prb').href = `probation.html${q}`;
+      document.getElementById('backProfileBtn').href = `profile.html${q}`;
+    }
+
+    function onRoleChange() {
+      currentRole = document.getElementById('roleSwitch').value;
+      document.getElementById('companySwitchWrap').classList.toggle('hidden', currentRole !== 'SA');
+      renderAll();
+    }
+
+    function getScopedEmployees() {
+      const scope = getCompanyScope();
+      return EMPLOYEES.filter(e => {
+        if (currentRole === 'SA') return scope === 'ALL' ? true : e.company === scope;
+        if (currentRole === 'ADMIN' || currentRole === 'HR') return e.company === 'C1';
+        if (currentRole === 'LEAD') return e.company === 'C1' && e.team === 'ทีม Dev';
+        return false;
+      });
+    }
+
+    function renderAll() {
+      updateNavLinks();
+      renderChrome();
+      const canAccess = currentRole !== 'EMP';
+      document.getElementById('deniedSection').classList.toggle('hidden', canAccess);
+      document.getElementById('empWorkspace').classList.toggle('hidden', !canAccess);
+      if (!canAccess) return;
+
+      const canManage = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+      if (!canManage) closeAddWizard();
+      document.getElementById('btnAddEmployee').classList.toggle('hidden', !canManage || isAddFormOpen);
+      document.getElementById('leadNotice').classList.toggle('hidden', currentRole !== 'LEAD');
+      document.getElementById('teamFilter').classList.toggle('hidden', currentRole === 'LEAD');
+
+      renderKpis();
+      renderTable();
+    }
+
+    function renderChrome() {
+      const scope = getCompanyScope();
+      const roleMeta = {
+        SA:    { pill: 'Super admin · CEO', name: 'ธนพล วงศ์ใหญ่', av: 'ธ', aprBadge: '5' },
+        ADMIN: { pill: 'Admin · ผู้อำนวยการ', name: 'วิภาดา สุขสันต์', av: 'ว', aprBadge: '2' },
+        HR:    { pill: 'HR · ผู้จัดการ', name: 'สมหญิง ใจดี', av: 'ส', aprBadge: '2' },
+        LEAD:  { pill: 'Lead · หัวหน้าทีม', name: 'กิตติพงษ์ รุ่งเรือง', av: 'ก', aprBadge: '' },
+        EMP:   { pill: 'Employee · พนักงาน', name: 'สมชาย ตัวอย่าง', av: 'ช', aprBadge: '' }
+      }[currentRole];
+
+      document.getElementById('rolePill').textContent = roleMeta.pill;
+      document.getElementById('userName').textContent = roleMeta.name;
+      document.getElementById('userAvatar').textContent = roleMeta.av;
+
+      const compLabel = currentRole === 'SA'
+        ? (scope === 'ALL' ? 'ขอบเขต: ทั้ง 2 บริษัท' : COMPANIES[scope].name)
+        : (currentRole === 'LEAD' ? `${COMPANIES.C1.name} · ทีม Dev` : COMPANIES.C1.name);
+      document.getElementById('companyBadge').textContent = compLabel;
+
+      const isMgmt = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+      const isLead = currentRole === 'LEAD';
+      const isSA = currentRole === 'SA';
+
+      document.getElementById('nav-mgmt-group').classList.toggle('hidden', !isMgmt && !isLead);
+      document.getElementById('nav-apr').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-apr-badge').textContent = roleMeta.aprBadge;
+      document.getElementById('nav-emp').classList.toggle('hidden', !isMgmt && !isLead);
+      document.getElementById('nav-prb').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-ast').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-cal').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-rpt').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-acc').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-org').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-set').classList.toggle('hidden', !isSA);
+      document.getElementById('nav-aud').classList.toggle('hidden', !isSA);
+    }
+
+    function renderKpis() {
+      const list = getScopedEmployees();
+      const active = list.filter(e => e.status === 'active');
+      const prob = active.filter(e => e.empType === 'พนักงานทดลองงาน');
+      const foreign = active.filter(e => e.nationality === 'foreign');
+      const unverified = active.filter(e => !e.verified);
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi">
+          <div class="kpi-label">พนักงานปัจจุบัน (Active)</div>
+          <div class="kpi-val" style="color:#2457C5;">${active.length} คน</div>
+          <div class="kpi-sub">ไม่นับพนักงานลาออก (${list.length - active.length} คน)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">กำลังทดลองงาน</div>
+          <div class="kpi-val" style="color:#8A5200;">${prob.length} คน</div>
+          <div class="kpi-sub">ต่างชาติ 15→119 วัน / ไทย 119 วัน</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">พนักงานต่างชาติ (Passport)</div>
+          <div class="kpi-val" style="color:#173A85;">${foreign.length} คน</div>
+          <div class="kpi-sub">เก็บเลขหนังสือเดินทางแบบเข้ารหัส</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">รอยืนยันอีเมลตั้งรหัสผ่าน</div>
+          <div class="kpi-val" style="color:${unverified.length > 0 ? '#B42318' : '#17643D'};">${unverified.length} บัญชี</div>
+          <div class="kpi-sub">ส่งอีเมลยืนยันซ้ำได้จากเมนูบัญชี</div>
+        </div>
+      `;
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const teamF = document.getElementById('teamFilter').value;
+      const typeF = document.getElementById('typeFilter').value;
+      const showRes = document.getElementById('showResigned').checked;
+      const canManage = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+
+      let rows = getScopedEmployees();
+      if (!showRes) rows = rows.filter(e => e.status !== 'resigned');
+      if (teamF !== 'ALL' && currentRole !== 'LEAD') rows = rows.filter(e => e.team === teamF);
+      if (typeF !== 'ALL') rows = rows.filter(e => e.empType === typeF);
+      if (q) {
+        rows = rows.filter(e =>
+          e.code.toLowerCase().includes(q) ||
+          e.nameTh.toLowerCase().includes(q) ||
+          e.nameEn.toLowerCase().includes(q) ||
+          e.emailWork.toLowerCase().includes(q)
+        );
+      }
+
+      const roleLbl = { SA: 'Super admin', ADMIN: 'Admin', HR: 'HR', LEAD: 'Lead', EMP: 'Employee' };
+
+      document.getElementById('empTableBody').innerHTML = rows.map(e => `
+        <tr>
+          <td class="td">
+            <strong class="mono">${e.code}</strong> · <strong>${e.title}${e.nameTh}</strong>
+            <div class="mut">${e.nameEn} · ${e.emailWork}</div>
+          </td>
+          <td class="td" style="white-space:nowrap;">
+            ${e.nationality === 'foreign'
+              ? `<span class="b-wait">ต่างชาติ</span><div class="mut">Passport: ${canManage ? e.idMasked : 'ซ่อนข้อมูล'}</div>`
+              : `<span class="b-n">ไทย</span><div class="mut">ID: ${canManage ? e.idMasked : 'ซ่อนข้อมูล'}</div>`}
+          </td>
+          <td class="td">
+            <strong>${COMPANIES[e.company].name}</strong>
+            <div class="mut">${e.team}</div>
+          </td>
+          <td class="td">${e.position}</td>
+          <td class="td">
+            ${e.empType === 'พนักงานทดลองงาน'
+              ? `<span class="b-wait">ทดลองงาน</span><div class="mut">${e.probStage || '119 วัน'}</div>`
+              : e.empType}
+          </td>
+          <td class="td">
+            <span class="b-blue">${roleLbl[e.role]}</span>
+            <div class="mut">${e.verified ? 'ยืนยันอีเมลแล้ว' : '<span style="color:#B42318;font-weight:600;">รอยืนยันอีเมล</span>'}</div>
+          </td>
+          <td class="td">
+            ${e.status === 'active' ? '<span class="b-ok">Active</span>' : '<span class="b-bad">ลาออกแล้ว</span>'}
+          </td>
+          <td class="td">
+            <div class="act-group">
+              <button class="sec sm" type="button" onclick="openEditModal('${e.code}')">${canManage ? 'ดู / แก้ไข' : 'ดูข้อมูล'}</button>
+              ${canManage && e.status === 'active' && e.role !== 'SA'
+                ? `<button class="danger-btn" type="button" onclick="openResignModal('${e.code}')">ปรับลาออก</button>`
+                : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('') || '<tr><td class="td" colspan="8" style="text-align:center;color:#4A5570;">ไม่พบรายชื่อพนักงานที่ตรงตามเงื่อนไข</td></tr>';
+    }
+
+    // ===== ADD EMPLOYEE 3-STEP WIZARD (INLINE ON MAIN PAGE) =====
+    let isAddFormOpen = false;
+
+    function toggleAddWizard() {
+      if (isAddFormOpen) closeAddWizard();
+      else openAddWizard();
+    }
+
+    function openAddWizard() {
+      isAddFormOpen = true;
+      wizStep = 1;
+      document.getElementById('wNat').value = 'thai';
+      document.getElementById('wIdDoc').value = '';
+      document.getElementById('wNameTh').value = '';
+      document.getElementById('wNameEn').value = '';
+      document.getElementById('wNick').value = '';
+      document.getElementById('wEmailWork').value = '';
+      document.getElementById('wRole').value = 'EMP';
+      document.getElementById('wMobile').value = '';
+      document.getElementById('wEmailPersonal').value = '';
+      document.getElementById('wAddrReg').value = '';
+      document.getElementById('wAddrCur').value = '';
+      document.getElementById('wSameAddr').checked = false;
+      document.getElementById('wEmName').value = '';
+      document.getElementById('wEmPhone').value = '';
+      document.getElementById('wPos').value = '';
+      document.getElementById('wEmpType').value = 'พนักงานทดลองงาน';
+
+      const compSel = document.getElementById('wCompany');
+      compSel.value = currentRole === 'SA' && getCompanyScope() === 'C2' ? 'C2' : 'C1';
+      compSel.disabled = currentRole !== 'SA';
+
+      onWizardNatChange();
+      onWizardCompanyChange();
+      updateWizardProbationPreview();
+      renderWizardStep();
+
+      document.getElementById('addEmployeeSection').classList.remove('hidden');
+      document.getElementById('directorySection').classList.add('hidden');
+      document.getElementById('btnAddEmployee').classList.add('hidden');
+    }
+
+    function closeAddWizard() {
+      isAddFormOpen = false;
+      document.getElementById('addEmployeeSection').classList.add('hidden');
+      document.getElementById('directorySection').classList.remove('hidden');
+      const canManage = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+      document.getElementById('btnAddEmployee').classList.toggle('hidden', !canManage);
+    }
+
+    function onWizardNatChange() {
+      const isForeign = document.getElementById('wNat').value === 'foreign';
+      document.getElementById('wIdDocLabel').textContent = isForeign
+        ? 'เลขหนังสือเดินทาง (Passport No.) *'
+        : 'เลขประจำตัวประชาชน (13 หลัก) *';
+      document.getElementById('wIdDoc').placeholder = isForeign
+        ? 'เช่น TZ8841892 หรือ VN9920412'
+        : 'เช่น 1100702345678 (13 หลัก)';
+      document.getElementById('wForeignHint').classList.toggle('hidden', !isForeign);
+      updateWizardProbationPreview();
+    }
+
+    function copyRegAddress() {
+      const checked = document.getElementById('wSameAddr').checked;
+      const cur = document.getElementById('wAddrCur');
+      if (checked) {
+        cur.value = document.getElementById('wAddrReg').value;
+        cur.readOnly = true;
+      } else {
+        cur.readOnly = false;
+      }
+    }
+
+    function onWizardCompanyChange() {
+      const c = document.getElementById('wCompany').value;
+      document.getElementById('wWorkPhone').value = COMPANIES[c].phone;
+      document.getElementById('wWorkAddr').value = COMPANIES[c].addr;
+    }
+
+    function updateWizardProbationPreview() {
+      const nat = document.getElementById('wNat').value;
+      const type = document.getElementById('wEmpType').value;
+      const box = document.getElementById('wizProbPreview');
+      if (type === 'พนักงานทดลองงาน') {
+        box.innerHTML = nat === 'foreign'
+          ? '<strong>สร้างรอบทดลองงานอัตโนมัติ (ต่างชาติ 2 ขั้นตอน):</strong> ขั้นที่ 1 <strong>Pre-Probation 15 วัน</strong> (แจ้งเตือน HR ล่วงหน้า 5 วัน) → เมื่อผ่านจะต่อขั้นที่ 2 <strong>Full Probation 119 วัน</strong> (แจ้งเตือน HR 20 วัน) · โควตาวันลาตั้งต้น = 0'
+          : '<strong>สร้างรอบทดลองงานอัตโนมัติ (คนไทย):</strong> รอบทดลองงาน <strong>119 วัน</strong> (แจ้งเตือน HR ล่วงหน้า 20 วัน) · โควตาวันลาตั้งต้น = 0 จนกว่าจะผ่านทดลองงาน';
+      } else {
+        box.innerHTML = `<strong>สรุปก่อนบันทึก:</strong> ประเภท <strong>${type}</strong> · ระบบสุ่มรหัสพนักงาน <code>YESxxx</code> อัตโนมัติ และส่งอีเมลเชิญตั้งรหัสผ่านทันที`;
+      }
+    }
+
+    function renderWizardStep() {
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`wizStep${n}`).classList.toggle('hidden', n !== wizStep);
+        const p = document.getElementById(`stPill${n}`);
+        p.classList.toggle('active', n === wizStep);
+        p.classList.toggle('done', n < wizStep);
+      });
+      document.getElementById('btnWizPrev').style.visibility = wizStep === 1 ? 'hidden' : 'visible';
+      document.getElementById('btnWizNext').classList.toggle('hidden', wizStep === 3);
+      document.getElementById('btnWizSave').classList.toggle('hidden', wizStep !== 3);
+    }
+
+    function wizardStep(delta) {
+      if (delta > 0) {
+        if (wizStep === 1) {
+          const idv = document.getElementById('wIdDoc').value.trim();
+          const nth = document.getElementById('wNameTh').value.trim();
+          const nen = document.getElementById('wNameEn').value.trim();
+          if (!idv || !nth || !nen) {
+            toast('กรุณากรอกข้อมูลส่วนตัวและเลขเอกสารยืนยันตัวตนในขั้นที่ 1 ให้ครบ');
+            return;
+          }
+          if (document.getElementById('wNat').value === 'thai' && !/^\d{13}$/.test(idv.replace(/-/g, ''))) {
+            toast('เลขประจำตัวประชาชนไทยต้องเป็นตัวเลข 13 หลัก');
+            return;
+          }
+        } else if (wizStep === 2) {
+          const em = document.getElementById('wEmailWork').value.trim();
+          const mb = document.getElementById('wMobile').value.trim();
+          if (!em || !em.endsWith('@yesweb.com') || !mb) {
+            toast('กรุณากรอกอีเมลบริษัท (@yesweb.com) และเบอร์มือถือให้ครบ');
+            return;
+          }
+        }
+      }
+      wizStep = Math.max(1, Math.min(3, wizStep + delta));
+      renderWizardStep();
+    }
+
+    function submitNewEmployee() {
+      const pos = document.getElementById('wPos').value.trim();
+      if (!pos) {
+        toast('กรุณาระบุตำแหน่งงานก่อนบันทึก');
+        return;
+      }
+      const randCode = 'YES' + String(Math.floor(600 + Math.random() * 390));
+      const nat = document.getElementById('wNat').value;
+      const rawId = document.getElementById('wIdDoc').value.trim();
+      const masked = nat === 'foreign'
+        ? rawId.slice(0, 2) + '****' + rawId.slice(-3)
+        : rawId.slice(0, 1) + '-xxxx-xxxxx-' + rawId.slice(-3);
+      const empType = document.getElementById('wEmpType').value;
+
+      EMPLOYEES.unshift({
+        code: randCode,
+        company: document.getElementById('wCompany').value,
+        nationality: nat,
+        title: document.getElementById('wTitle').value,
+        nameTh: document.getElementById('wNameTh').value.trim(),
+        nameEn: document.getElementById('wNameEn').value.trim(),
+        idMasked: masked, idFull: rawId,
+        dob: document.getElementById('wDob').value,
+        gender: document.getElementById('wGender').value,
+        emailWork: document.getElementById('wEmailWork').value.trim(),
+        emailPersonal: document.getElementById('wEmailPersonal').value.trim() || '—',
+        mobile: document.getElementById('wMobile').value.trim(),
+        addrReg: document.getElementById('wAddrReg').value.trim() || '—',
+        addrCur: document.getElementById('wAddrCur').value.trim() || '—',
+        emergency: `${document.getElementById('wEmName').value.trim() || '—'} (${document.getElementById('wEmPhone').value.trim() || '—'})`,
+        team: document.getElementById('wTeam').value,
+        position: pos,
+        empType,
+        probStage: empType === 'พนักงานทดลองงาน' ? (nat === 'foreign' ? 'Pre-15 วัน' : '119 วัน') : '',
+        role: document.getElementById('wRole').value,
+        verified: false,
+        status: 'active',
+        startDate: document.getElementById('wStartDate').value,
+        heldAssets: []
+      });
+
+      closeAddWizard();
+      renderAll();
+      toast(`เพิ่มพนักงาน ${randCode} สำเร็จ · ส่งอีเมลยืนยันตัวตนไปยัง ${document.getElementById('wEmailWork').value.trim()} แล้ว`);
+    }
+
+    // ===== VIEW / EDIT EMPLOYEE MODAL (EMP-03) =====
+    function openEditModal(code) {
+      const e = EMPLOYEES.find(x => x.code === code);
+      if (!e) return;
+      editingCode = code;
+      editShowSensitive = false;
+      const canManage = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+
+      document.getElementById('editModalTitle').textContent = `${e.title}${e.nameTh} (${e.code})`;
+      document.getElementById('editModalSub').textContent = `${e.nameEn} · ${COMPANIES[e.company].name} · ${e.team} · ${e.position}`;
+      document.getElementById('btnSaveEdit').classList.toggle('hidden', !canManage);
+      document.getElementById('editFooterNote').textContent = canManage
+        ? 'บันทึกการแก้ไขแยกตามแท็บและบันทึกลง Audit Log อัตโนมัติ'
+        : 'มุมมองอ่านอย่างเดียวสำหรับหัวหน้าทีม (Lead)';
+
+      renderEditPanels();
+      switchEditTab('p');
+      document.getElementById('editModal').classList.add('open');
+    }
+
+    function renderEditPanels() {
+      const e = EMPLOYEES.find(x => x.code === editingCode);
+      if (!e) return;
+      const ro = !['SA', 'ADMIN', 'HR'].includes(currentRole) ? 'readonly' : '';
+      const isF = e.nationality === 'foreign';
+
+      document.getElementById('epanel-p').innerHTML = `
+        <div class="field"><label>ชื่อ–นามสกุล (ไทย)</label><input id="edNameTh" value="${e.nameTh}" ${ro} /></div>
+        <div class="field"><label>ชื่อ–นามสกุล (อังกฤษ)</label><input id="edNameEn" value="${e.nameEn}" ${ro} /></div>
+        <div class="field"><label>สัญชาติ</label><input value="${isF ? 'ต่างชาติ (Foreign)' : 'ไทย (Thai)'}" readonly /></div>
+        <div class="field"><label>วันเดือนปีเกิด</label><input value="${e.dob}" readonly /></div>
+        <div class="field full">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label>${isF ? 'เลขหนังสือเดินทาง (Passport No. · เข้ารหัส)' : 'เลขประจำตัวประชาชน 13 หลัก (เข้ารหัส)'}</label>
+            ${!ro ? `<button class="sec sm" type="button" onclick="toggleEditMask()">${editShowSensitive ? 'ซ่อนเลข' : 'แสดงเลขเต็ม'}</button>` : ''}
+          </div>
+          <input value="${!ro ? (editShowSensitive ? e.idFull : e.idMasked) : 'ไม่มีสิทธิ์ดูข้อมูลอ่อนไหว'}" readonly />
+        </div>
+      `;
+
+      document.getElementById('epanel-c').innerHTML = `
+        <div class="field"><label>อีเมลบริษัท</label><input value="${e.emailWork}" readonly /></div>
+        <div class="field"><label>เบอร์มือถือ</label><input id="edMobile" value="${e.mobile}" ${ro} /></div>
+        <div class="field full"><label>ที่อยู่ตามทะเบียนบ้าน</label><input id="edAddrReg" value="${e.addrReg}" ${ro} /></div>
+        <div class="field full"><label>ที่อยู่ปัจจุบัน</label><input id="edAddrCur" value="${e.addrCur}" ${ro} /></div>
+        <div class="field full"><label>ผู้ติดต่อกรณีฉุกเฉิน</label><input id="edEm" value="${e.emergency}" ${ro} /></div>
+      `;
+
+      document.getElementById('epanel-o').innerHTML = `
+        <div class="field"><label>บริษัทที่สังกัด</label><input value="${COMPANIES[e.company].name}" readonly /></div>
+        <div class="field"><label>ทีม</label><input id="edTeam" value="${e.team}" ${ro} /></div>
+        <div class="field"><label>ตำแหน่งงาน</label><input id="edPos" value="${e.position}" ${ro} /></div>
+        <div class="field"><label>ประเภทพนักงาน</label><input value="${e.empType}${e.probStage ? ' (' + e.probStage + ')' : ''}" readonly /></div>
+        <div class="field"><label>วันเริ่มงาน</label><input value="${e.startDate}" readonly /></div>
+        <div class="field"><label>ทรัพย์สินที่ถือครองอยู่</label><input value="${e.heldAssets.length ? e.heldAssets.join(', ') : 'ไม่มีทรัพย์สินค้าง'}" readonly /></div>
+      `;
+    }
+
+    function toggleEditMask() {
+      editShowSensitive = !editShowSensitive;
+      renderEditPanels();
+    }
+
+    function switchEditTab(t) {
+      ['p', 'c', 'o'].forEach(k => {
+        document.getElementById(`etab-${k}`).classList.toggle('on', k === t);
+        document.getElementById(`epanel-${k}`).classList.toggle('hidden', k !== t);
+      });
+    }
+
+    function saveEmployeeEdit() {
+      const e = EMPLOYEES.find(x => x.code === editingCode);
+      if (!e) return;
+      e.nameTh = document.getElementById('edNameTh').value.trim() || e.nameTh;
+      e.nameEn = document.getElementById('edNameEn').value.trim() || e.nameEn;
+      e.mobile = document.getElementById('edMobile').value.trim() || e.mobile;
+      e.addrReg = document.getElementById('edAddrReg').value.trim() || e.addrReg;
+      e.addrCur = document.getElementById('edAddrCur').value.trim() || e.addrCur;
+      e.team = document.getElementById('edTeam').value.trim() || e.team;
+      e.position = document.getElementById('edPos').value.trim() || e.position;
+      closeModal('editModal');
+      renderTable();
+      toast(`บันทึกการแก้ไขข้อมูลของ ${e.nameTh} (${e.code}) ลง Audit Log แล้ว`);
+    }
+
+    // ===== RESIGN EMPLOYEE MODAL (EMP-05) =====
+    function openResignModal(code) {
+      const e = EMPLOYEES.find(x => x.code === code);
+      if (!e) return;
+      resigningCode = code;
+      document.getElementById('resignSub').textContent = `${e.title}${e.nameTh} (${e.code}) · ${COMPANIES[e.company].name} · ${e.team}`;
+      const warn = document.getElementById('resignAssetWarn');
+      if (e.heldAssets.length > 0) {
+        warn.classList.remove('hidden');
+        warn.innerHTML = `<strong>แจ้งเตือนทรัพย์สินถือครองค้างอยู่ (${e.heldAssets.length} ชิ้น):</strong> ${e.heldAssets.join(', ')} · กรุณาติดตามรับคืนทรัพย์สินก่อนวันสุดท้ายของการทำงาน`;
+      } else {
+        warn.classList.add('hidden');
+      }
+      document.getElementById('resignModal').classList.add('open');
+    }
+
+    function confirmResign() {
+      const e = EMPLOYEES.find(x => x.code === resigningCode);
+      if (!e) return;
+      e.status = 'resigned';
+      const deact = document.getElementById('resignDeactivate').checked;
+      closeModal('resignModal');
+      renderAll();
+      toast(`ปรับสถานะ ${e.nameTh} เป็นลาออกแล้ว${deact ? ' และปิดบัญชีผู้ใช้เรียบร้อย' : ''} (Audit Log)`);
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    let toastTimer;
+    function toast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(b => {
+      b.addEventListener('click', (e) => { if (e.target === b) b.classList.remove('open'); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(b => b.classList.remove('open'));
+    });
+
+    initFromUrl();
+    renderAll();
+    if (new URLSearchParams(window.location.search).get('view') === 'add' && ['HR', 'SA', 'ADMIN'].includes(currentRole)) {
+      openAddWizard();
+    }
+  </script>
+</body>
+</html>

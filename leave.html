@@ -527,26 +527,30 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
         <span>ใบลา</span>
       </a>
-      <button class="nav" type="button" onclick="toast('เมนู: ข้อมูลของฉัน (แยกสิทธิ์ 2 บริษัท)')">
+      <a class="nav" id="linkMyAssets" href="my-assets.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+        <span>ทรัพย์สินของฉัน</span>
+      </a>
+      <a class="nav" id="linkProfile" href="profile.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
         <span>ข้อมูลของฉัน</span>
-      </button>
+      </a>
 
       <!-- Management Section -->
       <div class="nav-group" id="nav-mgmt-group">จัดการ</div>
-      <button class="nav" id="nav-apr" type="button" onclick="toast('เมนู: รออนุมัติ')">
+      <a class="nav" id="nav-apr" href="approvals.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
         <span>รออนุมัติ</span>
         <span class="nav-pill" id="nav-apr-badge">2</span>
-      </button>
-      <button class="nav" id="nav-emp" type="button" onclick="toast('เมนู: รายชื่อพนักงาน (รวมปุ่ม + เพิ่มพนักงานไว้หน้าเดียว)')">
+      </a>
+      <a class="nav" id="nav-emp" href="employees.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span>รายชื่อพนักงาน</span>
-      </button>
-      <button class="nav" id="nav-prb" type="button" onclick="toast('เมนู: ทดลองงาน')">
+      </a>
+      <a class="nav" id="nav-prb" href="probation.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
         <span>ทดลองงาน</span>
-      </button>
+      </a>
       <button class="nav" id="nav-ast" type="button" onclick="toast('เมนู: ทรัพย์สิน')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
         <span>ทรัพย์สิน</span>
@@ -595,11 +599,8 @@
     <main id="main">
       <!-- Interactive Role & Company Preview Bar -->
       <div class="preview-bar">
-        <div>
-          <strong>ใบลา Mockup</strong> · รองรับลาคลอด, ตรวจลาซ้อนทีม, ใบรับรองแพทย์ ≥3 วัน และลงวันลาล่วงหน้าปี 2570
-        </div>
         <div class="preview-controls">
-          <label for="roleSwitch"><strong>ทดลองมุมมอง Role:</strong></label>
+          <label for="roleSwitch">ทดลองมุมมอง Role:</label>
           <select id="roleSwitch" onchange="onRoleChange()">
             <option value="HR" selected>HR · ผู้จัดการ (บริษัท 1)</option>
             <option value="SA">Super admin · CEO (ทั้ง 2 บริษัท)</option>
@@ -608,7 +609,7 @@
             <option value="EMP">Employee · พนักงานทั่วไป</option>
           </select>
           <span id="companySwitchWrap" class="hidden">
-            <label for="companySwitch"><strong>บริษัท:</strong></label>
+            <label for="companySwitch">บริษัท:</label>
             <select id="companySwitch" onchange="renderAll()">
               <option value="ALL">รวมทั้ง 2 บริษัท</option>
               <option value="C1">บริษัท1</option>
@@ -958,6 +959,11 @@
       document.getElementById('linkDashboard').href = `dashboard.html${q}`;
       document.getElementById('linkAttendance').href = `attendance.html${q}`;
       document.getElementById('linkLeave').href = `leave.html${q}`;
+      document.getElementById('linkMyAssets').href = `my-assets.html${q}`;
+      document.getElementById('linkProfile').href = `profile.html${q}`;
+      document.getElementById('nav-apr').href = `approvals.html${q}`;
+      document.getElementById('nav-emp').href = `employees.html${q}`;
+      document.getElementById('nav-prb').href = `probation.html${q}`;
     }
 
     function onRoleChange() {
