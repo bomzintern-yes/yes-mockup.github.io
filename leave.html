@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yes Web Management — ใบลา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'Leelawadee UI', system-ui, -apple-system, sans-serif;
+      background: #F4F6FA;
+      color: #1B2333;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    a { color: #2457C5; text-decoration: none; }
+    a:hover { color: #173A85; text-decoration: underline; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .nav:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #F5B301;
+      outline-offset: 2px;
+    }
+    .skip { position: absolute; left: -9999px; top: 8px; }
+    .skip:focus { left: 8px; background: #fff; color: #173A85; padding: 10px 14px; border-radius: 8px; z-index: 99; }
+
+    .shell { display: flex; min-height: 100vh; width: 100%; }
+
+    /* Sidebar (Exact #17203A theme) */
+    aside.sidebar {
+      width: 240px;
+      flex: 0 0 240px;
+      background: #17203A;
+      color: #CBD3E3;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #2B3754;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #3E7BFA;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 600; line-height: 1.2; color: #fff; }
+    .brand-sub { font-size: 12px; color: #9FB0D0; }
+    .nav-group { font-size: 12px; font-weight: 600; color: #9FB0D0; padding: 12px 12px 4px 12px; letter-spacing: 0.2px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #CBD3E3;
+      font-size: 14px;
+      text-decoration: none;
+      min-height: 40px;
+      transition: background .15s, color .15s;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+    .nav svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.9; }
+    .nav:hover { background: #2F4170; color: #fff; text-decoration: none; }
+    .nav.on {
+      background: #3E7BFA;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: inset 4px 0 0 #F5B301;
+    }
+    .nav.on:hover { background: #3E7BFA; }
+    .nav-pill {
+      margin-left: auto;
+      background: #F5B301;
+      color: #1B2333;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+    .nav-tag {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #2B3754;
+      color: #CBD3E3;
+    }
+    .sidebar-foot {
+      margin-top: auto;
+      border-top: 1px solid #2B3754;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Main */
+    main#main {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 22px 28px 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Preview Bar */
+    .preview-bar {
+      background: #E4ECFF;
+      border: 1px solid #C7D6F5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: #173A85;
+    }
+    .preview-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .preview-bar select {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #A8BDEA;
+      background: #fff;
+      color: #1B2333;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .page-title { margin: 0; font-size: 24px; font-weight: 700; color: #1B2333; line-height: 1.25; }
+    .page-sub { margin: 2px 0 0 0; font-size: 13px; color: #4A5570; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .company-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 1px solid #D5DBE8;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #173A85;
+    }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .role-pill {
+      background: #E4ECFF;
+      color: #173A85;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .user-chip { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #C7D6F5;
+      color: #173A85;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .pri {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid #2457C5;
+      background: #2457C5;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .pri:hover { background: #173A85; border-color: #173A85; color: #fff; text-decoration: none; }
+    .pri:disabled { background: #94A3B8; border-color: #94A3B8; cursor: not-allowed; }
+    .sec {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      color: #1B2333;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .sec:hover { background: #F4F6FA; }
+    .sec.sm, .pri.sm { min-height: 34px; padding: 0 11px; font-size: 13px; }
+    .danger-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid #F2B8B5;
+      background: #FFF5F5;
+      color: #8F1D17;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .danger-btn:hover { background: #FBE0DD; }
+
+    /* Cards & Grids */
+    .card {
+      background: #fff;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .h2 { margin: 0; font-size: 17px; font-weight: 600; color: #1B2333; }
+    .mut { color: #4A5570; font-size: 13px; }
+
+    /* Quota Balance Cards (4 Leave Types) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label { font-size: 13px; color: #4A5570; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .kpi-val { font-size: 28px; font-weight: 700; line-height: 1.15; }
+    .kpi-sub { font-size: 12px; color: #4A5570; }
+    .c-ok { color: #1E7F4F; }
+    .c-leave { color: #8A5200; }
+    .c-late { color: #B3261E; }
+    .c-dark { color: #1B2333; }
+    .c-blue { color: #2457C5; }
+
+    /* Equal-Height 2-Column Main Area */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .grid-2 > .card { height: 100%; }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 600; color: #4A5570; }
+    .field input, .field select, .field textarea {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #C7CFE0;
+      font-size: 14px;
+      color: #1B2333;
+      background: #fff;
+    }
+    .field textarea { min-height: 72px; resize: vertical; }
+    .field input[type="file"] { padding: 7px 10px; font-size: 13px; }
+
+    /* Validation Status Box */
+    .val-box {
+      background: #F8FAFD;
+      border: 1px solid #E1E6F0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+    }
+    .val-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ceo-notice {
+      background: #FFF6DD;
+      border: 1px solid #F0D58A;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: #5C3700;
+    }
+
+    /* Team Leave Radar List */
+    .radar-item {
+      border: 1px solid #E1E6F0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #FAFBFE;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .privacy-note {
+      background: #F4F7FF;
+      border: 1px solid #D6E2FF;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: #173A85;
+    }
+    .holiday-box {
+      margin-top: auto;
+      border-top: 1px solid #EEF1F7;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .holiday-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #F8FAFD;
+      border: 1px solid #E1E6F0;
+    }
+
+    /* Controls & Tables */
+    .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .ctrl-select {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #C7CFE0;
+      background: #fff;
+      color: #1B2333;
+      font-size: 13px;
+    }
+    .table-scroll { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th.th {
+      padding: 8px 10px;
+      border-bottom: 1px solid #E1E6F0;
+      font-weight: 600;
+      text-align: left;
+      color: #4A5570;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    td.td {
+      padding: 10px;
+      border-bottom: 1px solid #EEF1F7;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+    tr:last-child td.td { border-bottom: none; }
+
+    /* Badges */
+    .b-ok, .b-wait, .b-bad, .b-n, .b-blue {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-ok { background: #DFF3E7; color: #17643D; }
+    .b-wait { background: #FFEBC8; color: #7A4700; }
+    .b-bad { background: #FBE0DD; color: #8F1D17; }
+    .b-n { background: #E6E9F0; color: #2B3550; }
+    .b-blue { background: #E4ECFF; color: #173A85; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 32, 58, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #E1E6F0;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #E1E6F0;
+      padding-bottom: 10px;
+    }
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      border-top: 1px solid #E1E6F0;
+      padding-top: 12px;
+    }
+
+    .mob-menu-btn { display: none; }
+    @media (max-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      aside.sidebar { position: fixed; left: -260px; z-index: 90; transition: left .2s; }
+      aside.sidebar.open { left: 0; }
+      .mob-menu-btn { display: inline-flex; }
+      main#main { padding: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <div class="shell">
+    <!-- SIDEBAR (Linked across Dashboard, Attendance, Leave) -->
+    <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
+      <div class="brand">
+        <div class="brand-mark">Y</div>
+        <div>
+          <div class="brand-title">Yes Web</div>
+          <div class="brand-sub">Management</div>
+        </div>
+      </div>
+
+      <div class="nav-group">ภาพรวม</div>
+      <a class="nav" id="linkDashboard" href="dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+
+      <div class="nav-group">งานของฉัน</div>
+      <a class="nav" id="linkAttendance" href="attendance.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>ลงเวลาและประวัติ</span>
+      </a>
+      <a class="nav on" id="linkLeave" href="leave.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>ใบลา</span>
+      </a>
+      <button class="nav" type="button" onclick="toast('เมนู: ข้อมูลของฉัน (แยกสิทธิ์ 2 บริษัท)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>ข้อมูลของฉัน</span>
+      </button>
+
+      <!-- Management Section -->
+      <div class="nav-group" id="nav-mgmt-group">จัดการ</div>
+      <button class="nav" id="nav-apr" type="button" onclick="toast('เมนู: รออนุมัติ')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>รออนุมัติ</span>
+        <span class="nav-pill" id="nav-apr-badge">2</span>
+      </button>
+      <button class="nav" id="nav-emp" type="button" onclick="toast('เมนู: รายชื่อพนักงาน (รวมปุ่ม + เพิ่มพนักงานไว้หน้าเดียว)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>รายชื่อพนักงาน</span>
+      </button>
+      <button class="nav" id="nav-prb" type="button" onclick="toast('เมนู: ทดลองงาน')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+        <span>ทดลองงาน</span>
+      </button>
+      <button class="nav" id="nav-ast" type="button" onclick="toast('เมนู: ทรัพย์สิน')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>ทรัพย์สิน</span>
+      </button>
+      <button class="nav" id="nav-cal" type="button" onclick="toast('เมนู: ปฏิทินวันหยุด')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>ปฏิทินวันหยุด</span>
+      </button>
+      <button class="nav" id="nav-rpt" type="button" onclick="toast('เมนู: รายงานรายเดือน')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>รายงานรายเดือน</span>
+      </button>
+      <button class="nav" id="nav-acc" type="button" onclick="toast('เมนู: บัญชีผู้ใช้และ Role')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>บัญชีผู้ใช้และ Role</span>
+      </button>
+      <button class="nav" id="nav-org" type="button" onclick="toast('เมนู: องค์กร')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>
+        <span>องค์กร</span>
+      </button>
+
+      <!-- System Section -->
+      <div class="nav-group">ระบบ</div>
+      <button class="nav" type="button" onclick="toast('เมนู: ประวัติการแจ้งเตือน')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>ประวัติการแจ้งเตือน</span>
+      </button>
+      <button class="nav" id="nav-set" type="button" onclick="toast('เมนู: ตั้งค่าระบบ (เฉพาะ CEO)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>ตั้งค่าระบบ</span>
+        <span class="nav-tag">CEO</span>
+      </button>
+      <button class="nav" id="nav-aud" type="button" onclick="toast('เมนู: ประวัติระบบ Audit Log (เฉพาะ CEO)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>ประวัติระบบ (Audit)</span>
+        <span class="nav-tag">CEO</span>
+      </button>
+
+      <div class="sidebar-foot">
+        <button class="nav" type="button" onclick="toast('สลับไปมุมมองมือถือพนักงาน')">มุมมองพนักงาน (มือถือ)</button>
+        <button class="nav" type="button" onclick="toast('ออกจากระบบ')">ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="main">
+      <!-- Interactive Role & Company Preview Bar -->
+      <div class="preview-bar">
+        <div>
+          <strong>ใบลา Mockup</strong> · รองรับลาคลอด, ตรวจลาซ้อนทีม, ใบรับรองแพทย์ ≥3 วัน และลงวันลาล่วงหน้าปี 2570
+        </div>
+        <div class="preview-controls">
+          <label for="roleSwitch"><strong>ทดลองมุมมอง Role:</strong></label>
+          <select id="roleSwitch" onchange="onRoleChange()">
+            <option value="HR" selected>HR · ผู้จัดการ (บริษัท 1)</option>
+            <option value="SA">Super admin · CEO (ทั้ง 2 บริษัท)</option>
+            <option value="ADMIN">Admin · ผู้อำนวยการ (บริษัท 1)</option>
+            <option value="LEAD">Lead · หัวหน้าทีม (ทีม Dev)</option>
+            <option value="EMP">Employee · พนักงานทั่วไป</option>
+          </select>
+          <span id="companySwitchWrap" class="hidden">
+            <label for="companySwitch"><strong>บริษัท:</strong></label>
+            <select id="companySwitch" onchange="renderAll()">
+              <option value="ALL">รวมทั้ง 2 บริษัท</option>
+              <option value="C1">บริษัท1</option>
+              <option value="C2">บริษัท2</option>
+            </select>
+          </span>
+        </div>
+      </div>
+
+      <!-- Page Header -->
+      <header class="topbar">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="sec sm mob-menu-btn" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ เมนู</button>
+            <h1 class="page-title">ใบลา</h1>
+          </div>
+          <div class="page-sub">
+            <span>ยื่นใบลา ตรวจสอบโควตาคงเหลือ และวางแผนการลาร่วมกับทีม · รีเซ็ตยอดประจำปี 31 ธ.ค. 23:59:59</span>
+            <span class="company-badge" id="companyBadge">บริษัท1</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="sec sm" type="button" onclick="openPolicyModal()">ดูกติกาวันลา</button>
+          <span class="role-pill" id="rolePill">HR · ผู้จัดการ</span>
+          <div class="user-chip">
+            <div class="avatar" id="userAvatar">ส</div>
+            <span id="userName">สมหญิง ใจดี</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 1: MY LEAVE QUOTA SUMMARY (4 CARDS INCL. MATERNITY LEAVE) -->
+      <section class="kpi-grid" id="myQuotaCards"></section>
+
+      <!-- SECTION 2: LEAVE REQUEST FORM + TEAM LEAVE RADAR (EQUAL HEIGHT) -->
+      <section class="grid-2">
+        <!-- Left: Leave Request Form -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="h2">ยื่นใบลาใหม่</h2>
+              <div class="mut">ระบบตรวจสอบโควตา วันหยุดบริษัท การลาซ้อนทีม และเอกสารแนบให้อัตโนมัติ</div>
+            </div>
+            <div class="ctrl-row">
+              <button class="sec sm" type="button" onclick="presetNextYear()">ทดลองลงวันลาปีหน้า (2570)</button>
+              <button class="sec sm" type="button" onclick="presetSick3Days()">ทดลองป่วย 3 วัน</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="lvType">ประเภทการลา *</label>
+              <select id="lvType" onchange="validateForm()">
+                <option value="annual">ลาพักร้อน (ห้ามลาซ้อนทีม)</option>
+                <option value="personal">ลากิจ (ห้ามลาซ้อนทีม)</option>
+                <option value="sick">ลาป่วย (ซ้อนทีมได้ · ≥3 วันแนบใบรับรองแพทย์)</option>
+                <option value="maternity">ลาคลอด (ประเภทลาตั้งต้นใหม่ · ซ้อนทีมได้)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lvPeriod">ช่วงเวลา *</label>
+              <select id="lvPeriod" onchange="validateForm()">
+                <option value="full">เต็มวัน (09:30–18:30 น.)</option>
+                <option value="am">ครึ่งเช้า (09:30–12:30 น. · 0.5 วัน)</option>
+                <option value="pm">ครึ่งบ่าย (12:30–18:30 น. · 0.5 วัน)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lvStart">วันที่เริ่มลา *</label>
+              <input id="lvStart" type="date" value="2026-12-09" onchange="onDateChange()" />
+            </div>
+            <div class="field">
+              <label for="lvEnd">วันที่สิ้นสุด *</label>
+              <input id="lvEnd" type="date" value="2026-12-09" onchange="onDateChange()" />
+            </div>
+            <div class="field full">
+              <label for="lvReason">เหตุผลการลา *</label>
+              <textarea id="lvReason" placeholder="ระบุเหตุผลการลาให้ชัดเจน..." oninput="validateForm()"></textarea>
+            </div>
+            <div class="field full">
+              <label for="lvFile" id="lvFileLabel">แนบไฟล์เอกสาร / ใบรับรองแพทย์ (ไม่บังคับ)</label>
+              <input id="lvFile" type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="validateForm()" />
+              <div class="mut" style="font-size:12px;">ไฟล์แนบจะถูกเก็บแบบเข้ารหัส และจำกัดสิทธิ์ดูเฉพาะเจ้าของใบลา, SA, Admin และ HR ในบริษัทเดียวกัน</div>
+            </div>
+          </div>
+
+          <!-- Real-time 4-Rule Validation Panel -->
+          <div class="val-box" id="validationBox"></div>
+
+          <div class="ceo-notice">
+            <strong>ผู้อนุมัติ:</strong> ใบลาทุกใบส่งตรงถึง <strong>Super admin (CEO)</strong> · ตัดยอดโควตาจริงเมื่อ CEO อนุมัติ (กันยอดชั่วคราวระหว่างรออนุมัติ)
+          </div>
+
+          <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:10px;padding-top:4px;">
+            <button class="sec" type="button" onclick="resetForm()">ล้างฟอร์ม</button>
+            <button class="pri" type="button" id="btnSubmitLeave" onclick="submitLeave()">ส่งใบลา</button>
+          </div>
+        </div>
+
+        <!-- Right: Team Leave Radar & Holidays -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="h2">ปฏิทินการลาของทีม</h2>
+              <div class="mut" id="teamRadarSub">ทีมของฉัน · ใช้ตรวจสอบเพื่อไม่ให้ลาซ้อนกัน</div>
+            </div>
+            <select id="radarYear" class="ctrl-select" style="min-height:34px;" onchange="renderTeamRadar()">
+              <option value="2569">ปี 2569</option>
+              <option value="2570">ปีหน้า 2570 (ล่วงหน้า)</option>
+            </select>
+          </div>
+
+          <div class="privacy-note">
+            <strong>คุ้มครองข้อมูลส่วนบุคคล:</strong> แสดงเฉพาะ <u>ชื่อ วันที่ และช่วงเวลา</u> ของสมาชิกในทีม โดยซ่อนเหตุผลการลาและไฟล์ใบรับรองแพทย์ของผู้อื่น
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;" id="teamRadarList"></div>
+
+          <div class="holiday-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="font-size:13px;color:#1B2333;">วันหยุดบริษัทอ้างอิง (ไม่ถูกหักวันลา)</strong>
+              <span class="b-ok" style="font-size:11px;">Template 2570 พร้อมแล้ว</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;" id="holidayMiniList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MY LEAVE REQUESTS TABLE -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="h2">ใบลาของฉัน</h2>
+            <div class="mut">ติดตามสถานะ แก้ไขเหตุผล (เมื่อ CEO ขอเพิ่มได้ 1 ครั้ง) ยกเลิกใบลา หรือเปลี่ยนจากครึ่งวันเป็นเต็มวัน</div>
+          </div>
+          <div class="ctrl-row">
+            <select id="myLeaveYear" class="ctrl-select" onchange="renderMyLeaves()">
+              <option value="ALL">ทุกปี (2569 & 2570)</option>
+              <option value="2569">ปี 2569</option>
+              <option value="2570">ปีหน้า 2570 (ล่วงหน้า)</option>
+            </select>
+            <select id="myLeaveStatus" class="ctrl-select" onchange="renderMyLeaves()">
+              <option value="ALL">ทุกสถานะ</option>
+              <option value="pending">รออนุมัติ</option>
+              <option value="need_reason">CEO ขอเหตุผลเพิ่ม</option>
+              <option value="approved">อนุมัติแล้ว</option>
+              <option value="rejected">ปฏิเสธ</option>
+              <option value="cancelled">ยกเลิกแล้ว</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="th">ประเภทลา</th>
+                <th class="th">ช่วงวันที่ · ช่วงเวลา</th>
+                <th class="th">จำนวนวัน</th>
+                <th class="th">เหตุผล / เอกสารแนบ</th>
+                <th class="th">สถานะ</th>
+                <th class="th">ความเห็นผู้อนุมัติ (CEO)</th>
+                <th class="th">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="myLeavesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: แก้ไขเหตุผลใบลาเมื่อ CEO ขอเหตุผลเพิ่ม (สูงสุด 1 ครั้ง) -->
+  <div class="modal-backdrop" id="editReasonModal" role="dialog" aria-modal="true" aria-labelledby="editReasonTitle">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-head">
+        <div>
+          <h2 class="h2" id="editReasonTitle">แก้ไขเหตุผลใบลา (เหลือสิทธิ์ 1 ครั้ง)</h2>
+          <div class="mut" id="editReasonSub">—</div>
+        </div>
+        <button class="sec sm" type="button" onclick="closeModal('editReasonModal')">ปิด</button>
+      </div>
+      <div class="ceo-notice" id="ceoAskComment"></div>
+      <div class="field">
+        <label for="newReasonInput">เหตุผลการลาที่แก้ไขเพิ่มเติม *</label>
+        <textarea id="newReasonInput" placeholder="ระบุเหตุผลเพิ่มเติมให้ครบถ้วน..."></textarea>
+      </div>
+      <div class="mut">* กติกา: แก้ไขเหตุผลได้สูงสุด 1 ครั้งต่อใบลา เมื่อส่งแล้วจะกลับเข้าคิวรออนุมัติของ CEO ทันที</div>
+      <div class="modal-foot">
+        <button class="sec sm" type="button" onclick="closeModal('editReasonModal')">ยกเลิก</button>
+        <button class="pri sm" type="button" onclick="saveEditedReason()">ส่งเหตุผลใหม่ให้ CEO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: เปลี่ยนจากลาครึ่งวันเป็นเต็มวัน (LEV-07) -->
+  <div class="modal-backdrop" id="upgradeModal" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-head">
+        <div>
+          <h2 class="h2" id="upgradeTitle">ขอเปลี่ยนเป็นลาเต็มวัน</h2>
+          <div class="mut" id="upgradeSub">—</div>
+        </div>
+        <button class="sec sm" type="button" onclick="closeModal('upgradeModal')">ปิด</button>
+      </div>
+      <div class="val-box">
+        <div class="val-row"><span>ช่วงเวลาเดิม:</span><strong id="upgradeOldPeriod">ครึ่งเช้า (0.5 วัน)</strong></div>
+        <div class="val-row"><span>ช่วงเวลาใหม่:</span><strong class="c-blue">เต็มวัน 09:30–18:30 (1.0 วัน)</strong></div>
+        <div class="val-row"><span>กันโควตาเพิ่ม:</span><strong class="c-leave">+0.5 วัน</strong></div>
+      </div>
+      <div class="field">
+        <label for="upgradeNote">เหตุผลที่กลับมาทำงานไม่ทัน *</label>
+        <textarea id="upgradeNote" placeholder="เช่น ธุระช่วงเช้าใช้เวลานานกว่าที่คาดไว้..."></textarea>
+      </div>
+      <div class="mut">* ระบบส่งคำขออนุมัติใหม่เป็นเต็มวันโดยไม่ชนกฎลาซ้ำวันเดิมของตนเอง</div>
+      <div class="modal-foot">
+        <button class="sec sm" type="button" onclick="closeModal('upgradeModal')">ยกเลิก</button>
+        <button class="pri sm" type="button" onclick="confirmUpgradeFull()">ยืนยันเปลี่ยนเป็นเต็มวัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: กติกาวันลา (ทุกคนดูได้) -->
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <div class="modal" style="max-width:640px;">
+      <div class="modal-head">
+        <div>
+          <h2 class="h2" id="policyModalTitle">กติกาวันลาของบริษัท</h2>
+          <div class="mut">ทุกคนสามารถเปิดดูได้ · อัปเดตอัตโนมัติตามค่าที่ CEO ตั้งไว้ในระบบ</div>
+        </div>
+        <button class="sec sm" type="button" onclick="closeModal('policyModal')">ปิด</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="th">ประเภทลา</th>
+              <th class="th">โควตา/ปี</th>
+              <th class="th">รับเงิน</th>
+              <th class="th">ลาซ้อนทีม</th>
+              <th class="th">เงื่อนไขสำคัญ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="td"><strong>ลาพักร้อน</strong></td><td class="td">6 วัน</td><td class="td"><span class="b-ok">รับเงิน</span></td><td class="td"><span class="b-bad">ห้ามซ้อน</span></td><td class="td">ได้สิทธิ์เมื่อทำงานครบ 1 ปี · ยกยอดตามกำหนด ไม่สะสมข้ามปี</td></tr>
+            <tr><td class="td"><strong>ลากิจ</strong></td><td class="td">3 วัน</td><td class="td"><span class="b-ok">รับเงิน</span></td><td class="td"><span class="b-bad">ห้ามซ้อน</span></td><td class="td">ได้สิทธิ์เมื่อผ่านทดลองงาน 119 วัน (ระหว่างโปร = 0)</td></tr>
+            <tr><td class="td"><strong>ลาป่วย</strong></td><td class="td">30 วัน [TBD]</td><td class="td"><span class="b-ok">รับเงิน</span></td><td class="td"><span class="b-ok">ซ้อนได้</span></td><td class="td">ป่วยติดกัน ≥ 3 วัน ต้องแนบใบรับรองแพทย์ (ไฟล์เข้ารหัส)</td></tr>
+            <tr><td class="td"><strong>ลาคลอด</strong></td><td class="td">98 วัน [TBD]</td><td class="td"><span class="b-wait">ตามกฎหมาย</span></td><td class="td"><span class="b-ok">ซ้อนได้</span></td><td class="td">เพิ่มเป็นประเภทลาตั้งต้น · เงื่อนไขเอกสารรอสรุปกับทีม</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-foot">
+        <button class="pri sm" type="button" onclick="closeModal('policyModal')">รับทราบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastEl" style="position:fixed;bottom:20px;right:20px;background:#17203A;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:500;display:none;z-index:200;box-shadow:0 4px 12px rgba(0,0,0,0.18);"></div>
+
+  <script>
+    const COMPANIES = { C1: 'บริษัท1', C2: 'บริษัท2' };
+
+    const LEAVE_META = {
+      annual:    { name: 'ลาพักร้อน', entitled: 6, used: 1, overlapOk: false, certDays: null, cls: 'c-ok' },
+      personal:  { name: 'ลากิจ', entitled: 3, used: 0.5, overlapOk: false, certDays: null, cls: 'c-blue' },
+      sick:      { name: 'ลาป่วย', entitled: 30, used: 3, overlapOk: true, certDays: 3, cls: 'c-dark' },
+      maternity: { name: 'ลาคลอด', entitled: 98, used: 0, overlapOk: true, certDays: null, cls: 'c-leave' }
+    };
+
+    // Company Holidays (2026 & Prepared 2027 Template)
+    const HOLIDAYS = {
+      '2026-12-05': 'วันพ่อแห่งชาติ (5 ธ.ค. 2569)',
+      '2026-12-10': 'วันรัฐธรรมนูญ (10 ธ.ค. 2569)',
+      '2026-12-31': 'วันสิ้นปี (31 ธ.ค. 2569)',
+      '2027-01-01': 'วันขึ้นปีใหม่ (1 ม.ค. 2570 · Template)',
+      '2027-04-13': 'วันสงกรานต์ (13 เม.ย. 2570 · Template)',
+      '2027-04-14': 'วันสงกรานต์ (14 เม.ย. 2570 · Template)',
+      '2027-04-15': 'วันสงกรานต์ (15 เม.ย. 2570 · Template)'
+    };
+
+    // Team leaves (for overlap checking & privacy-safe team radar)
+    const TEAM_LEAVES = [
+      { year: '2569', name: 'กิตติพงษ์ รุ่งเรือง', dates: ['2026-12-15', '2026-12-16'], label: '15–16 ธ.ค. 2569', period: 'เต็มวัน' },
+      { year: '2569', name: 'นภาพร แสงใส', dates: ['2026-12-24'], label: '24 ธ.ค. 2569', period: 'ครึ่งบ่าย (12:30–18:30)' },
+      { year: '2570', name: 'สมชาย ตัวอย่าง', dates: ['2027-04-19'], label: '19 เม.ย. 2570', period: 'เต็มวัน · ล่วงหน้าปีหน้า' }
+    ];
+
+    const MY_LEAVES = [
+      {
+        id: 'LV101', year: '2569', type: 'personal', start: '2026-12-11', end: '2026-12-11',
+        dateLabel: 'ศ. 11 ธ.ค. 2569', period: 'full', periodLabel: 'เต็มวัน', days: 1,
+        reason: 'ติดธุระส่วนตัว', file: '', status: 'need_reason', editCount: 0,
+        ceoComment: 'CEO ขอเหตุผลเพิ่ม: รบกวนระบุรายละเอียดเพิ่มเติมเนื่องจากใกล้วันหยุดยาว'
+      },
+      {
+        id: 'LV102', year: '2569', type: 'annual', start: '2026-12-18', end: '2026-12-18',
+        dateLabel: 'ศ. 18 ธ.ค. 2569', period: 'am', periodLabel: 'ครึ่งเช้า (09:30–12:30)', days: 0.5,
+        reason: 'ไปต่อใบขับขี่ช่วงเช้า', file: '', status: 'pending', editCount: 0,
+        ceoComment: 'รอ Super admin (CEO) พิจารณา'
+      },
+      {
+        id: 'LV103', year: '2570', type: 'annual', start: '2027-01-04', end: '2027-01-04',
+        dateLabel: 'จ. 4 ม.ค. 2570 (ปีหน้า)', period: 'full', periodLabel: 'เต็มวัน', days: 1,
+        reason: 'เดินทางกลับจากต่างจังหวัดหลังปีใหม่', file: '', status: 'pending', editCount: 0,
+        ceoComment: 'รอ Super admin (CEO) พิจารณา · อ้างอิงปฏิทินปี 2570'
+      },
+      {
+        id: 'LV098', year: '2569', type: 'sick', start: '2026-11-18', end: '2026-11-20',
+        dateLabel: '18–20 พ.ย. 2569', period: 'full', periodLabel: 'เต็มวัน', days: 3,
+        reason: 'ไข้หวัดใหญ่ แพทย์สั่งพัก 3 วัน', file: 'medcert_152.pdf (เข้ารหัส)', status: 'approved', editCount: 0,
+        ceoComment: 'อนุมัติแล้ว (CEO)'
+      },
+      {
+        id: 'LV091', year: '2569', type: 'personal', start: '2026-11-09', end: '2026-11-09',
+        dateLabel: 'จ. 9 พ.ย. 2569', period: 'am', periodLabel: 'ครึ่งเช้า (09:30–12:30)', days: 0.5,
+        reason: 'ทำธุระธนาคาร', file: '', status: 'rejected', editCount: 0,
+        ceoComment: 'ปฏิเสธ: มีประชุมส่งมอบงานลูกค้าช่วงเช้า'
+      }
+    ];
+
+    let currentRole = 'HR';
+    let editingLeaveId = null;
+    let upgradingLeaveId = null;
+    let lastValidation = { valid: false, netDays: 0, holidaysHit: [], overlapNames: [], isNextYear: false };
+
+    function initFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      const r = p.get('role');
+      const c = p.get('company');
+      if (r && ['HR', 'SA', 'ADMIN', 'LEAD', 'EMP'].includes(r)) {
+        currentRole = r;
+        document.getElementById('roleSwitch').value = r;
+      }
+      if (c && ['ALL', 'C1', 'C2'].includes(c)) {
+        document.getElementById('companySwitch').value = c;
+      }
+      document.getElementById('companySwitchWrap').classList.toggle('hidden', currentRole !== 'SA');
+    }
+
+    function getCompanyScope() {
+      return currentRole === 'SA' ? document.getElementById('companySwitch').value : 'C1';
+    }
+
+    function updateNavLinks() {
+      const q = `?role=${encodeURIComponent(currentRole)}&company=${encodeURIComponent(getCompanyScope())}`;
+      document.getElementById('linkDashboard').href = `dashboard.html${q}`;
+      document.getElementById('linkAttendance').href = `attendance.html${q}`;
+      document.getElementById('linkLeave').href = `leave.html${q}`;
+    }
+
+    function onRoleChange() {
+      currentRole = document.getElementById('roleSwitch').value;
+      document.getElementById('companySwitchWrap').classList.toggle('hidden', currentRole !== 'SA');
+      renderAll();
+    }
+
+    function renderAll() {
+      updateNavLinks();
+      renderChrome();
+      renderMyQuotaCards();
+      renderTeamRadar();
+      validateForm();
+      renderMyLeaves();
+    }
+
+    function renderChrome() {
+      const scope = getCompanyScope();
+      const roleMeta = {
+        SA:    { pill: 'Super admin · CEO', name: 'ธนพล วงศ์ใหญ่', av: 'ธ', aprBadge: '5' },
+        ADMIN: { pill: 'Admin · ผู้อำนวยการ', name: 'วิภาดา สุขสันต์', av: 'ว', aprBadge: '2' },
+        HR:    { pill: 'HR · ผู้จัดการ', name: 'สมหญิง ใจดี', av: 'ส', aprBadge: '2' },
+        LEAD:  { pill: 'Lead · หัวหน้าทีม', name: 'กิตติพงษ์ รุ่งเรือง', av: 'ก', aprBadge: '' },
+        EMP:   { pill: 'Employee · พนักงาน', name: 'สมชาย ตัวอย่าง', av: 'ช', aprBadge: '' }
+      }[currentRole];
+
+      document.getElementById('rolePill').textContent = roleMeta.pill;
+      document.getElementById('userName').textContent = roleMeta.name;
+      document.getElementById('userAvatar').textContent = roleMeta.av;
+
+      const compLabel = currentRole === 'SA'
+        ? (scope === 'ALL' ? 'ขอบเขต: ทั้ง 2 บริษัท' : COMPANIES[scope])
+        : (currentRole === 'LEAD' ? `${COMPANIES.C1} · ทีม Dev` : COMPANIES.C1);
+      document.getElementById('companyBadge').textContent = compLabel;
+
+      const isMgmt = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+      const isLead = currentRole === 'LEAD';
+      const isSA = currentRole === 'SA';
+
+      document.getElementById('nav-mgmt-group').classList.toggle('hidden', !isMgmt && !isLead);
+      document.getElementById('nav-apr').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-apr-badge').textContent = roleMeta.aprBadge;
+      document.getElementById('nav-emp').classList.toggle('hidden', !isMgmt && !isLead);
+      document.getElementById('nav-prb').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-ast').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-cal').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-rpt').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-acc').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-org').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-set').classList.toggle('hidden', !isSA);
+      document.getElementById('nav-aud').classList.toggle('hidden', !isSA);
+    }
+
+    function getPendingDays(typeKey, yearStr) {
+      return MY_LEAVES
+        .filter(l => l.type === typeKey && l.year === yearStr && (l.status === 'pending' || l.status === 'need_reason'))
+        .reduce((s, l) => s + l.days, 0);
+    }
+
+    function renderMyQuotaCards() {
+      const types = ['annual', 'personal', 'sick', 'maternity'];
+      document.getElementById('myQuotaCards').innerHTML = types.map(k => {
+        const m = LEAVE_META[k];
+        const pend = getPendingDays(k, '2569');
+        const avail = +(m.entitled - m.used - pend).toFixed(1);
+        return `
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <span>${m.name}</span>
+              ${k === 'maternity' ? '<span class="b-blue" style="font-size:11px;">ใหม่</span>' : ''}
+            </div>
+            <div class="kpi-val ${m.cls}">${avail} วัน</div>
+            <div class="kpi-sub">สิทธิ์ ${m.entitled} · ใช้แล้ว ${m.used}${pend > 0 ? ` · กันรออนุมัติ ${pend}` : ''}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onDateChange() {
+      const s = document.getElementById('lvStart').value;
+      const e = document.getElementById('lvEnd').value;
+      if (s && (!e || e < s)) {
+        document.getElementById('lvEnd').value = s;
+      }
+      const periodEl = document.getElementById('lvPeriod');
+      const isMulti = document.getElementById('lvStart').value !== document.getElementById('lvEnd').value;
+      if (isMulti) {
+        periodEl.value = 'full';
+        periodEl.disabled = true;
+      } else {
+        periodEl.disabled = false;
+      }
+      validateForm();
+    }
+
+    function computeLeaveDates(startStr, endStr, period) {
+      const dates = [];
+      const holidaysHit = [];
+      const cur = new Date(startStr + 'T00:00:00');
+      const end = new Date(endStr + 'T00:00:00');
+      let workingDays = 0;
+      let consecutiveCalDays = 0;
+
+      while (cur <= end && consecutiveCalDays < 120) {
+        consecutiveCalDays++;
+        const yyyy = cur.getFullYear();
+        const mm = String(cur.getMonth() + 1).padStart(2, '0');
+        const dd = String(cur.getDate()).padStart(2, '0');
+        const iso = `${yyyy}-${mm}-${dd}`;
+        const dow = cur.getDay();
+        if (HOLIDAYS[iso]) {
+          holidaysHit.push(HOLIDAYS[iso]);
+        } else if (dow !== 0 && dow !== 6) {
+          dates.push(iso);
+          workingDays++;
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      const netDays = workingDays === 0 ? 0 : (startStr === endStr && period !== 'full' ? 0.5 : workingDays);
+      return { dates, netDays, holidaysHit };
+    }
+
+    function validateForm() {
+      const typeKey = document.getElementById('lvType').value;
+      const meta = LEAVE_META[typeKey];
+      const period = document.getElementById('lvPeriod').value;
+      const start = document.getElementById('lvStart').value;
+      const end = document.getElementById('lvEnd').value;
+      const hasFile = document.getElementById('lvFile').files.length > 0;
+
+      if (!start || !end || end < start) {
+        document.getElementById('validationBox').innerHTML = '<div class="val-row"><span class="b-bad">วันที่ไม่ถูกต้อง</span><span>วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มลา</span></div>';
+        document.getElementById('btnSubmitLeave').disabled = true;
+        return;
+      }
+
+      const { dates, netDays, holidaysHit } = computeLeaveDates(start, end, period);
+      const isNextYear = start.startsWith('2027') || end.startsWith('2027');
+      const targetYear = isNextYear ? '2570' : '2569';
+      const pend = getPendingDays(typeKey, targetYear);
+      const usedBase = isNextYear ? 0 : meta.used;
+      const avail = +(meta.entitled - usedBase - pend).toFixed(1);
+
+      const quotaOk = netDays > 0 && netDays <= avail;
+
+      // Team overlap check
+      const overlapNames = [];
+      TEAM_LEAVES.forEach(tl => {
+        if (tl.dates.some(d => dates.includes(d))) overlapNames.push(`${tl.name} (${tl.label})`);
+      });
+      const overlapBlocked = !meta.overlapOk && overlapNames.length > 0;
+
+      // Medical cert check (>= 3 consecutive working days for sick)
+      const certRequired = meta.certDays && netDays >= meta.certDays;
+      const certMissing = certRequired && !hasFile;
+
+      document.getElementById('lvFileLabel').innerHTML = certRequired
+        ? 'แนบไฟล์ใบรับรองแพทย์ <strong style="color:#B3261E;">* (บังคับเมื่อป่วย ≥ 3 วัน)</strong>'
+        : 'แนบไฟล์เอกสาร / ใบรับรองแพทย์ (ไม่บังคับ)';
+
+      const rows = [];
+      rows.push(`<div class="val-row">
+        <span><strong>1. วันลาสุทธิ (หักวันหยุด):</strong> ${netDays} วัน ${isNextYear ? '<span class="b-blue" style="margin-left:4px;">ลงล่วงหน้าปี 2570</span>' : ''}</span>
+        <span class="${netDays > 0 ? 'b-ok' : 'b-bad'}">${netDays > 0 ? 'คำนวณแล้ว' : 'ตรงวันหยุดทั้งหมด'}</span>
+      </div>`);
+
+      if (holidaysHit.length > 0) {
+        rows.push(`<div class="mut" style="padding-left:14px;">• ไม่หักวันหยุดบริษัท: ${holidaysHit.join(', ')}</div>`);
+      }
+
+      rows.push(`<div class="val-row">
+        <span><strong>2. โควตาคงเหลือ (${meta.name} ปี ${targetYear}):</strong> เหลือ ${avail} วัน</span>
+        <span class="${quotaOk ? 'b-ok' : 'b-bad'}">${quotaOk ? 'โควตาเพียงพอ' : 'โควตาไม่พอ'}</span>
+      </div>`);
+
+      rows.push(`<div class="val-row">
+        <span><strong>3. ตรวจการลาซ้อนในทีม:</strong> ${overlapNames.length > 0 ? `ชนกับ ${overlapNames.join(', ')}` : 'ไม่มีคนในทีมลาตรงกัน'}</span>
+        <span class="${overlapBlocked ? 'b-bad' : 'b-ok'}">${overlapBlocked ? 'ห้ามลาซ้อน' : (overlapNames.length > 0 ? 'ซ้อนได้ (ตามประเภทลา)' : 'ผ่าน')}</span>
+      </div>`);
+
+      rows.push(`<div class="val-row">
+        <span><strong>4. ใบรับรองแพทย์:</strong> ${certRequired ? (hasFile ? 'แนบไฟล์แล้ว' : 'กรุณาแนบใบรับรองแพทย์ (ป่วย ≥ 3 วัน)') : 'ไม่บังคับสำหรับรายการนี้'}</span>
+        <span class="${certMissing ? 'b-bad' : 'b-ok'}">${certMissing ? 'ต้องแนบไฟล์' : 'ผ่าน'}</span>
+      </div>`);
+
+      document.getElementById('validationBox').innerHTML = rows.join('');
+
+      const allValid = quotaOk && !overlapBlocked && !certMissing && netDays > 0;
+      lastValidation = { valid: allValid, netDays, holidaysHit, overlapNames, isNextYear, targetYear };
+      document.getElementById('btnSubmitLeave').disabled = !allValid;
+    }
+
+    function presetNextYear() {
+      document.getElementById('lvType').value = 'annual';
+      document.getElementById('lvStart').value = '2027-04-13';
+      document.getElementById('lvEnd').value = '2027-04-16';
+      onDateChange();
+      document.getElementById('lvReason').value = 'วางแผนลาหยุดต่อเนื่องสงกรานต์ปีหน้า (13–15 เม.ย. เป็นวันหยุดบริษัท)';
+      document.getElementById('radarYear').value = '2570';
+      renderTeamRadar();
+      validateForm();
+      toast('ทดลองลงวันลาปีหน้า 2570: ระบบหักวันหยุดสงกรานต์ 13–15 เม.ย. ออกให้เหลือ 1 วันสุทธิ');
+    }
+
+    function presetSick3Days() {
+      document.getElementById('lvType').value = 'sick';
+      document.getElementById('lvStart').value = '2026-12-15';
+      document.getElementById('lvEnd').value = '2026-12-17';
+      onDateChange();
+      document.getElementById('lvReason').value = 'ไม่สบาย แพทย์ให้พักรักษาตัว 3 วัน';
+      validateForm();
+      toast('ทดลองลาป่วย 3 วัน: สังเกตว่าระบบอนุญาตซ้อนทีมได้ แต่บังคับแนบใบรับรองแพทย์');
+    }
+
+    function resetForm() {
+      document.getElementById('lvType').value = 'annual';
+      document.getElementById('lvStart').value = '2026-12-09';
+      document.getElementById('lvEnd').value = '2026-12-09';
+      document.getElementById('lvPeriod').disabled = false;
+      document.getElementById('lvPeriod').value = 'full';
+      document.getElementById('lvReason').value = '';
+      document.getElementById('lvFile').value = '';
+      validateForm();
+    }
+
+    function submitLeave() {
+      if (!lastValidation.valid) return;
+      const reason = document.getElementById('lvReason').value.trim();
+      if (!reason) {
+        toast('กรุณากรอกเหตุผลการลา');
+        document.getElementById('lvReason').focus();
+        return;
+      }
+      const typeKey = document.getElementById('lvType').value;
+      const period = document.getElementById('lvPeriod').value;
+      const start = document.getElementById('lvStart').value;
+      const end = document.getElementById('lvEnd').value;
+      const fileInput = document.getElementById('lvFile');
+      const fileName = fileInput.files.length ? `${fileInput.files[0].name} (เข้ารหัส)` : '';
+
+      const pLabels = { full: 'เต็มวัน', am: 'ครึ่งเช้า (09:30–12:30)', pm: 'ครึ่งบ่าย (12:30–18:30)' };
+      const fmtD = (iso) => {
+        const d = new Date(iso + 'T00:00:00');
+        const m = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+        return `${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear() + 543}`;
+      };
+      const dateLabel = start === end
+        ? `${fmtD(start)}${lastValidation.isNextYear ? ' (ปีหน้า)' : ''}`
+        : `${fmtD(start)} – ${fmtD(end)}${lastValidation.isNextYear ? ' (ปีหน้า)' : ''}`;
+
+      MY_LEAVES.unshift({
+        id: 'LV' + Date.now(),
+        year: lastValidation.targetYear,
+        type: typeKey,
+        start, end,
+        dateLabel,
+        period,
+        periodLabel: pLabels[period],
+        days: lastValidation.netDays,
+        reason,
+        file: fileName,
+        status: 'pending',
+        editCount: 0,
+        ceoComment: lastValidation.isNextYear
+          ? 'รอ Super admin (CEO) พิจารณา · อ้างอิงปฏิทินปี 2570'
+          : 'รอ Super admin (CEO) พิจารณา'
+      });
+
+      resetForm();
+      renderMyQuotaCards();
+      renderMyLeaves();
+      toast('ส่งใบลาไปยัง Super admin (CEO) และกันยอดโควตาชั่วคราวเรียบร้อยแล้ว');
+    }
+
+    function renderTeamRadar() {
+      const y = document.getElementById('radarYear').value;
+      const list = TEAM_LEAVES.filter(t => t.year === y);
+      document.getElementById('teamRadarList').innerHTML = list.map(t => `
+        <div class="radar-item">
+          <div>
+            <strong>${t.name}</strong>
+            <div class="mut">${t.label} · ${t.period}</div>
+          </div>
+          <span class="b-blue">ลาในทีม</span>
+        </div>
+      `).join('') || '<div class="mut" style="text-align:center;padding:12px;">ยังไม่มีคนในทีมลงวันลาในปีนี้</div>';
+
+      const hols = Object.entries(HOLIDAYS).filter(([iso]) => (y === '2570' ? iso.startsWith('2027') : iso.startsWith('2026')));
+      document.getElementById('holidayMiniList').innerHTML = hols.map(([iso, label]) => `
+        <div class="holiday-chip">
+          <span>${label}</span>
+          <span class="mut">${iso}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderMyLeaves() {
+      const yF = document.getElementById('myLeaveYear').value;
+      const sF = document.getElementById('myLeaveStatus').value;
+      const canCancelApproved = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+
+      let rows = MY_LEAVES.slice();
+      if (yF !== 'ALL') rows = rows.filter(r => r.year === yF);
+      if (sF !== 'ALL') rows = rows.filter(r => r.status === sF);
+
+      const sBadge = (s) => {
+        if (s === 'pending') return '<span class="b-wait">รออนุมัติ</span>';
+        if (s === 'need_reason') return '<span class="b-bad">CEO ขอเหตุผลเพิ่ม</span>';
+        if (s === 'approved') return '<span class="b-ok">อนุมัติแล้ว</span>';
+        if (s === 'rejected') return '<span class="b-bad">ปฏิเสธ</span>';
+        return '<span class="b-n">ยกเลิกแล้ว</span>';
+      };
+
+      document.getElementById('myLeavesBody').innerHTML = rows.map(r => {
+        const meta = LEAVE_META[r.type];
+        const acts = [];
+        if (r.status === 'need_reason' && r.editCount < 1) {
+          acts.push(`<button class="pri sm" type="button" onclick="openEditReason('${r.id}')">แก้เหตุผล (เหลือ 1 ครั้ง)</button>`);
+        }
+        if ((r.status === 'pending' || r.status === 'approved') && r.period !== 'full') {
+          acts.push(`<button class="sec sm" type="button" onclick="openUpgradeModal('${r.id}')">เปลี่ยนเป็นเต็มวัน</button>`);
+        }
+        if (r.status === 'pending' || r.status === 'need_reason') {
+          acts.push(`<button class="danger-btn" type="button" onclick="cancelLeave('${r.id}', false)">ยกเลิกใบลา</button>`);
+        } else if (r.status === 'approved') {
+          if (canCancelApproved) {
+            acts.push(`<button class="danger-btn" type="button" onclick="cancelLeave('${r.id}', true)">ยกเลิก (คืนโควตา)</button>`);
+          } else {
+            acts.push('<span class="mut" style="font-size:12px;">ยกเลิกผ่าน HR/CEO</span>');
+          }
+        }
+
+        return `
+          <tr>
+            <td class="td" style="white-space:nowrap;"><strong>${meta.name}</strong>${r.year === '2570' ? '<div><span class="b-blue" style="font-size:11px;">ปีหน้า 2570</span></div>' : ''}</td>
+            <td class="td" style="white-space:nowrap;"><strong>${r.dateLabel}</strong><div class="mut">${r.periodLabel}</div></td>
+            <td class="td" style="white-space:nowrap;"><strong>${r.days} วัน</strong></td>
+            <td class="td">${r.reason}${r.file ? `<div class="mut" style="font-size:12px;white-space:nowrap;">แนบไฟล์: ${r.file}</div>` : ''}</td>
+            <td class="td">${sBadge(r.status)}</td>
+            <td class="td mut" style="max-width:220px;">${r.ceoComment}</td>
+            <td class="td"><div class="ctrl-row" style="gap:6px;">${acts.join('') || '<span class="mut">—</span>'}</div></td>
+          </tr>
+        `;
+      }).join('') || '<tr><td class="td" colspan="7" style="text-align:center;color:#4A5570;">ไม่พบรายการใบลาตามตัวกรอง</td></tr>';
+    }
+
+    function openEditReason(id) {
+      const lv = MY_LEAVES.find(l => l.id === id);
+      if (!lv) return;
+      editingLeaveId = id;
+      document.getElementById('editReasonSub').textContent = `${LEAVE_META[lv.type].name} · ${lv.dateLabel} (${lv.days} วัน)`;
+      document.getElementById('ceoAskComment').textContent = lv.ceoComment;
+      document.getElementById('newReasonInput').value = lv.reason;
+      document.getElementById('editReasonModal').classList.add('open');
+    }
+
+    function saveEditedReason() {
+      const txt = document.getElementById('newReasonInput').value.trim();
+      if (!txt) { toast('กรุณากรอกเหตุผลเพิ่มเติม'); return; }
+      const lv = MY_LEAVES.find(l => l.id === editingLeaveId);
+      if (!lv) return;
+      lv.reason = txt;
+      lv.editCount = 1;
+      lv.status = 'pending';
+      lv.ceoComment = 'ส่งเหตุผลเพิ่มเติมแล้ว (ใช้สิทธิ์แก้เหตุผลครบ 1/1 ครั้ง) · รอ CEO พิจารณา';
+      closeModal('editReasonModal');
+      renderMyLeaves();
+      toast('ส่งเหตุผลใบลาที่แก้ไขกลับให้ CEO เรียบร้อยแล้ว');
+    }
+
+    function openUpgradeModal(id) {
+      const lv = MY_LEAVES.find(l => l.id === id);
+      if (!lv) return;
+      upgradingLeaveId = id;
+      document.getElementById('upgradeSub').textContent = `${LEAVE_META[lv.type].name} · ${lv.dateLabel}`;
+      document.getElementById('upgradeOldPeriod').textContent = `${lv.periodLabel} (${lv.days} วัน)`;
+      document.getElementById('upgradeNote').value = '';
+      document.getElementById('upgradeModal').classList.add('open');
+    }
+
+    function confirmUpgradeFull() {
+      const note = document.getElementById('upgradeNote').value.trim();
+      if (!note) { toast('กรุณาระบุเหตุผลที่ขอเปลี่ยนเป็นเต็มวัน'); return; }
+      const lv = MY_LEAVES.find(l => l.id === upgradingLeaveId);
+      if (!lv) return;
+      lv.period = 'full';
+      lv.periodLabel = 'เต็มวัน (อัปเกรดจากครึ่งวัน)';
+      lv.days = 1;
+      lv.status = 'pending';
+      lv.reason = `${lv.reason} · เปลี่ยนเป็นเต็มวัน: ${note}`;
+      lv.ceoComment = 'ยื่นเปลี่ยนจากครึ่งวันเป็นเต็มวัน · รอ CEO อนุมัติใหม่';
+      closeModal('upgradeModal');
+      renderMyQuotaCards();
+      validateForm();
+      renderMyLeaves();
+      toast('เปลี่ยนใบลาเป็นเต็มวันและส่งอนุมัติใหม่เรียบร้อยแล้ว (+0.5 วัน)');
+    }
+
+    function cancelLeave(id, wasApproved) {
+      const lv = MY_LEAVES.find(l => l.id === id);
+      if (!lv) return;
+      if (wasApproved) {
+        LEAVE_META[lv.type].used = Math.max(0, +(LEAVE_META[lv.type].used - lv.days).toFixed(1));
+        lv.ceoComment = `ยกเลิกหลังอนุมัติโดย ${currentRole} · คืนโควตา ${lv.days} วันแล้ว (Audit Log)`;
+      } else {
+        lv.ceoComment = 'ผู้ยื่นยกเลิกใบลาก่อนอนุมัติ · ปล่อยยอดโควตาที่กันไว้แล้ว';
+      }
+      lv.status = 'cancelled';
+      renderMyQuotaCards();
+      validateForm();
+      renderMyLeaves();
+      toast(wasApproved ? `ยกเลิกใบลาและคืนโควตา ${lv.days} วันเรียบร้อยแล้ว (บันทึก Audit Log)` : 'ยกเลิกใบลาและปล่อยยอดโควตาที่กันไว้เรียบร้อยแล้ว');
+    }
+
+    function openPolicyModal() { document.getElementById('policyModal').classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    let toastTimer;
+    function toast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(b => {
+      b.addEventListener('click', (e) => { if (e.target === b) b.classList.remove('open'); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(b => b.classList.remove('open'));
+    });
+
+    initFromUrl();
+    renderAll();
+  </script>
+</body>
+</html>

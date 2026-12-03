@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yes Web Management — Dashboard Mockup (Standalone)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'Leelawadee UI', system-ui, -apple-system, sans-serif;
+      background: #F4F6FA;
+      color: #1B2333;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    a { color: #2457C5; text-decoration: none; }
+    a:hover { color: #173A85; text-decoration: underline; }
+    button, input, select { font-family: inherit; }
+
+    /* Accessibility Focus Ring (Exact Main Mockup Token) */
+    .nav:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #F5B301;
+      outline-offset: 2px;
+    }
+    .skip { position: absolute; left: -9999px; top: 8px; }
+    .skip:focus { left: 8px; background: #fff; color: #173A85; padding: 10px 14px; border-radius: 8px; z-index: 99; }
+
+    /* App Shell (Fixes wrapping bug from original mockup) */
+    .shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar (Exact #17203A theme) */
+    aside.sidebar {
+      width: 240px;
+      flex: 0 0 240px;
+      background: #17203A;
+      color: #CBD3E3;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 14px 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #2B3754;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #3E7BFA;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 600; line-height: 1.2; color: #fff; }
+    .brand-sub { font-size: 12px; color: #9FB0D0; }
+
+    .nav-group {
+      font-size: 12px;
+      font-weight: 600;
+      color: #9FB0D0;
+      padding: 12px 12px 4px 12px;
+      letter-spacing: 0.2px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #CBD3E3;
+      font-size: 14px;
+      text-decoration: none;
+      min-height: 40px;
+      transition: background .15s, color .15s;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+    }
+    .nav svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.9; }
+    .nav:hover { background: #2F4170; color: #fff; text-decoration: none; }
+    .nav.on {
+      background: #3E7BFA;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: inset 4px 0 0 #F5B301;
+    }
+    .nav.on:hover { background: #3E7BFA; }
+    .nav-pill {
+      margin-left: auto;
+      background: #F5B301;
+      color: #1B2333;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+    .nav-tag {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #2B3754;
+      color: #CBD3E3;
+    }
+    .sidebar-foot {
+      margin-top: auto;
+      border-top: 1px solid #2B3754;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Main Content */
+    main#main {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 22px 28px 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Demo Switcher Bar (Mockup Preview Control) */
+    .preview-bar {
+      background: #E4ECFF;
+      border: 1px solid #C7D6F5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: #173A85;
+    }
+    .preview-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .preview-bar select {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #A8BDEA;
+      background: #fff;
+      color: #1B2333;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .page-title { margin: 0; font-size: 24px; font-weight: 700; color: #1B2333; line-height: 1.25; }
+    .page-sub { margin: 2px 0 0 0; font-size: 13px; color: #4A5570; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .company-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 1px solid #D5DBE8;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #173A85;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #D5DBE8;
+      border-radius: 8px;
+      padding: 0 12px;
+      min-height: 44px;
+    }
+    .search-box label { font-size: 13px; color: #4A5570; white-space: nowrap; }
+    .search-box input {
+      border: none;
+      outline: none;
+      font-size: 14px;
+      width: 170px;
+      color: #1B2333;
+      background: transparent;
+    }
+    .role-pill {
+      background: #E4ECFF;
+      color: #173A85;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #C7D6F5;
+      color: #173A85;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Action Center Banner (#FFF6DD / #F0D58A) */
+    .action-banner {
+      background: #FFF6DD;
+      border: 1px solid #F0D58A;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .action-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .action-title { margin: 0; font-size: 15px; font-weight: 700; color: #5C3700; }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .action-item {
+      background: #FFFFFF;
+      border: 1px solid #F0D58A;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .action-item-title { font-size: 13px; font-weight: 600; color: #1B2333; }
+    .action-item-sub { font-size: 12px; color: #4A5570; margin-top: 2px; }
+    .action-count {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Buttons (Exact 44px min-height) */
+    .pri {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid #2457C5;
+      background: #2457C5;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .pri:hover { background: #173A85; border-color: #173A85; color: #fff; text-decoration: none; }
+    .sec {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      color: #1B2333;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .sec:hover { background: #F4F6FA; }
+    .sec.sm, .pri.sm { min-height: 34px; padding: 0 11px; font-size: 13px; }
+    .range-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid #D5DBE8;
+      background: #fff;
+      color: #1B2333;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .range-btn.active {
+      background: #2457C5;
+      color: #fff;
+      border-color: #2457C5;
+      font-weight: 600;
+    }
+
+    /* Cards */
+    .card {
+      background: #fff;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .h2 { margin: 0; font-size: 17px; font-weight: 600; color: #1B2333; }
+    .mut { color: #4A5570; font-size: 13px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+      text-align: left;
+    }
+    .kpi-card:hover { border-color: #3E7BFA; }
+    .kpi-card.active-filter { border: 2px solid #2457C5; background: #F7FAFF; }
+    .kpi-label { font-size: 13px; color: #4A5570; font-weight: 500; }
+    .kpi-val { font-size: 32px; font-weight: 700; line-height: 1.15; }
+    .kpi-sub { font-size: 12px; color: #4A5570; }
+    .c-ok { color: #1E7F4F; }
+    .c-leave { color: #8A5200; }
+    .c-late { color: #B3261E; }
+    .c-dark { color: #1B2333; }
+    .c-blue { color: #2457C5; }
+
+    /* 2-Column Split */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    #analyticsSection > .card {
+      height: 100%;
+    }
+    #analyticsSection .chart-wrap {
+      flex: 1;
+      height: auto;
+      min-height: 190px;
+    }
+    .grid-2-eq {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Controls */
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .ctrl-select {
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #C7CFE0;
+      background: #fff;
+      color: #1B2333;
+      font-size: 13px;
+    }
+    .ctrl-input {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #C7CFE0;
+      background: #fff;
+      color: #1B2333;
+      font-size: 13px;
+    }
+    .chk-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #1B2333;
+      cursor: pointer;
+    }
+
+    /* Bar Chart (Exact #3E7BFA rounded top bars) */
+    .chart-wrap {
+      height: 190px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 18px 8px 4px 8px;
+      border-bottom: 1px solid #E1E6F0;
+      overflow-x: auto;
+    }
+    .bar-col {
+      flex: 1 0 36px;
+      max-width: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .bar-pct { font-size: 11px; font-weight: 600; color: #1B2333; }
+    .bar-rect {
+      width: 100%;
+      max-width: 40px;
+      background: #3E7BFA;
+      border-radius: 6px 6px 0 0;
+      transition: height .2s;
+    }
+    .bar-lbl { font-size: 12px; color: #4A5570; white-space: nowrap; }
+
+    /* Tables */
+    .table-scroll { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th.th {
+      padding: 8px 10px;
+      border-bottom: 1px solid #E1E6F0;
+      font-weight: 600;
+      text-align: left;
+      color: #4A5570;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    td.td {
+      padding: 10px;
+      border-bottom: 1px solid #EEF1F7;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+    tr:last-child td.td { border-bottom: none; }
+
+    /* Badges */
+    .b-ok, .b-wait, .b-bad, .b-n, .b-blue {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-ok { background: #DFF3E7; color: #17643D; }
+    .b-wait { background: #FFEBC8; color: #7A4700; }
+    .b-bad { background: #FBE0DD; color: #8F1D17; }
+    .b-n { background: #E6E9F0; color: #2B3550; }
+    .b-blue { background: #E4ECFF; color: #173A85; }
+
+    /* Quota Summary Strip */
+    .quota-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .quota-mini {
+      background: #F8FAFD;
+      border: 1px solid #E1E6F0;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .quota-mini-lbl { font-size: 12px; color: #4A5570; font-weight: 600; }
+    .quota-mini-val { font-size: 18px; font-weight: 700; color: #1B2333; margin-top: 2px; }
+    .quota-mini-sub { font-size: 12px; color: #4A5570; }
+
+    .scope-note {
+      background: #F4F7FF;
+      border: 1px solid #D6E2FF;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #173A85;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Asset Snapshot Mini Grid */
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .asset-box {
+      border: 1px solid #E1E6F0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #FAFBFE;
+    }
+    .asset-box .num { font-size: 24px; font-weight: 700; line-height: 1.2; }
+
+    /* Employee Self Check-in Card */
+    .checkin-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #fff;
+      border: 1px solid #E1E6F0;
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .clock-big { font-size: 34px; font-weight: 700; color: #1B2333; line-height: 1.1; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 32, 58, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #E1E6F0;
+      width: 100%;
+      max-width: 660px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #E1E6F0;
+      padding-bottom: 10px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 13px; font-weight: 600; color: #4A5570; }
+    .field input {
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #C7CFE0;
+      font-size: 14px;
+    }
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      border-top: 1px solid #E1E6F0;
+      padding-top: 12px;
+    }
+
+    /* Mobile Drawer Button */
+    .mob-menu-btn { display: none; }
+
+    @media (max-width: 1024px) {
+      .grid-2, .grid-2-eq { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      aside.sidebar {
+        position: fixed;
+        left: -260px;
+        z-index: 90;
+        transition: left .2s;
+      }
+      aside.sidebar.open { left: 0; }
+      .mob-menu-btn { display: inline-flex; }
+      main#main { padding: 16px; }
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <div class="shell">
+    <!-- SIDEBAR (Exact #17203A Theme + Updated Menu Structure) -->
+    <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
+      <div class="brand">
+        <div class="brand-mark">Y</div>
+        <div>
+          <div class="brand-title">Yes Web</div>
+          <div class="brand-sub">Management</div>
+        </div>
+      </div>
+
+      <div class="nav-group">ภาพรวม</div>
+      <a class="nav on" id="linkDashboard" href="dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+
+      <div class="nav-group">งานของฉัน</div>
+      <a class="nav" id="linkAttendance" href="attendance.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>ลงเวลาและประวัติ</span>
+      </a>
+      <a class="nav" id="linkLeave" href="leave.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>ใบลา</span>
+      </a>
+      <button class="nav" type="button" onclick="toast('เมนู: ข้อมูลของฉัน (แยกสิทธิ์ 2 บริษัท)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>ข้อมูลของฉัน</span>
+      </button>
+
+      <!-- Management Section (Role-scoped) -->
+      <div class="nav-group" id="nav-mgmt-group">จัดการ</div>
+      <button class="nav" id="nav-apr" type="button" onclick="toast('เมนู: รออนุมัติ (อนุมัติ / ปฏิเสธ / ขอเหตุผลเพิ่ม + กดดูรายละเอียด)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>รออนุมัติ</span>
+        <span class="nav-pill" id="nav-apr-badge">2</span>
+      </button>
+      <button class="nav" id="nav-emp" type="button" onclick="toast('เมนู: รายชื่อพนักงาน (รวมปุ่ม + เพิ่มพนักงานไว้หน้าเดียว)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>รายชื่อพนักงาน</span>
+      </button>
+      <button class="nav" id="nav-prb" type="button" onclick="toast('เมนู: ทดลองงาน (ต่างชาติ 15→119 วัน / ไทย 119 วัน)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+        <span>ทดลองงาน</span>
+      </button>
+      <button class="nav" id="nav-ast" type="button" onclick="toast('เมนู: ทรัพย์สิน (ภาพรวมทั้งหมด + ทะเบียน + QR)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>ทรัพย์สิน</span>
+      </button>
+      <button class="nav" id="nav-cal" type="button" onclick="toast('เมนู: ปฏิทินวันหยุด (Template ปีหน้า + Auto-rollover)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>ปฏิทินวันหยุด</span>
+      </button>
+      <button class="nav" id="nav-rpt" type="button" onclick="toast('เมนู: รายงานรายเดือน (Report Template Auto-fill Excel)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>รายงานรายเดือน</span>
+      </button>
+      <button class="nav" id="nav-acc" type="button" onclick="toast('เมนู: บัญชีผู้ใช้และ Role (HR จัดการ EMP/LEAD · หน้าต่างพิเศษสำหรับ Admin/SA)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>บัญชีผู้ใช้และ Role</span>
+      </button>
+      <button class="nav" id="nav-org" type="button" onclick="toast('เมนู: องค์กร (2 บริษัท + จุด Check-in IP & GPS Map Pin)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>
+        <span>องค์กร</span>
+      </button>
+
+      <!-- System Section -->
+      <div class="nav-group" id="nav-sys-group">ระบบ</div>
+      <button class="nav" id="nav-ntf" type="button" onclick="toast('เมนู: ประวัติการแจ้งเตือน')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>ประวัติการแจ้งเตือน</span>
+      </button>
+      <button class="nav" id="nav-set" type="button" onclick="toast('เมนู: ตั้งค่าระบบ & Permission (เฉพาะ CEO)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>ตั้งค่าระบบ</span>
+        <span class="nav-tag">CEO</span>
+      </button>
+      <button class="nav" id="nav-aud" type="button" onclick="toast('เมนู: ประวัติระบบ Audit Log (เฉพาะ CEO)')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+        <span>ประวัติระบบ (Audit)</span>
+        <span class="nav-tag">CEO</span>
+      </button>
+
+      <div class="sidebar-foot">
+        <button class="nav" type="button" onclick="toast('สลับไปมุมมองมือถือพนักงาน')">มุมมองพนักงาน (มือถือ)</button>
+        <button class="nav" type="button" onclick="toast('ออกจากระบบ')">ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main id="main">
+      <!-- Interactive Mockup Switcher Bar -->
+      <div class="preview-bar">
+        <div>
+          <strong>Dashboard Mockup (Standalone)</strong> · จำลองมุมมองแยกตาม Role และขอบเขต 2 บริษัท
+        </div>
+        <div class="preview-controls">
+          <label for="roleSwitch"><strong>ทดลองมุมมอง Role:</strong></label>
+          <select id="roleSwitch" onchange="onRoleChange()">
+            <option value="HR" selected>HR · ผู้จัดการ (บริษัท 1)</option>
+            <option value="SA">Super admin · CEO (ทั้ง 2 บริษัท)</option>
+            <option value="ADMIN">Admin · ผู้อำนวยการ (บริษัท 1)</option>
+            <option value="LEAD">Lead · หัวหน้าทีม (ทีม Dev)</option>
+            <option value="EMP">Employee · พนักงานทั่วไป</option>
+          </select>
+          <span id="companySwitchWrap" class="hidden">
+            <label for="companySwitch"><strong>บริษัท:</strong></label>
+            <select id="companySwitch" onchange="renderAll()">
+              <option value="ALL">รวมทั้ง 2 บริษัท</option>
+              <option value="C1">บริษัท1</option>
+              <option value="C2">บริษัท2</option>
+            </select>
+          </span>
+        </div>
+      </div>
+
+      <!-- Page Header -->
+      <header class="topbar">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button class="sec sm mob-menu-btn" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ เมนู</button>
+            <h1 class="page-title">Dashboard</h1>
+          </div>
+          <div class="page-sub">
+            <span id="headerSubtitle">ภาพรวมสถานะบุคลากรวันนี้ · พฤหัสบดี 3 ธ.ค. 2569 (เวลาเซิร์ฟเวอร์ 09:21 น.)</span>
+            <span class="company-badge" id="companyBadge">บริษัท1</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="search-box" id="headerSearchWrap">
+            <label for="globalSearch">ค้นหา</label>
+            <input id="globalSearch" type="text" placeholder="ชื่อหรือรหัสพนักงาน" oninput="syncGlobalSearch()" />
+          </div>
+          <span class="role-pill" id="rolePill">HR · ผู้จัดการ</span>
+          <div class="user-chip">
+            <div class="avatar" id="userAvatar">ส</div>
+            <span id="userName">สมหญิง ใจดี</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- EMPLOYEE SELF CHECK-IN BLOCK (Visible for Employee / Lead) -->
+      <section class="checkin-box hidden" id="empCheckinSection">
+        <div>
+          <div class="mut">เวลาเซิร์ฟเวอร์ · กะบริษัท 09:30–18:30 น.</div>
+          <div class="clock-big">09:21 น.</div>
+          <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="b-ok">Wi-Fi IP ตรงตามจุดเช็กอิน (203.0.113.10)</span>
+            <span class="b-ok">GPS อยู่ในระยะ (38 / 100 ม.)</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="text-align:right;margin-right:8px;">
+            <div class="mut">สายสะสมเดือนนี้</div>
+            <div style="font-size:18px;font-weight:700;color:#8A5200;">1 / 3 ครั้ง</div>
+          </div>
+          <button class="pri" type="button" id="btnCheckin" onclick="doCheckin()">เช็คอินเข้างาน</button>
+          <button class="sec" type="button" onclick="toast('บันทึกเช็คเอาต์ออกงาน (ไม่บังคับ)')">เช็คเอาต์ (ไม่บังคับ)</button>
+        </div>
+      </section>
+
+      <!-- BLOCK 1: ACTION CENTER (สิ่งที่ต้องทำวันนี้) -->
+      <section class="action-banner" id="actionCenter">
+        <div class="action-head">
+          <div>
+            <h2 class="action-title" id="actionBannerTitle">สิ่งที่ต้องจัดการวันนี้ (Action Center)</h2>
+            <div class="mut" id="actionBannerSub">รายการเร่งด่วนที่ต้องติดตามก่อนปิดรอบเดือนและก่อนครบกำหนดทดลองงาน</div>
+          </div>
+          <button class="pri sm" type="button" onclick="toast('เปิดหน้ารออนุมัติ')">ไปที่หน้ารออนุมัติ</button>
+        </div>
+        <div class="action-grid" id="actionGrid"></div>
+      </section>
+
+      <!-- BLOCK 2: TODAY'S PULSE (KPI Cards) -->
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <!-- BLOCK 3: TEAM STATUS TODAY TABLE -->
+      <section class="card" id="teamStatusSection">
+        <div class="card-head">
+          <div>
+            <h2 class="h2">สถานะรายทีมวันนี้</h2>
+            <div class="mut" id="teamStatusHint">คลิกการ์ด KPI ด้านบนเพื่อกรองหรือดูรายละเอียดสถานะวันนี้</div>
+          </div>
+          <span class="b-blue" id="kpiFilterPill">แสดง: ทั้งหมด</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="th">ทีม / สังกัด</th>
+                <th class="th">หัวหน้าทีม (Lead)</th>
+                <th class="th">ทั้งหมด</th>
+                <th class="th">มาตรงเวลา</th>
+                <th class="th">สาย (09:31–09:39)</th>
+                <th class="th">ขาดครึ่งเช้า (≥09:40)</th>
+                <th class="th">ลาวันนี้</th>
+                <th class="th">ยังไม่ลงเวลา</th>
+              </tr>
+            </thead>
+            <tbody id="teamStatusBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BLOCK 4: ANALYTICS (3/6/9/12M) + WATCHLIST -->
+      <section class="grid-2" id="analyticsSection">
+        <!-- Left: Monthly Attendance Bar Chart -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="h2">อัตราการมาทำงานรายเดือน (%)</h2>
+              <div class="mut" id="chartCaption">ย้อนหลัง 6 เดือน · ค่าเริ่มต้นไม่นับพนักงานที่ลาออกแล้ว</div>
+            </div>
+            <div class="ctrl-row">
+              <label for="chartScope" class="mut">ดูแบบ</label>
+              <select id="chartScope" class="ctrl-select" onchange="renderChart()">
+                <option value="all">ทั้งบริษัท</option>
+                <option value="team">รายทีม (ทีม Dev)</option>
+                <option value="person">รายบุคคล (สมชาย ใจดี)</option>
+              </select>
+              <label class="chk-label">
+                <input type="checkbox" id="chkResigned" onchange="renderChart()" />
+                <span>รวมพนักงานที่ลาออกแล้ว</span>
+              </label>
+            </div>
+          </div>
+          <div class="ctrl-row" id="rangeGroup">
+            <button class="range-btn" type="button" data-m="3" onclick="setRange(3)">3 เดือน</button>
+            <button class="range-btn active" type="button" data-m="6" onclick="setRange(6)">6 เดือน</button>
+            <button class="range-btn" type="button" data-m="9" onclick="setRange(9)">9 เดือน</button>
+            <button class="range-btn" type="button" data-m="12" onclick="setRange(12)">12 เดือน</button>
+          </div>
+          <div class="chart-wrap" id="barChart"></div>
+        </div>
+
+        <!-- Right: Late Watchlist & Upcoming Events -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="h2">เฝ้าระวังการสายเดือนนี้</h2>
+              <div class="mut">สาย 09:31–09:39 ครบ 3 ครั้ง = ขาดครึ่งเช้า 1 ครั้ง</div>
+            </div>
+            <span class="b-bad" id="watchlistBadge">3 คน</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="th">พนักงาน</th>
+                  <th class="th">ทีม</th>
+                  <th class="th">สะสมเดือนนี้</th>
+                  <th class="th">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="watchlistBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:auto;border-top:1px solid #EEF1F7;padding-top:10px;display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:13px;font-weight:600;color:#1B2333;">เหตุการณ์ใกล้ถึง</div>
+            <div class="mut" id="upcomingEvents"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOCK 5: LEAVE QUOTA TABLE ON DASHBOARD (NEW CORE REQUIREMENT) -->
+      <section class="card" id="quotaSection">
+        <div class="card-head">
+          <div>
+            <h2 class="h2">ตารางแสดงโควตาวันลาและภาพรวมการใช้สิทธิ์ (ปี 2569)</h2>
+            <div class="mut">ย้ายจากเมนูโควตาวันลาเดิมมาไว้บนหน้า Dashboard · รีเซ็ตยอดประจำปี 31 ธ.ค. 23:59:59</div>
+          </div>
+          <div class="ctrl-row">
+            <button class="sec sm" type="button" onclick="openPolicyModal()">ดูกติกาวันลา</button>
+          </div>
+        </div>
+
+        <div class="scope-note" id="quotaScopeNote"></div>
+
+        <!-- Quota Summary Strip (4 Leave Types including Maternity Leave) -->
+        <div class="quota-strip" id="quotaSummaryStrip"></div>
+
+        <!-- Quota Table Filters -->
+        <div class="ctrl-row" id="quotaFilterRow">
+          <input id="quotaSearch" class="ctrl-input" type="text" placeholder="ค้นหาชื่อหรือรหัสพนักงาน..." oninput="renderQuotaTable()" style="min-width:210px;" />
+          <select id="quotaTeamFilter" class="ctrl-select" onchange="renderQuotaTable()">
+            <option value="ALL">ทุกทีม</option>
+            <option value="ทีม Dev">ทีม Dev</option>
+            <option value="ทีม Design">ทีม Design</option>
+            <option value="ทีม Marketing">ทีม Marketing</option>
+            <option value="ทีม HR & Admin">ทีม HR & Admin</option>
+          </select>
+          <select id="quotaYearFilter" class="ctrl-select" onchange="renderQuotaTable()">
+            <option value="2569">ปี 2569 (ปัจจุบัน)</option>
+            <option value="2568">ปี 2568</option>
+          </select>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="th">รหัส / พนักงาน</th>
+                <th class="th">ทีม · Role</th>
+                <th class="th">พักร้อน (ใช้ / คงเหลือ)</th>
+                <th class="th">ลากิจ (ใช้ / คงเหลือ)</th>
+                <th class="th">ลาป่วย (ใช้ / คงเหลือ)</th>
+                <th class="th">ลาคลอด (ใช้ / คงเหลือ)</th>
+                <th class="th">สถานะสิทธิ์</th>
+                <th class="th" id="quotaActionCol">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="quotaTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BLOCK 6: HEADCOUNT & ASSET SNAPSHOT (2 Columns) -->
+      <section class="grid-2-eq" id="snapshotSection">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="h2">ภาพรวมบุคลากร</h2>
+              <div class="mut">แยกตามประเภทพนักงานและสัญชาติ (ค่าเริ่มต้นไม่นับผู้ลาออก)</div>
+            </div>
+            <span class="b-blue" id="headcountTotalBadge">Active 32 คน</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="th">หมวดหมู่</th>
+                  <th class="th">จำนวน (คน)</th>
+                  <th class="th">หมายเหตุ</th>
+                </tr>
+              </thead>
+              <tbody id="headcountBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" id="assetSnapshotCard">
+          <div class="card-head">
+            <div>
+              <h2 class="h2">ภาพรวมทรัพย์สินบริษัท</h2>
+              <div class="mut">สรุปสถานะทรัพย์สินทั้งหมดที่มีภายในบริษัท</div>
+            </div>
+            <button class="sec sm" type="button" onclick="toast('เปิดหน้าทะเบียนทรัพย์สินทั้งหมด')">ดูทั้งหมด</button>
+          </div>
+          <div class="asset-grid" id="assetGrid"></div>
+          <div class="mut" id="assetWarrantyNote"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: หน้าต่างกติกาวันลาแยก (ทุกคนดูได้) -->
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 class="h2" id="policyModalTitle">กติกาวันลาของบริษัท</h2>
+          <div class="mut">ทุกคนสามารถเปิดดูได้ · อัปเดตอัตโนมัติตามค่าที่ CEO ตั้งไว้ในระบบ</div>
+        </div>
+        <button class="sec sm" type="button" onclick="closeModal('policyModal')">ปิด</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="th">ประเภทลา</th>
+              <th class="th">โควตา/ปี</th>
+              <th class="th">รับเงิน</th>
+              <th class="th">ลาซ้อนทีม</th>
+              <th class="th">เงื่อนไขสำคัญ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td"><strong>ลาพักร้อน</strong></td>
+              <td class="td">6 วัน</td>
+              <td class="td"><span class="b-ok">รับเงิน</span></td>
+              <td class="td"><span class="b-bad">ห้ามซ้อน</span></td>
+              <td class="td">ได้สิทธิ์เมื่อทำงานครบ 1 ปี · ยกยอดคงเหลือไปใช้ได้ตามกำหนด ไม่สะสมข้ามปี</td>
+            </tr>
+            <tr>
+              <td class="td"><strong>ลากิจ</strong></td>
+              <td class="td">3 วัน</td>
+              <td class="td"><span class="b-ok">รับเงิน</span></td>
+              <td class="td"><span class="b-bad">ห้ามซ้อน</span></td>
+              <td class="td">ได้สิทธิ์เมื่อผ่านทดลองงาน 119 วัน (ระหว่างทดลองงานโควตา = 0)</td>
+            </tr>
+            <tr>
+              <td class="td"><strong>ลาป่วย</strong></td>
+              <td class="td">30 วัน <span class="mut">[TBD]</span></td>
+              <td class="td"><span class="b-ok">รับเงิน</span></td>
+              <td class="td"><span class="b-ok">ซ้อนได้</span></td>
+              <td class="td">ลาป่วยติดต่อกันตั้งแต่ 3 วันขึ้นไป ต้องแนบใบรับรองแพทย์</td>
+            </tr>
+            <tr>
+              <td class="td"><strong>ลาคลอด</strong></td>
+              <td class="td">98 วัน <span class="mut">[TBD]</span></td>
+              <td class="td"><span class="b-wait">ตามกฎหมาย</span></td>
+              <td class="td"><span class="b-ok">ซ้อนได้</span></td>
+              <td class="td">เพิ่มเป็นประเภทลาตั้งต้น · กติกาเอกสารและการรับค่าจ้างรอสรุปกับทีม</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mut" style="background:#F8FAFD;border:1px solid #E1E6F0;border-radius:8px;padding:10px 12px;line-height:1.6;">
+        <strong>กติกาเพิ่มเติม:</strong> ลาได้เต็มวัน / ครึ่งเช้า (09:30–12:30) / ครึ่งบ่าย (12:30–18:30) · ลาคร่อมวันหยุดบริษัทไม่ถูกหักวันลา · หาก CEO ขอเหตุผลเพิ่ม แก้ไขเหตุผลได้สูงสุด 1 ครั้ง · พนักงานทุกคนสามารถลงวันลา/วันหยุดล่วงหน้าปีถัดไปก่อนสิ้นปีได้เมื่อ HR เตรียมปฏิทินปีหน้าแล้ว
+      </div>
+      <div class="modal-foot">
+        <button class="pri sm" type="button" onclick="closeModal('policyModal')">รับทราบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ปรับโควตาวันลารายบุคคลแบบ Manual (HR / Admin / SA) -->
+  <div class="modal-backdrop" id="editQuotaModal" role="dialog" aria-modal="true" aria-labelledby="editQuotaTitle">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-head">
+        <div>
+          <h2 class="h2" id="editQuotaTitle">แก้ไขโควตาวันลา (Manual)</h2>
+          <div class="mut" id="editQuotaSub">พนักงาน: —</div>
+        </div>
+        <button class="sec sm" type="button" onclick="closeModal('editQuotaModal')">ปิด</button>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="eqAnnual">พักร้อน (สิทธิ์ทั้งหมด/วัน)</label>
+          <input id="eqAnnual" type="number" step="0.5" min="0" />
+        </div>
+        <div class="field">
+          <label for="eqPersonal">ลากิจ (สิทธิ์ทั้งหมด/วัน)</label>
+          <input id="eqPersonal" type="number" step="0.5" min="0" />
+        </div>
+        <div class="field">
+          <label for="eqSick">ลาป่วย (สิทธิ์ทั้งหมด/วัน)</label>
+          <input id="eqSick" type="number" step="0.5" min="0" />
+        </div>
+        <div class="field">
+          <label for="eqMaternity">ลาคลอด (สิทธิ์ทั้งหมด/วัน)</label>
+          <input id="eqMaternity" type="number" step="0.5" min="0" />
+        </div>
+      </div>
+      <div class="mut">* ทุกการปรับยอดแบบ Manual จะถูกบันทึกลง Audit Log อัตโนมัติ</div>
+      <div class="modal-foot">
+        <button class="sec sm" type="button" onclick="closeModal('editQuotaModal')">ยกเลิก</button>
+        <button class="pri sm" type="button" onclick="saveQuotaEdit()">บันทึกโควตา</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toastEl" style="position:fixed;bottom:20px;right:20px;background:#17203A;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:500;display:none;z-index:200;box-shadow:0 4px 12px rgba(0,0,0,0.18);"></div>
+
+  <script>
+    // Mockup Data (2 Isolated Companies: C1 & C2)
+    const COMPANIES = {
+      C1: { name: 'บริษัท1', active: 32, thai: 28, foreign: 4, permanent: 25, probation: 3, contract: 2, parttime: 1, intern: 1, resigned: 4, assets: { total: 48, available: 12, in_use: 32, repair: 3, retired: 1, warrantySoon: 2 } },
+      C2: { name: 'บริษัท2', active: 18, thai: 16, foreign: 2, permanent: 15, probation: 2, contract: 1, parttime: 0, intern: 0, resigned: 2, assets: { total: 26, available: 6, in_use: 18, repair: 1, retired: 1, warrantySoon: 1 } }
+    };
+
+    const QUOTA_DATA = [
+      // C1 Employees
+      { id: 'YES001', name: 'ธนพล วงศ์ใหญ่', company: 'C1', team: 'ผู้บริหาร', role: 'SA', roleRank: 5, status: 'active', annual: [6, 1], personal: [3, 0], sick: [30, 1], maternity: [0, 0] },
+      { id: 'YES005', name: 'วิภาดา สุขสันต์', company: 'C1', team: 'ผู้บริหาร', role: 'ADMIN', roleRank: 4, status: 'active', annual: [6, 2], personal: [3, 1], sick: [30, 0], maternity: [98, 0] },
+      { id: 'YES012', name: 'สมหญิง ใจดี', company: 'C1', team: 'ทีม HR & Admin', role: 'HR', roleRank: 3, status: 'active', isSelfHR: true, annual: [6, 1.5], personal: [3, 1], sick: [30, 2], maternity: [98, 0] },
+      { id: 'YES104', name: 'กิตติพงษ์ รุ่งเรือง', company: 'C1', team: 'ทีม Dev', role: 'LEAD', roleRank: 2, status: 'active', annual: [6, 2], personal: [3, 0.5], sick: [30, 1], maternity: [0, 0] },
+      { id: 'YES218', name: 'สมชาย ตัวอย่าง', company: 'C1', team: 'ทีม Dev', role: 'EMP', roleRank: 1, status: 'active', isSelfEMP: true, annual: [6, 0], personal: [3, 1], sick: [30, 4], maternity: [0, 0] },
+      { id: 'YES309', name: 'นภาพร แสงใส', company: 'C1', team: 'ทีม Design', role: 'LEAD', roleRank: 2, status: 'active', annual: [6, 3], personal: [3, 1], sick: [30, 2], maternity: [98, 0] },
+      { id: 'YES415', name: 'พิมพ์ชนก ดีงาม', company: 'C1', team: 'ทีม Marketing', role: 'EMP', roleRank: 1, status: 'active', annual: [6, 1], personal: [3, 0], sick: [30, 1], maternity: [98, 30] },
+      { id: 'YES520', name: 'Kenji Tanaka', company: 'C1', team: 'ทีม Dev', role: 'EMP', roleRank: 1, status: 'probation_15', annual: [0, 0], personal: [0, 0], sick: [0, 0], maternity: [0, 0] },
+      { id: 'YES521', name: 'มณี ทดสอบ', company: 'C1', team: 'ทีม Design', role: 'EMP', roleRank: 1, status: 'probation_119', annual: [0, 0], personal: [0, 0], sick: [0, 0], maternity: [0, 0] },
+      // C2 Employees
+      { id: 'YES701', name: 'ปิยะวัฒน์ เจริญศรี', company: 'C2', team: 'ทีม Dev', role: 'LEAD', roleRank: 2, status: 'active', annual: [6, 1], personal: [3, 0], sick: [30, 1], maternity: [0, 0] },
+      { id: 'YES742', name: 'อรอนงค์ มั่นคง', company: 'C2', team: 'ทีม Marketing', role: 'EMP', roleRank: 1, status: 'active', annual: [6, 2.5], personal: [3, 1.5], sick: [30, 3], maternity: [98, 0] },
+      { id: 'YES788', name: 'Alex Nguyen', company: 'C2', team: 'ทีม Dev', role: 'EMP', roleRank: 1, status: 'probation_119', annual: [0, 0], personal: [0, 0], sick: [0, 0], maternity: [0, 0] }
+    ];
+
+    const TEAMS_DATA = [
+      { company: 'C1', team: 'ทีม Dev', lead: 'กิตติพงษ์ รุ่งเรือง', total: 12, ontime: 9, late: 1, halfAbsent: 1, leave: 1, notIn: 0 },
+      { company: 'C1', team: 'ทีม Design', lead: 'นภาพร แสงใส', total: 8, ontime: 6, late: 1, halfAbsent: 0, leave: 1, notIn: 0 },
+      { company: 'C1', team: 'ทีม Marketing', lead: 'ชนาธิป สร้างสรรค์', total: 7, ontime: 5, late: 0, halfAbsent: 0, leave: 1, notIn: 1 },
+      { company: 'C1', team: 'ทีม HR & Admin', lead: 'สมหญิง ใจดี', total: 5, ontime: 5, late: 0, halfAbsent: 0, leave: 0, notIn: 0 },
+      { company: 'C2', team: 'ทีม Dev', lead: 'ปิยะวัฒน์ เจริญศรี', total: 10, ontime: 8, late: 1, halfAbsent: 0, leave: 1, notIn: 0 },
+      { company: 'C2', team: 'ทีม Marketing', lead: 'สุธิดา พัฒนา', total: 8, ontime: 7, late: 0, halfAbsent: 0, leave: 0, notIn: 1 }
+    ];
+
+    const WATCHLIST = [
+      { company: 'C1', name: 'สมชาย ตัวอย่าง', team: 'ทีม Dev', count: 3, status: 'ครบเกณฑ์ขาดครึ่งเช้า' },
+      { company: 'C1', name: 'พิมพ์ชนก ดีงาม', team: 'ทีม Marketing', count: 2, status: 'อีก 1 ครั้งครบเกณฑ์' },
+      { company: 'C1', name: 'มณี ทดสอบ', team: 'ทีม Design', count: 2, status: 'อีก 1 ครั้งครบเกณฑ์' },
+      { company: 'C2', name: 'อรอนงค์ มั่นคง', team: 'ทีม Marketing', count: 2, status: 'อีก 1 ครั้งครบเกณฑ์' }
+    ];
+
+    const MONTHS_12 = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const SERIES_BASE = {
+      all:    [94, 92, 95, 91, 96, 94, 93, 95, 92, 94, 96, 93],
+      team:   [91, 90, 94, 89, 95, 92, 90, 94, 91, 93, 95, 92],
+      person: [95, 95, 100, 90, 95, 100, 95, 90, 95, 100, 95, 91]
+    };
+
+    let currentRole = 'HR';
+    let currentRange = 6;
+    let activeKpiFilter = 'ALL';
+    let editingEmpId = null;
+
+    function getCompanyScope() {
+      if (currentRole === 'SA') return document.getElementById('companySwitch').value;
+      return 'C1';
+    }
+
+    function initFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      const r = p.get('role');
+      const c = p.get('company');
+      if (r && ['HR', 'SA', 'ADMIN', 'LEAD', 'EMP'].includes(r)) {
+        currentRole = r;
+        document.getElementById('roleSwitch').value = r;
+      }
+      if (c && ['ALL', 'C1', 'C2'].includes(c)) {
+        document.getElementById('companySwitch').value = c;
+      }
+      document.getElementById('companySwitchWrap').classList.toggle('hidden', currentRole !== 'SA');
+    }
+
+    function updateNavLinks() {
+      const q = `?role=${encodeURIComponent(currentRole)}&company=${encodeURIComponent(getCompanyScope())}`;
+      document.getElementById('linkDashboard').href = `dashboard.html${q}`;
+      document.getElementById('linkAttendance').href = `attendance.html${q}`;
+      document.getElementById('linkLeave').href = `leave.html${q}`;
+    }
+
+    function onRoleChange() {
+      currentRole = document.getElementById('roleSwitch').value;
+      activeKpiFilter = 'ALL';
+      const compWrap = document.getElementById('companySwitchWrap');
+      compWrap.classList.toggle('hidden', currentRole !== 'SA');
+      renderAll();
+    }
+
+    function renderAll() {
+      updateNavLinks();
+      renderRoleChrome();
+      renderActionCenter();
+      renderKpis();
+      renderChart();
+      renderWatchlist();
+      renderTeamStatus();
+      renderQuotaTable();
+      renderSnapshots();
+    }
+
+    function renderRoleChrome() {
+      const scope = getCompanyScope();
+      const roleMeta = {
+        SA:    { pill: 'Super admin · CEO', name: 'ธนพล วงศ์ใหญ่', av: 'ธ', aprBadge: '5', sub: 'ภาพรวมสถานะบุคลากรทั้ง 2 บริษัท · พฤหัสบดี 3 ธ.ค. 2569 (09:21 น.)' },
+        ADMIN: { pill: 'Admin · ผู้อำนวยการ', name: 'วิภาดา สุขสันต์', av: 'ว', aprBadge: '2', sub: 'ภาพรวมสถานะบุคลากรบริษัทที่ดูแล · พฤหัสบดี 3 ธ.ค. 2569 (09:21 น.)' },
+        HR:    { pill: 'HR · ผู้จัดการ', name: 'สมหญิง ใจดี', av: 'ส', aprBadge: '2', sub: 'ภาพรวมสถานะบุคลากรบริษัทที่ดูแล · พฤหัสบดี 3 ธ.ค. 2569 (09:21 น.)' },
+        LEAD:  { pill: 'Lead · หัวหน้าทีม', name: 'กิตติพงษ์ รุ่งเรือง', av: 'ก', aprBadge: '', sub: 'ภาพรวมทีม Dev วันนี้ · พฤหัสบดี 3 ธ.ค. 2569 (09:21 น.)' },
+        EMP:   { pill: 'Employee · พนักงาน', name: 'สมชาย ตัวอย่าง', av: 'ช', aprBadge: '', sub: 'หน้าหลักการทำงานและโควตาวันลาของฉัน · พฤหัสบดี 3 ธ.ค. 2569 (09:21 น.)' }
+      }[currentRole];
+
+      document.getElementById('rolePill').textContent = roleMeta.pill;
+      document.getElementById('userName').textContent = roleMeta.name;
+      document.getElementById('userAvatar').textContent = roleMeta.av;
+      document.getElementById('headerSubtitle').textContent = roleMeta.sub;
+
+      const compLabel = currentRole === 'SA'
+        ? (scope === 'ALL' ? 'ขอบเขต: ทั้ง 2 บริษัท' : COMPANIES[scope].name)
+        : (currentRole === 'LEAD' ? `${COMPANIES.C1.name} · ทีม Dev` : COMPANIES.C1.name);
+      document.getElementById('companyBadge').textContent = compLabel;
+
+      // Sidebar visibility by role
+      const isMgmt = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+      const isLead = currentRole === 'LEAD';
+      const isSA = currentRole === 'SA';
+
+      document.getElementById('nav-mgmt-group').classList.toggle('hidden', !isMgmt && !isLead);
+      document.getElementById('nav-apr').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-apr-badge').textContent = roleMeta.aprBadge;
+      document.getElementById('nav-emp').classList.toggle('hidden', !isMgmt && !isLead);
+      document.getElementById('nav-prb').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-ast').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-cal').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-rpt').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-acc').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-org').classList.toggle('hidden', !isMgmt);
+      document.getElementById('nav-set').classList.toggle('hidden', !isSA);
+      document.getElementById('nav-aud').classList.toggle('hidden', !isSA);
+
+      // Section visibility for Employee vs Lead vs Mgmt
+      const isEmp = currentRole === 'EMP';
+      document.getElementById('empCheckinSection').classList.toggle('hidden', !isEmp && !isLead);
+      document.getElementById('actionCenter').classList.toggle('hidden', isLead);
+      document.getElementById('analyticsSection').classList.toggle('hidden', isEmp);
+      document.getElementById('teamStatusSection').classList.toggle('hidden', isEmp);
+      document.getElementById('snapshotSection').classList.toggle('hidden', isEmp);
+      document.getElementById('assetSnapshotCard').classList.toggle('hidden', isLead);
+      document.getElementById('headerSearchWrap').classList.toggle('hidden', isEmp);
+      document.getElementById('quotaFilterRow').classList.toggle('hidden', isEmp);
+    }
+
+    function renderActionCenter() {
+      const grid = document.getElementById('actionGrid');
+      const scope = getCompanyScope();
+
+      if (currentRole === 'EMP') {
+        document.getElementById('actionBannerTitle').textContent = 'แจ้งเตือนส่วนตัวที่ต้องดำเนินการ';
+        document.getElementById('actionBannerSub').textContent = 'อัปเดตสถานะคำขอและการลงเวลาล่าสุดของคุณ';
+        grid.innerHTML = `
+          <div class="action-item">
+            <div>
+              <div class="action-item-title">ใบลาถูก CEO ขอเหตุผลเพิ่ม</div>
+              <div class="action-item-sub">ลากิจ 5 ธ.ค. 2569 · แก้เหตุผลได้อีก 1 ครั้ง</div>
+            </div>
+            <span class="action-count b-wait">1 รายการ</span>
+          </div>
+          <div class="action-item">
+            <div>
+              <div class="action-item-title">ปฏิทินวันหยุดปีหน้า 2570 พร้อมแล้ว</div>
+              <div class="action-item-sub">สามารถลงวันลา/วันหยุดล่วงหน้าปีหน้าก่อนสิ้นปีได้</div>
+            </div>
+            <span class="action-count b-blue">เปิดลงแล้ว</span>
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById('actionBannerTitle').textContent = 'สิ่งที่ต้องจัดการวันนี้ (Action Center)';
+      document.getElementById('actionBannerSub').textContent = currentRole === 'SA'
+        ? 'สรุปงานด่วนและคำขอรออนุมัติครอบคลุมทั้ง 2 บริษัท'
+        : 'สรุปงานด่วนของบริษัทที่ดูแล เพื่อจัดการได้ครบก่อนครบกำหนด';
+
+      const mult = scope === 'ALL' ? 2 : 1;
+      const items = [];
+
+      if (currentRole === 'SA') {
+        items.push({ t: 'คำขอลา & แก้เวลารออนุมัติ (CEO)', s: 'ต้องอนุมัติครบก่อนสิ้นเดือน 3 วัน (Gate ออกรายงาน)', c: `${3 * mult} ใบ`, cls: 'b-bad' });
+      } else {
+        items.push({ t: 'คำขอทรัพย์สินรอ HR/Admin อนุมัติ', s: 'ขอยืม 1 · ขอเปลี่ยน 1 (อัปเดตผู้ถือครองอัตโนมัติ)', c: '2 รายการ', cls: 'b-wait' });
+        items.push({ t: 'สถานะก่อนออกรายงานสิ้นเดือน (Gate)', s: 'คำขอลา/แก้เวลาที่ยังค้างอนุมัติอยู่ที่ CEO เดือนนี้', c: '2 ค้าง', cls: 'b-bad' });
+      }
+
+      items.push({ t: 'ทดลองงานใกล้ครบกำหนด (2 ขั้นตอน)', s: 'ต่างชาติ Pre-15 วัน: 1 คน (เตือน 5 วัน) · 119 วัน: 1 คน (เตือน 20 วัน)', c: `${2 * mult} คน`, cls: 'b-wait' });
+      items.push({ t: 'บัญชีใหม่ยังไม่ยืนยันอีเมล & วันเกิด', s: 'ยังไม่ยืนยันอีเมล 1 บัญชี · วันเกิดในอีก 2 วัน: 1 คน', c: `${2 * mult} แจ้งเตือน`, cls: 'b-blue' });
+
+      grid.innerHTML = items.map(it => `
+        <div class="action-item">
+          <div>
+            <div class="action-item-title">${it.t}</div>
+            <div class="action-item-sub">${it.s}</div>
+          </div>
+          <span class="action-count ${it.cls}">${it.c}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderKpis() {
+      const kpiGrid = document.getElementById('kpiGrid');
+      const scope = getCompanyScope();
+
+      if (currentRole === 'EMP') {
+        kpiGrid.innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">พักร้อนคงเหลือ</div><div class="kpi-val c-ok">6 วัน</div><div class="kpi-sub">จากสิทธิ์ 6 วัน/ปี</div></div>
+          <div class="kpi-card"><div class="kpi-label">ลากิจคงเหลือ</div><div class="kpi-val c-blue">2 วัน</div><div class="kpi-sub">ใช้ไปแล้ว 1 วัน</div></div>
+          <div class="kpi-card"><div class="kpi-label">ลาป่วยคงเหลือ</div><div class="kpi-val c-dark">26 วัน</div><div class="kpi-sub">ใช้ไปแล้ว 4 วัน</div></div>
+          <div class="kpi-card"><div class="kpi-label">คำขอกำลังรออนุมัติ</div><div class="kpi-val c-leave">1 ใบ</div><div class="kpi-sub">ใบลาขอเหตุผลเพิ่ม</div></div>
+        `;
+        return;
+      }
+
+      let teams = TEAMS_DATA;
+      if (currentRole === 'LEAD') teams = TEAMS_DATA.filter(t => t.company === 'C1' && t.team === 'ทีม Dev');
+      else if (scope !== 'ALL') teams = TEAMS_DATA.filter(t => t.company === scope);
+
+      const sum = teams.reduce((a, t) => ({
+        total: a.total + t.total,
+        ontime: a.ontime + t.ontime,
+        late: a.late + t.late,
+        halfAbsent: a.halfAbsent + t.halfAbsent,
+        leave: a.leave + t.leave,
+        notIn: a.notIn + t.notIn
+      }), { total: 0, ontime: 0, late: 0, halfAbsent: 0, leave: 0, notIn: 0 });
+
+      const cards = [
+        { key: 'ALL', lbl: 'มาทำงานตรงเวลา', val: `${sum.ontime} / ${sum.total}`, sub: 'เข้างาน ≤ 09:30 น.', cls: 'c-ok' },
+        { key: 'LATE', lbl: 'มาสายวันนี้', val: `${sum.late}`, sub: 'ช่วง 09:31–09:39 น.', cls: 'c-leave' },
+        { key: 'HALF', lbl: 'ขาดครึ่งเช้า', val: `${sum.halfAbsent}`, sub: 'เข้างาน ≥ 09:40 น.', cls: 'c-late' },
+        { key: 'LEAVE', lbl: 'ลาวันนี้', val: `${sum.leave}`, sub: 'อนุมัติแล้ว (เต็ม/ครึ่งวัน)', cls: 'c-blue' },
+        { key: 'NOTIN', lbl: 'ยังไม่ลงเวลา / ขาด', val: `${sum.notIn}`, sub: 'รอ Check-in หรือปิดวัน absent', cls: 'c-dark' }
+      ];
+
+      kpiGrid.innerHTML = cards.map(c => `
+        <button type="button" class="kpi-card ${activeKpiFilter === c.key ? 'active-filter' : ''}" onclick="setKpiFilter('${c.key}')">
+          <div class="kpi-label">${c.lbl}</div>
+          <div class="kpi-val ${c.cls}">${c.val}</div>
+          <div class="kpi-sub">${c.sub}</div>
+        </button>
+      `).join('');
+    }
+
+    function setKpiFilter(key) {
+      activeKpiFilter = activeKpiFilter === key ? 'ALL' : key;
+      renderKpis();
+      renderTeamStatus();
+    }
+
+    function setRange(m) {
+      currentRange = m;
+      document.querySelectorAll('#rangeGroup .range-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.m) === m);
+      });
+      renderChart();
+    }
+
+    function renderChart() {
+      const mode = document.getElementById('chartScope').value;
+      const incResigned = document.getElementById('chkResigned').checked;
+      const base = SERIES_BASE[mode] || SERIES_BASE.all;
+      const sliceMonths = MONTHS_12.slice(12 - currentRange);
+      const sliceVals = base.slice(12 - currentRange).map(v => incResigned ? Math.max(80, v - 2) : v);
+
+      document.getElementById('chartCaption').textContent =
+        `ย้อนหลัง ${currentRange} เดือน · ${incResigned ? 'รวมพนักงานที่ลาออกแล้ว' : 'ไม่นับพนักงานที่ลาออกแล้ว (ค่าเริ่มต้น)'}`;
+
+      document.getElementById('barChart').innerHTML = sliceVals.map((pct, i) => `
+        <div class="bar-col">
+          <div class="bar-pct">${pct}%</div>
+          <div class="bar-rect" style="height:${Math.round(pct * 1.3)}px" title="${sliceMonths[i]}: ${pct}%"></div>
+          <div class="bar-lbl">${sliceMonths[i]}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderWatchlist() {
+      const scope = getCompanyScope();
+      let list = WATCHLIST;
+      if (currentRole === 'LEAD') list = WATCHLIST.filter(w => w.company === 'C1' && w.team === 'ทีม Dev');
+      else if (scope !== 'ALL') list = WATCHLIST.filter(w => w.company === scope);
+
+      document.getElementById('watchlistBadge').textContent = `${list.length} คน`;
+      document.getElementById('watchlistBody').innerHTML = list.map(w => `
+        <tr>
+          <td class="td"><strong>${w.name}</strong></td>
+          <td class="td"><span class="mut">${w.team}</span></td>
+          <td class="td"><span class="${w.count >= 3 ? 'b-bad' : 'b-wait'}">${w.count} / 3 ครั้ง</span></td>
+          <td class="td"><a class="sec sm" href="attendance.html?role=${encodeURIComponent(currentRole)}&company=${encodeURIComponent(getCompanyScope())}#allEmpSection">ตรวจสอบ</a></td>
+        </tr>
+      `).join('') || '<tr><td class="td" colspan="4" style="text-align:center;color:#4A5570;">ไม่มีพนักงานในกลุ่มเฝ้าระวังเดือนนี้</td></tr>';
+
+      document.getElementById('upcomingEvents').innerHTML =
+        '• วันหยุดถัดไป: <strong>5 ธ.ค. วันพ่อแห่งชาติ</strong> (Template ปีหน้า 2570: <span style="color:#17643D;font-weight:600;">เตรียมแล้ว · Auto-rollover</span>)<br/>' +
+        '• วันเกิดล่วงหน้า 2 วัน: <strong>นภาพร แสงใส (5 ธ.ค.)</strong>';
+    }
+
+    function renderTeamStatus() {
+      const scope = getCompanyScope();
+      let teams = TEAMS_DATA;
+      if (currentRole === 'LEAD') teams = TEAMS_DATA.filter(t => t.company === 'C1' && t.team === 'ทีม Dev');
+      else if (scope !== 'ALL') teams = TEAMS_DATA.filter(t => t.company === scope);
+
+      const filterLabels = { ALL: 'ทั้งหมด', LATE: 'ทีมที่มีคนมาสาย', HALF: 'ทีมที่มีขาดครึ่งเช้า', LEAVE: 'ทีมที่มีคนลาวันนี้', NOTIN: 'ทีมที่ยังไม่ลงเวลา' };
+      document.getElementById('kpiFilterPill').textContent = `แสดง: ${filterLabels[activeKpiFilter]}`;
+
+      if (activeKpiFilter === 'LATE') teams = teams.filter(t => t.late > 0);
+      if (activeKpiFilter === 'HALF') teams = teams.filter(t => t.halfAbsent > 0);
+      if (activeKpiFilter === 'LEAVE') teams = teams.filter(t => t.leave > 0);
+      if (activeKpiFilter === 'NOTIN') teams = teams.filter(t => t.notIn > 0);
+
+      document.getElementById('teamStatusBody').innerHTML = teams.map(t => `
+        <tr>
+          <td class="td"><strong>${t.team}</strong>${scope === 'ALL' ? ` <span class="mut">(${t.company})</span>` : ''}</td>
+          <td class="td">${t.lead}</td>
+          <td class="td">${t.total}</td>
+          <td class="td"><span class="b-ok">${t.ontime}</span></td>
+          <td class="td">${t.late > 0 ? `<span class="b-wait">${t.late}</span>` : '0'}</td>
+          <td class="td">${t.halfAbsent > 0 ? `<span class="b-bad">${t.halfAbsent}</span>` : '0'}</td>
+          <td class="td">${t.leave > 0 ? `<span class="b-blue">${t.leave}</span>` : '0'}</td>
+          <td class="td">${t.notIn > 0 ? `<span class="b-n">${t.notIn}</span>` : '0'}</td>
+        </tr>
+      `).join('') || '<tr><td class="td" colspan="8" style="text-align:center;color:#4A5570;">ไม่พบทีมที่ตรงตามตัวกรองสถานะนี้</td></tr>';
+    }
+
+    function fmtQuota(pair) {
+      const [ent, used] = pair;
+      if (ent === 0) return '<span class="mut">0 / 0</span>';
+      const rem = +(ent - used).toFixed(1);
+      return `<span>${used}</span> / <strong style="color:${rem <= 1 ? '#B3261E' : '#17643D'}">${rem}</strong>`;
+    }
+
+    function renderQuotaTable() {
+      const scope = getCompanyScope();
+      const q = (document.getElementById('quotaSearch').value || '').trim().toLowerCase();
+      const teamF = document.getElementById('quotaTeamFilter').value;
+      const canEdit = ['SA', 'ADMIN', 'HR'].includes(currentRole);
+
+      document.getElementById('quotaActionCol').classList.toggle('hidden', !canEdit);
+
+      // Strict Role-based Leave Quota Visibility Rules
+      let rows = QUOTA_DATA.filter(e => {
+        if (currentRole === 'SA') return scope === 'ALL' ? true : e.company === scope;
+        if (currentRole === 'ADMIN') return e.company === 'C1';
+        if (currentRole === 'HR') return e.company === 'C1' && (e.isSelfHR || e.roleRank <= 2); // Self + Lead & below!
+        if (currentRole === 'LEAD') return e.company === 'C1' && e.team === 'ทีม Dev';
+        if (currentRole === 'EMP') return e.isSelfEMP;
+        return false;
+      });
+
+      const scopeText = {
+        SA:    '<strong>สิทธิ์ Super admin (CEO):</strong> แสดงโควตาวันลาของพนักงานทุกคน (ทั้ง 2 บริษัท หรือแยกตามบริษัทที่เลือก)',
+        ADMIN: '<strong>สิทธิ์ Admin (ผู้อำนวยการ):</strong> แสดงโควตาวันลาของพนักงานทุกคนภายในบริษัทที่รับผิดชอบ',
+        HR:    '<strong>สิทธิ์ HR (ผู้จัดการ):</strong> แสดงโควตาวันลาของ <u>ตนเอง + ทุกคนตั้งแต่ Lead ลงไป (Lead, Employee)</u> ในบริษัทตน <em>(ซ่อนโควตาระดับ Admin / Super admin)</em>',
+        LEAD:  '<strong>สิทธิ์ Lead (หัวหน้าทีม):</strong> แสดงโควตาวันลาของ <u>ตนเอง + สมาชิกในทีม Dev</u> เท่านั้น',
+        EMP:   '<strong>สิทธิ์ Employee (พนักงาน):</strong> แสดงโควตาวันลา <u>เฉพาะของตนเอง</u> เท่านั้น'
+      }[currentRole];
+      document.getElementById('quotaScopeNote').innerHTML = `<span>${scopeText}</span><span class="b-blue">แสดง ${rows.length} คน</span>`;
+
+      // Summary Strip
+      const sumType = (idx) => rows.reduce((acc, r) => [acc[0] + r[idx][0], acc[1] + r[idx][1]], [0, 0]);
+      const sAnn = sumType('annual'), sPer = sumType('personal'), sSick = sumType('sick'), sMat = sumType('maternity');
+      document.getElementById('quotaSummaryStrip').innerHTML = [
+        { lbl: 'พักร้อน (คงเหลือรวม)', val: `${+(sAnn[0] - sAnn[1]).toFixed(1)} วัน`, sub: `ใช้ไป ${sAnn[1]} / สิทธิ์ ${sAnn[0]} วัน` },
+        { lbl: 'ลากิจ (คงเหลือรวม)', val: `${+(sPer[0] - sPer[1]).toFixed(1)} วัน`, sub: `ใช้ไป ${sPer[1]} / สิทธิ์ ${sPer[0]} วัน` },
+        { lbl: 'ลาป่วย (คงเหลือรวม)', val: `${+(sSick[0] - sSick[1]).toFixed(1)} วัน`, sub: `ใช้ไป ${sSick[1]} / สิทธิ์ ${sSick[0]} วัน` },
+        { lbl: 'ลาคลอด (ใช้ไปรวม)', val: `${sMat[1]} วัน`, sub: `ผู้ได้รับสิทธิ์ ${rows.filter(r => r.maternity[0] > 0).length} คน` }
+      ].map(s => `
+        <div class="quota-mini">
+          <div class="quota-mini-lbl">${s.lbl}</div>
+          <div class="quota-mini-val">${s.val}</div>
+          <div class="quota-mini-sub">${s.sub}</div>
+        </div>
+      `).join('');
+
+      // Apply search & team filters
+      if (q) rows = rows.filter(r => r.name.toLowerCase().includes(q) || r.id.toLowerCase().includes(q));
+      if (teamF !== 'ALL' && currentRole !== 'EMP') rows = rows.filter(r => r.team === teamF);
+
+      const statusBadge = (s) => {
+        if (s === 'probation_15') return '<span class="b-wait">Pre-โปร 15 วัน (โควตา 0)</span>';
+        if (s === 'probation_119') return '<span class="b-wait">ทดลองงาน 119 วัน (โควตา 0)</span>';
+        return '<span class="b-ok">ได้รับสิทธิ์ปกติ</span>';
+      };
+
+      document.getElementById('quotaTableBody').innerHTML = rows.map(r => `
+        <tr>
+          <td class="td" style="white-space:nowrap;"><strong>${r.name}</strong><div class="mut">${r.id}${scope === 'ALL' ? ` · ${r.company}` : ''}</div></td>
+          <td class="td" style="white-space:nowrap;">${r.team} <span class="b-n" style="margin-left:4px;">${r.role}</span></td>
+          <td class="td">${fmtQuota(r.annual)}</td>
+          <td class="td">${fmtQuota(r.personal)}</td>
+          <td class="td">${fmtQuota(r.sick)}</td>
+          <td class="td">${fmtQuota(r.maternity)}</td>
+          <td class="td">${statusBadge(r.status)}</td>
+          ${canEdit ? `<td class="td"><button class="sec sm" type="button" onclick="openEditQuota('${r.id}')">แก้ไขยอด</button></td>` : ''}
+        </tr>
+      `).join('') || `<tr><td class="td" colspan="${canEdit ? 8 : 7}" style="text-align:center;color:#4A5570;">ไม่พบข้อมูลพนักงานตามคำค้นหา</td></tr>`;
+    }
+
+    function renderSnapshots() {
+      const scope = getCompanyScope();
+      let c;
+      if (currentRole === 'LEAD') {
+        document.getElementById('headcountTotalBadge').textContent = 'ทีม Dev · 12 คน';
+        document.getElementById('headcountBody').innerHTML = `
+          <tr><td class="td">พนักงานประจำ</td><td class="td"><strong>10</strong></td><td class="td mut">คนไทย 9 · ต่างชาติ 1</td></tr>
+          <tr><td class="td">พนักงานทดลองงาน</td><td class="td"><strong>2</strong></td><td class="td mut">Pre-15 วัน: 1 · 119 วัน: 1</td></tr>
+        `;
+        return;
+      }
+
+      if (scope === 'ALL') {
+        c = {
+          active: COMPANIES.C1.active + COMPANIES.C2.active,
+          thai: COMPANIES.C1.thai + COMPANIES.C2.thai,
+          foreign: COMPANIES.C1.foreign + COMPANIES.C2.foreign,
+          permanent: COMPANIES.C1.permanent + COMPANIES.C2.permanent,
+          probation: COMPANIES.C1.probation + COMPANIES.C2.probation,
+          contract: COMPANIES.C1.contract + COMPANIES.C2.contract,
+          parttime: COMPANIES.C1.parttime + COMPANIES.C2.parttime,
+          intern: COMPANIES.C1.intern + COMPANIES.C2.intern,
+          resigned: COMPANIES.C1.resigned + COMPANIES.C2.resigned,
+          assets: {
+            total: COMPANIES.C1.assets.total + COMPANIES.C2.assets.total,
+            available: COMPANIES.C1.assets.available + COMPANIES.C2.assets.available,
+            in_use: COMPANIES.C1.assets.in_use + COMPANIES.C2.assets.in_use,
+            repair: COMPANIES.C1.assets.repair + COMPANIES.C2.assets.repair,
+            warrantySoon: COMPANIES.C1.assets.warrantySoon + COMPANIES.C2.assets.warrantySoon
+          }
+        };
+      } else {
+        c = COMPANIES[scope];
+      }
+
+      document.getElementById('headcountTotalBadge').textContent = `Active ${c.active} คน`;
+      document.getElementById('headcountBody').innerHTML = `
+        <tr><td class="td"><strong>พนักงานประจำ</strong></td><td class="td"><strong>${c.permanent}</strong></td><td class="td mut">ผ่านทดลองงานแล้ว</td></tr>
+        <tr><td class="td"><strong>พนักงานทดลองงาน</strong></td><td class="td"><strong>${c.probation}</strong></td><td class="td mut">ติดตาม 15→119 / 119 วัน</td></tr>
+        <tr><td class="td">สัญญาจ้าง / พาร์ตไทม์ / ฝึกงาน</td><td class="td"><strong>${c.contract + c.parttime + c.intern}</strong></td><td class="td mut">สัญญาจ้าง ${c.contract} · พาร์ตไทม์ ${c.parttime} · ฝึกงาน ${c.intern}</td></tr>
+        <tr><td class="td">แยกตามสัญชาติ (Active)</td><td class="td"><strong>${c.thai} / ${c.foreign}</strong></td><td class="td mut">คนไทย ${c.thai} คน · ต่างชาติ ${c.foreign} คน</td></tr>
+        <tr><td class="td mut">ลาออกแล้ว (ไม่นับในค่าเริ่มต้น)</td><td class="td mut">${c.resigned}</td><td class="td mut">เก็บประวัติไว้ไม่ลบแถว</td></tr>
+      `;
+
+      document.getElementById('assetGrid').innerHTML = `
+        <div class="asset-box"><div class="mut">ทรัพย์สินทั้งหมด</div><div class="num c-dark">${c.assets.total}</div></div>
+        <div class="asset-box"><div class="mut">อยู่คลังพร้อมใช้</div><div class="num c-ok">${c.assets.available}</div></div>
+        <div class="asset-box"><div class="mut">กำลังถูกถือครอง</div><div class="num c-blue">${c.assets.in_use}</div></div>
+        <div class="asset-box"><div class="mut">ส่งซ่อม / เฝ้าระวัง</div><div class="num c-late">${c.assets.repair}</div></div>
+      `;
+      document.getElementById('assetWarrantyNote').innerHTML = `ใกล้หมดประกันภายใน 30 วัน: <strong>${c.assets.warrantySoon} รายการ</strong>`;
+    }
+
+    function syncGlobalSearch() {
+      document.getElementById('quotaSearch').value = document.getElementById('globalSearch').value;
+      renderQuotaTable();
+    }
+
+    function openPolicyModal() {
+      document.getElementById('policyModal').classList.add('open');
+    }
+
+    function openEditQuota(empId) {
+      const emp = QUOTA_DATA.find(e => e.id === empId);
+      if (!emp) return;
+      editingEmpId = empId;
+      document.getElementById('editQuotaSub').textContent = `พนักงาน: ${emp.name} (${emp.id}) · ${emp.team}`;
+      document.getElementById('eqAnnual').value = emp.annual[0];
+      document.getElementById('eqPersonal').value = emp.personal[0];
+      document.getElementById('eqSick').value = emp.sick[0];
+      document.getElementById('eqMaternity').value = emp.maternity[0];
+      document.getElementById('editQuotaModal').classList.add('open');
+    }
+
+    function saveQuotaEdit() {
+      const emp = QUOTA_DATA.find(e => e.id === editingEmpId);
+      if (!emp) return;
+      emp.annual[0] = parseFloat(document.getElementById('eqAnnual').value) || 0;
+      emp.personal[0] = parseFloat(document.getElementById('eqPersonal').value) || 0;
+      emp.sick[0] = parseFloat(document.getElementById('eqSick').value) || 0;
+      emp.maternity[0] = parseFloat(document.getElementById('eqMaternity').value) || 0;
+      closeModal('editQuotaModal');
+      renderQuotaTable();
+      toast(`บันทึกโควตาใหม่ของ ${emp.name} แล้ว (บันทึกลง Audit Log)`);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function doCheckin() {
+      const btn = document.getElementById('btnCheckin');
+      btn.textContent = 'เช็คอินแล้ว (09:21 น.)';
+      btn.disabled = true;
+      btn.style.background = '#1E7F4F';
+      btn.style.borderColor = '#1E7F4F';
+      toast('บันทึก Check-in สำเร็จตามเวลาเซิร์ฟเวอร์ 09:21 น. (ตรงเวลา)');
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    // Close modals on backdrop click or Escape
+    document.querySelectorAll('.modal-backdrop').forEach(b => {
+      b.addEventListener('click', (e) => { if (e.target === b) b.classList.remove('open'); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(b => b.classList.remove('open'));
+    });
+
+    // Initial render
+    initFromUrl();
+    renderAll();
+  </script>
+</body>
+</html>
